@@ -1,0 +1,14 @@
+const fs=require('node:fs');
+function test(engineCode,uiCode,index,data,cfg){
+ let count=0;const ok=(b,m)=>{if(!b)throw Error(m);count++};
+ class Node{constructor(tag){this.tag=tag;this.children=[];this.events={};this.attrs={};this.textContent="";this.value=""}append(n){this.children.push(n)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,v){this.events[k]=v}scrollIntoView(){}}
+ const root=new Node("root"),win={},doc={getElementById:id=>id==="intelligence-v2"?root:null,createElement:t=>new Node(t)},loc={href:"https://odinchen2025.github.io/mgcooling-news-bot/"};
+ new Function("window","module",engineCode)(win,undefined);new Function("window","document","location",uiCode)(win,doc,loc);const E=win.MGCIntelligence,t=Date.parse(data.generated_at),ranked=E.group(data.items,t);
+ ok(ranked.length>0,"real feed ranking");ok(E.rank({title:"AI 玩具",published:data.generated_at},t).score<40,"toy noise");ok(E.rank({title:"AI 伺服器 ETF 月月配",published:data.generated_at},t).score<40,"ETF noise");ok(E.rank({title:"資料中心 CDU 4MW 量產",source:"DIGITIMES",published:data.generated_at},t).score>=80,"CDU relevance");ok(E.group([{title:"CDU test",link:"https://example.org/1",published:data.generated_at},{title:"CDU test",link:"https://example.org/2",published:data.generated_at}],t).length===1,"duplicate grouping");
+ win.mountMGC(data);const walk=n=>[n,...n.children.flatMap(walk)];let nodes=walk(root);ok(nodes.some(n=>n.textContent==="全球 AI 液冷產業戰情室"),"hero");ok(nodes.filter(n=>n.className==="v2-topic").length===8,"eight topics");ok(nodes.filter(n=>n.tag==="tr").length===4,"benchmark");const role=nodes.find(n=>n.textContent==="RD／工廠／QA／SI");role.events.click();ok(role.attrs["aria-pressed"]==="true","role filter");nodes=walk(root);const search=nodes.find(n=>n.type==="search");search.value="zzzz-no-match";search.events.input();ok(walk(root).some(n=>n.textContent==="目前無符合條件的公開情報。"),"empty search");search.value="";search.events.input();const topic=walk(root).find(n=>n.className==="v2-topic");topic.events.click();ok(walk(root).some(n=>n.className==="v2-topic"&&n.attrs["aria-pressed"]==="true"),"topic selection");
+ for(const id of ["chips","range","q","copy","tags","feed","more","market","spot","stamp"])ok(index.includes('id="'+id+'"'),"legacy "+id);
+ for(const s of index.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(s[1]);ok(true,"legacy inline JS parses");ok(index.includes("window.mountMGC(DATA)"),"integration");ok(new Set(cfg.categories.map(c=>c.id)).size===cfg.categories.length,"category unique");ok(cfg.categories.some(c=>c.id==="quality")&&cfg.categories.some(c=>c.id==="si"),"new categories");
+ return {count,ranked:ranked.length,top:ranked.slice(0,5).map(x=>[x.score,x.title])};
+}
+const read=p=>fs.readFileSync(p,'utf8');
+console.log(test(read('assets/intelligence-engine.js'),read('assets/intelligence-ui.js'),read('index.html'),JSON.parse(read('data/news.json')),JSON.parse(read('config.json'))));

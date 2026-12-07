@@ -53,9 +53,8 @@ def split_title(raw):
 # ---------------------------------------------------------------- news
 def fetch_rss(query, window):
     q = f"{query} when:{window}" if window else query
-    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-        {"q": q, "hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"}
-    )
+    locale = {"hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"} if re.search(r"[\u3400-\u9fff]", query) else {"hl": "en-US", "gl": "US", "ceid": "US:en"}
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, **locale})
     for attempt in range(3):
         try:
             r = requests.get(url, headers=UA, timeout=15)
@@ -127,11 +126,19 @@ def collect_news(cfg, old_items):
     recent_titles = [norm(i["title"]) for i in pool]
 
     added = 0
+    successful_feeds = 0
     for cat in cfg["categories"]:
         must = [m.lower() for m in cat.get("must_include", [])]
         print(f"📂 {cat['name']}")
         for q in cat["queries"]:
-            for it in parse_rss(fetch_rss(q, cat.get("window", "7d")), per_query):
+            raw = fetch_rss(q, cat.get("window", "7d"))
+            if raw:
+                try:
+                    if ET.fromstring(raw).find("channel") is not None:
+                        successful_feeds += 1
+                except ET.ParseError:
+                    pass
+            for it in parse_rss(raw, per_query):
                 low = it["title"].lower()
                 if any(w in low for w in exclude):
                     continue
@@ -159,6 +166,8 @@ def collect_news(cfg, old_items):
                 added += 1
             time.sleep(0.6)  # 對 Google 客氣一點
 
+    if not successful_feeds:
+        raise RuntimeError("All RSS feeds failed; preserving last valid published data")
     pool.sort(key=lambda x: x["published"], reverse=True)
     print(f"✅ 新增 {added} 則，資料庫共 {len(pool)} 則")
     return pool, added
