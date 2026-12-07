@@ -2,6 +2,34 @@
   "_說明": "編輯此檔即可調整追蹤主題。queries 為 Google News 搜尋字串（可用 OR、\"完整詞\"、-排除詞）；window 為搜尋時間範圍（例如 7d、30d）；priority=true 的分類會進入首頁「業務快報」。",
   "keep_days": 30,
   "per_query": 8,
+  "company_profile": {
+    "_說明": "首頁最上方「元鈦科技」專區。certifications 可自行增減；link 可留空。",
+    "name": "元鈦科技 MGCooling",
+    "legal_name": "META Green Cooling technology Co Ltd",
+    "tagline": "AI 伺服器液冷散熱解決方案",
+    "certifications": [
+      {
+        "badge": "UL",
+        "name": "UL 安規認證（美國）",
+        "detail": "資訊與通訊技術設備（ITE）・UL File E542149・類別 AZOT",
+        "link": "https://productiq.ulprospector.com/"
+      },
+      {
+        "badge": "cUL",
+        "name": "cUL 安規認證（加拿大）",
+        "detail": "ITE Certified for Canada・UL File E542149・類別 AZOT7",
+        "link": "https://productiq.ulprospector.com/"
+      },
+      {
+        "badge": "UL TEC",
+        "name": "UL TEC 測試報告",
+        "detail": "ITAV・文件 ITAV.3292205",
+        "link": "https://productiq.ulprospector.com/"
+      }
+    ],
+    "models": "認證型號：TLS69、TC588 / TC1288 / TC1688 / TC2588 系列",
+    "verify_note": "可至 UL Product iQ 搜尋「E542149」或「META Green Cooling」查證"
+  },
   "exclude_keywords": [
     "Casio",
     "卡西歐",
@@ -14,7 +42,9 @@
     "抽獎",
     "個股概覽",
     "股市爆料同學會",
-    "下水道"
+    "下水道",
+    "注意股",
+    "處置股"
   ],
   "categories": [
     {
@@ -26,12 +56,16 @@
       "queries": [
         "元鈦科技",
         "MGCooling",
-        "元鈦 液冷"
+        "元鈦 液冷",
+        "\"META Green Cooling\"",
+        "元鈦 7892"
       ],
       "must_include": [
         "元鈦",
         "MGCooling",
-        "MG Cooling"
+        "MG Cooling",
+        "META Green",
+        "Meta Green"
       ]
     },
     {

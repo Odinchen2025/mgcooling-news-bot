@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
 /* ---------- header ---------- */
-header{background:var(--ink);color:#fff;padding:28px 0 0}
+header{background:var(--ink);color:#fff;padding:28px 0 22px;margin-bottom:24px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 .brand h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;letter-spacing:.02em;line-height:1.15}
 .brand p{margin:4px 0 0;color:#A9C3D0;font-size:.95rem}
@@ -42,7 +42,22 @@ header{background:var(--ink);color:#fff;padding:28px 0 0}
 .stale a{color:#fff}
 
 /* ---------- market heat strip (the signature element) ---------- */
-.market{margin-top:22px;padding-bottom:22px}
+.market{background:var(--ink);border-radius:var(--radius-l);padding:16px 18px 18px}
+
+/* ---------- company spotlight ---------- */
+.spot{background:var(--paper);border-radius:var(--radius-l);border-top:5px solid var(--flow);padding:18px 22px 10px}
+.spot h3{font-size:1rem;margin:0 0 8px}
+.spot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.certs .b{flex:none;min-width:58px;text-align:center;font-weight:900;font-size:.82rem;color:#fff;background:var(--flow);border-radius:var(--radius-s);padding:3px 6px}
+.certs .d{font-size:.84rem;color:var(--ink-2)}
+.certs a{color:inherit}
+.spot-note{font-size:.8rem;color:var(--ink-2);margin:6px 0 12px}
+#spot-news a.item{display:block;text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
+#spot-news a.item:hover .t{color:var(--flow);text-decoration:underline}
+#spot-news .t{display:block;color:var(--ink);font-weight:500}
+#spot-news .m{font-size:.8rem;color:var(--ink-2)}
 .market-title{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;color:#A9C3D0;margin-bottom:8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
 .tile{border-radius:var(--radius-s);padding:9px 11px;color:#fff;min-height:68px;display:flex;flex-direction:column;justify-content:space-between}
@@ -133,14 +148,28 @@ footer a{color:var(--flow)}
       <div class="stamp" id="stamp"><strong>載入中…</strong></div>
     </div>
     <div id="stale"></div>
-    <div class="market" id="market" hidden>
-      <div class="market-title"><span>相關個股（紅漲綠跌）</span><span id="mkt-time"></span></div>
-      <div class="tiles" id="tiles"></div>
-    </div>
   </div>
 </header>
 
 <main class="wrap">
+  <section class="spot" id="spot" hidden>
+    <div class="spot-head">
+      <h2 id="spot-name"></h2>
+      <p class="sub" id="spot-tag"></p>
+    </div>
+    <div class="spot-grid">
+      <div>
+        <h3>認證與資格</h3>
+        <ul class="certs" id="certs"></ul>
+        <p class="spot-note" id="spot-note"></p>
+      </div>
+      <div>
+        <h3>元鈦最新報導</h3>
+        <div id="spot-news"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="brief-sec" hidden>
     <div class="brief">
       <h2>今日重點</h2>
@@ -150,7 +179,7 @@ footer a{color:var(--flow)}
 
   <section>
     <h2>業務快報</h2>
-    <p class="sub">公司、同業、客戶最近 3 天的動態；元鈦相關新聞保留較長時間</p>
+    <p class="sub">散熱同業與伺服器客戶最近 3 天的動態</p>
     <div class="priority" id="priority"></div>
   </section>
 
@@ -171,6 +200,11 @@ footer a{color:var(--flow)}
     <div id="feed"></div>
     <button class="btn more" id="more" hidden>顯示更多</button>
   </section>
+
+  <section class="market" id="market" hidden>
+    <div class="market-title"><span>相關個股（紅漲綠跌）</span><span id="mkt-time"></span></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
 </main>
 
 <footer>
@@ -188,7 +222,7 @@ footer a{color:var(--flow)}
   const SITE = "https://odinchen2025.github.io/mgcooling-news-bot/";
   const WEEK = "日一二三四五六";
   const state = { cat: "all", hours: 168, q: "", tag: null, limit: 60 };
-  let DATA = null, CAT = {}, NOW = Date.now();
+  let DATA = null, PROFILE = null, CAT = {}, NOW = Date.now();
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const tw = d => new Date(new Date(d).getTime() + 8*3600e3);          // 轉台北時間（用 UTC getter 讀）
@@ -259,8 +293,25 @@ footer a{color:var(--flow)}
   function priorityItems(catId, n = 6) {
     return DATA.items.filter(i => i.category === catId && (catId === "company" || ageH(i.published) <= 72)).slice(0, n);
   }
+  function renderSpot(p) {
+    if (!p) return;
+    $("#spot").hidden = false;
+    $("#spot-name").textContent = p.name || "";
+    $("#spot-tag").textContent = [p.tagline, p.legal_name].filter(Boolean).join("　｜　");
+    $("#certs").innerHTML = (p.certifications || []).map(c => {
+      const name = c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name);
+      return `<li><span class="b">${esc(c.badge || "✔")}</span><div><strong>${name}</strong><div class="d">${esc(c.detail || "")}</div></div></li>`;
+    }).join("");
+    $("#spot-note").textContent = [p.models, p.verify_note].filter(Boolean).join("。");
+    const news = DATA.items.filter(i => i.category === "company").slice(0, 6);
+    $("#spot-news").innerHTML = news.length ? news.map(i => `
+      <a class="item" href="${esc(i.link)}" target="_blank" rel="noopener">
+        <span class="t">${isNew(i) ? '<span class="new">新</span> ' : ""}${esc(i.title)}</span>
+        <span class="m">${esc(i.source)}　${rel(i.published)}</span>
+      </a>`).join("") : `<div class="empty">目前沒有相關報導</div>`;
+  }
   function renderPriority() {
-    const cats = DATA.categories.filter(c => c.priority);
+    const cats = DATA.categories.filter(c => c.priority && !(PROFILE && c.id === "company"));  // 有專區時公司新聞不重複列
     $("#priority").innerHTML = cats.map(c => {
       const items = priorityItems(c.id);
       const body = items.length ? items.map(i => `
@@ -366,13 +417,14 @@ footer a{color:var(--flow)}
     if (h.get("q")) { state.q = h.get("q"); $("#q").value = state.q; }
   }
 
-  function start(data) {
-    DATA = data; NOW = Date.now();
+  function start([data, cfg]) {
+    DATA = data; NOW = Date.now(); PROFILE = cfg && cfg.company_profile;
     DATA.categories.forEach(c => CAT[c.id] = c);
-    readHash(); renderHeader(); renderMarket(); renderBrief(); renderPriority(); bind(); update();
+    readHash(); renderHeader(); renderSpot(PROFILE); renderMarket(); renderBrief(); renderPriority(); bind(); update();
   }
-  if (window.__NEWS__) start(window.__NEWS__);
-  else fetch("data/news.json?t=" + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  const getJSON = u => fetch(u + "?t=" + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  if (window.__NEWS__) start([window.__NEWS__, null]);
+  else Promise.all([getJSON("data/news.json"), getJSON("config.json").catch(() => null)])  // config 讀不到時不顯示專區，不影響新聞
     .then(start)
     .catch(() => { $("#stamp").innerHTML = "<strong>資料載入失敗</strong>請重新整理頁面；若持續失敗，請確認 data/news.json 已產生"; });
 })();
