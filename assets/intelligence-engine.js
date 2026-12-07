@@ -27,6 +27,7 @@ function makeEngine(){
   const action=matched.length?80:20;
   let score=Math.round(relevance*.35+impact*.25+src.score*.2+action*.1+fresh*.1);
   if(!direct && !engineeringContext)score=Math.min(score,59);
+  if(/ETF|月月配|配息率|權證|etf|股息|基金/.test(title)&&!/CDU|冷卻系統|液冷產品/.test(title))score=Math.min(score,29);
   if(low.test(title)&&!engineeringContext)score=Math.min(score,29);
   if(/目標價|權證|股價|盤中飆|stock price/i.test(title)&&! /建廠|量產|CDU|液冷產品|冷卻系統/i.test(title))score=Math.min(score,49);
   if(!Number.isFinite(age)||age<0)score=Math.min(score,39);
