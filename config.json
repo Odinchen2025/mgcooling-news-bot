@@ -31,11 +31,11 @@
       },
       {
         "badge": "CE",
-        "name": "CE 認證（歐盟）",
-        "detail": "已通過機種：TC-588、TC1288（380V~480V）、TLS69、SC088-B、SC088-T、SC130、AC006、AC025、AC035/AC035-A、AC035B/AC035C"
+        "name": "CE 符合性資訊（待核對 DoC）",
+        "detail": "既有清單（待核對適用指令與符合性聲明）：TC-588、TC1288（380V~480V）、TLS69、SC088-B、SC088-T、SC130、AC006、AC025、AC035/AC035-A、AC035B/AC035C"
       }
     ],
-    "models": "認證型號：TLS69、TC588 / TC1288 / TC1688 / TC2588 系列",
+    "models": "既有 UL 型號資訊（實際適用範圍以官方紀錄為準）：TLS69、TC588 / TC1288 / TC1688 / TC2588 系列",
     "verify_note": "可至 UL Product iQ 搜尋「E542149」或「META Green Cooling」查證"
   },
   "official_site": {
@@ -59,7 +59,14 @@
     "股市爆料同學會",
     "下水道",
     "注意股",
-    "處置股"
+    "處置股",
+    "AI 玩具",
+    "AI玩具",
+    "AI toys",
+    "防爬蟲字型",
+    "權證",
+    "月月配",
+    "配息率"
   ],
   "categories": [
     {
@@ -96,7 +103,9 @@
         "台達電 液冷",
         "Vertiv liquid cooling",
         "CoolIT OR Motivair OR \"Boyd\" liquid cooling",
-        "富世達 OR 高力 液冷"
+        "富世達 OR 高力 液冷",
+        "Schneider OR nVent OR STULZ OR Rittal CDU",
+        "Samsung CDU liquid cooling"
       ]
     },
     {
@@ -111,7 +120,8 @@
         "鴻海 AI伺服器",
         "廣達 AI伺服器",
         "英業達 OR 技嘉 AI伺服器",
-        "Supermicro liquid cooling"
+        "Supermicro liquid cooling",
+        "Dell OR HPE OR ODM liquid cooling AI server"
       ]
     },
     {
@@ -149,7 +159,50 @@
         "hyperscaler capex AI",
         "AI 資料中心 興建",
         "資料中心 台灣 用電",
-        "Microsoft OR Google OR Meta OR AWS data center investment"
+        "Microsoft OR Google OR Meta OR AWS data center investment",
+        "CoreWeave OR Equinix OR Vantage data center expansion"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "品質與可靠度",
+      "icon": "🛡️",
+      "window": "30d",
+      "queries": [
+        "CDU liquid cooling reliability leakage filtration",
+        "data center coolant contamination corrosion water quality",
+        "液冷 CDU 水質 濾芯 可靠度"
+      ]
+    },
+    {
+      "id": "si",
+      "name": "SI 案場工程",
+      "icon": "🔧",
+      "window": "30d",
+      "queries": [
+        "data center liquid cooling commissioning flushing flow balancing",
+        "CDU manifold pump failover redundancy",
+        "液冷 CDU 流量平衡 群控"
+      ]
+    },
+    {
+      "id": "standards",
+      "name": "國際規範與認證",
+      "icon": "📋",
+      "window": "30d",
+      "queries": [
+        "OCP OR ASHRAE data center liquid cooling guidelines",
+        "CDU qualification liquid cooling standards"
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "工廠與供應鏈",
+      "icon": "🏗️",
+      "window": "30d",
+      "queries": [
+        "CDU liquid cooling pump heat exchanger valve filter supply",
+        "液冷 CDU 泵浦 板式熱交換器 供應鏈"
       ]
     },
     {
@@ -158,10 +211,8 @@
       "icon": "🤖",
       "window": "3d",
       "queries": [
-        "生成式AI 產業",
-        "OpenAI OR Anthropic OR Gemini",
-        "AI 代理 企業應用",
-        "artificial intelligence industry"
+        "AI 基礎設施 資本支出",
+        "AI infrastructure data center"
       ]
     },
     {
@@ -170,10 +221,8 @@
       "icon": "📡",
       "window": "3d",
       "queries": [
-        "台積電 CoWoS OR 先進封裝",
-        "半導體 晶片 產業",
-        "HBM OR CPO 矽光子",
-        "800VDC OR 伺服器電源 AI"
+        "800VDC OR 伺服器電源 AI",
+        "AI 伺服器 供應鏈 先進封裝"
       ]
     }
   ],
