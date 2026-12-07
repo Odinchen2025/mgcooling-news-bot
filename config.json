@@ -1,0 +1,283 @@
+{
+  "_說明": "編輯此檔即可調整追蹤主題。queries 為 Google News 搜尋字串（可用 OR、\"完整詞\"、-排除詞）；window 為搜尋時間範圍（例如 7d、30d）；priority=true 的分類會進入首頁「業務快報」。",
+  "keep_days": 30,
+  "per_query": 8,
+  "exclude_keywords": [
+    "Casio",
+    "卡西歐",
+    "手錶",
+    "B100 S.A.",
+    "遊戲效能",
+    "詐騙",
+    "彩券",
+    "星座",
+    "抽獎",
+    "個股概覽",
+    "股市爆料同學會",
+    "下水道"
+  ],
+  "categories": [
+    {
+      "id": "company",
+      "name": "元鈦 / MGCooling",
+      "icon": "🧊",
+      "priority": true,
+      "window": "90d",
+      "queries": [
+        "元鈦科技",
+        "MGCooling",
+        "元鈦 液冷"
+      ],
+      "must_include": [
+        "元鈦",
+        "MGCooling",
+        "MG Cooling"
+      ]
+    },
+    {
+      "id": "competitors",
+      "name": "散熱同業",
+      "icon": "⚔️",
+      "priority": true,
+      "window": "7d",
+      "queries": [
+        "奇鋐 液冷",
+        "雙鴻 液冷",
+        "健策",
+        "台達電 液冷",
+        "Vertiv liquid cooling",
+        "CoolIT OR Motivair OR \"Boyd\" liquid cooling",
+        "富世達 OR 高力 液冷"
+      ]
+    },
+    {
+      "id": "customers",
+      "name": "伺服器 / ODM 客戶",
+      "icon": "🏭",
+      "priority": true,
+      "window": "7d",
+      "queries": [
+        "緯創 AI伺服器",
+        "緯穎",
+        "鴻海 AI伺服器",
+        "廣達 AI伺服器",
+        "英業達 OR 技嘉 AI伺服器",
+        "Supermicro liquid cooling"
+      ]
+    },
+    {
+      "id": "cooling_tech",
+      "name": "液冷技術",
+      "icon": "💧",
+      "window": "7d",
+      "queries": [
+        "液冷 CDU",
+        "水冷板 OR 冷板 散熱",
+        "浸沒式 液冷",
+        "\"liquid cooling\" data center",
+        "\"coolant distribution unit\" OR \"cold plate\" AI"
+      ]
+    },
+    {
+      "id": "chips",
+      "name": "AI 晶片 / GPU",
+      "icon": "🔲",
+      "window": "7d",
+      "queries": [
+        "輝達 Rubin",
+        "NVIDIA GB300 OR Rubin",
+        "ASIC AI 晶片",
+        "AMD MI400 OR MI355"
+      ]
+    },
+    {
+      "id": "datacenter",
+      "name": "雲端 / 資料中心",
+      "icon": "🏢",
+      "window": "7d",
+      "queries": [
+        "CSP 資本支出",
+        "hyperscaler capex AI",
+        "AI 資料中心 興建",
+        "資料中心 台灣 用電",
+        "Microsoft OR Google OR Meta OR AWS data center investment"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 產業",
+      "icon": "🤖",
+      "window": "3d",
+      "queries": [
+        "生成式AI 產業",
+        "OpenAI OR Anthropic OR Gemini",
+        "AI 代理 企業應用",
+        "artificial intelligence industry"
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "科技資訊",
+      "icon": "📡",
+      "window": "3d",
+      "queries": [
+        "台積電 CoWoS OR 先進封裝",
+        "半導體 晶片 產業",
+        "HBM OR CPO 矽光子",
+        "800VDC OR 伺服器電源 AI"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "訂單/合作",
+      "icon": "🤝",
+      "words": [
+        "訂單",
+        "合作",
+        "簽約",
+        "拿下",
+        "打入",
+        "供應鏈",
+        "認證",
+        "partnership",
+        "contract",
+        "order",
+        "deal",
+        "選用"
+      ]
+    },
+    {
+      "name": "擴產/投資",
+      "icon": "🏗️",
+      "words": [
+        "擴產",
+        "購地",
+        "建廠",
+        "新廠",
+        "投資",
+        "增資",
+        "入股",
+        "併購",
+        "收購",
+        "資本支出",
+        "capex",
+        "invest",
+        "acquire",
+        "acquisition",
+        "expansion"
+      ]
+    },
+    {
+      "name": "財報/營收",
+      "icon": "💰",
+      "words": [
+        "營收",
+        "財報",
+        "EPS",
+        "獲利",
+        "毛利",
+        "法說",
+        "earnings",
+        "revenue",
+        "quarter",
+        "季報"
+      ]
+    },
+    {
+      "name": "新產品/技術",
+      "icon": "🚀",
+      "words": [
+        "發表",
+        "推出",
+        "新品",
+        "量產",
+        "首款",
+        "launch",
+        "unveil",
+        "introduce",
+        "MW",
+        "kW"
+      ]
+    },
+    {
+      "name": "股市/法人",
+      "icon": "📈",
+      "words": [
+        "目標價",
+        "外資",
+        "投信",
+        "漲停",
+        "股價",
+        "法人",
+        "stock",
+        "shares",
+        "rating"
+      ]
+    },
+    {
+      "name": "政策/法規",
+      "icon": "⚖️",
+      "words": [
+        "政策",
+        "法規",
+        "關稅",
+        "管制",
+        "補助",
+        "tariff",
+        "regulation",
+        "export control"
+      ]
+    }
+  ],
+  "stocks": [
+    {
+      "symbol": "3017.TW",
+      "name": "奇鋐"
+    },
+    {
+      "symbol": "3324.TWO",
+      "name": "雙鴻"
+    },
+    {
+      "symbol": "3653.TW",
+      "name": "健策"
+    },
+    {
+      "symbol": "2308.TW",
+      "name": "台達電"
+    },
+    {
+      "symbol": "3231.TW",
+      "name": "緯創"
+    },
+    {
+      "symbol": "6669.TW",
+      "name": "緯穎"
+    },
+    {
+      "symbol": "2317.TW",
+      "name": "鴻海"
+    },
+    {
+      "symbol": "2382.TW",
+      "name": "廣達"
+    },
+    {
+      "symbol": "2330.TW",
+      "name": "台積電"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA"
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv"
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Supermicro"
+    }
+  ]
+}

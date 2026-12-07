@@ -1,47 +1,45 @@
 name: Daily AI Cooling News Scan
 
-# 設定觸發條件
 on:
   schedule:
-    # 修改為 UTC 23:00 (即台灣時間隔天早上 07:00)
-    - cron: '0 23 * * *'
-  # 允許手動點擊按鈕執行 (方便測試)
-  workflow_dispatch:
+    - cron: '30 22 * * *'    # 台北 06:30：早上上班前的新聞
+    - cron: '10 6 * * 1-5'   # 台北 14:10：台股收盤後更新股價與午間新聞
+  workflow_dispatch:          # 可在 Actions 頁面手動執行
 
-# 設定權限，允許寫入儲存庫
 permissions:
   contents: write
+
+concurrency:
+  group: news-scan
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
-    - name: 下載程式碼 (Checkout code)
-      uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: 設定 Python 環境
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.9'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
 
-    - name: 安裝必要套件
-      run: |
-        pip install -r requirements.txt
+      - name: 安裝套件
+        run: pip install -r requirements.txt
 
-    - name: 執行爬蟲程式
-      run: |
-        python daily_bot.py
+      - name: 蒐集新聞與股價
+        env:
+          # 選用：在 Settings → Secrets → Actions 新增 ANTHROPIC_API_KEY，即會自動產生「今日重點」AI 摘要
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python daily_bot.py
 
-    - name: 提交並更新報告 (Commit & Push)
-      run: |
-        git config --global user.name "MGCooling-Bot"
-        git config --global user.email "bot@mgcooling.com"
-        
-        # --- 關鍵修改 ---
-        # 同時加入 README.md (文字報告) 與 news.json (網頁資料)
-        git add README.md news.json
-        
-        # 如果有變更才提交，避免錯誤
-        git commit -m "Auto-update: Daily AI Cooling News & JSON Data" || exit 0
-        git push
+      - name: 提交更新
+        run: |
+          git config user.name  "MGCooling-Bot"
+          git config user.email "bot@mgcooling.com"
+          git add README.md data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto-update: $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
