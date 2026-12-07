@@ -272,7 +272,7 @@ def ai_summary(items, cfg):
         r = requests.post(
             "https://api.anthropic.com/v1/messages",
             headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 800,
+            json={"model": os.environ.get("ANTHROPIC_MODEL") or "claude-haiku-5-5", "max_tokens": 800,
                   "messages": [{"role": "user", "content": prompt}]},
             timeout=60,
         )
