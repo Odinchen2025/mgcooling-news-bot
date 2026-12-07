@@ -30,7 +30,7 @@ v2 已在雲端工作區寫好並實際測試過：真的抓了 Google News 和�
 | `config.json` | 新增 | 取代 `keywords.txt`；分類、搜尋字串、排除字、標籤、個股都在這裡設定 |
 | `data/news.json` | 新增 | 滾動資料庫（保留 30 天），已預先放入 12/07 的資料 |
 | `README.md` | 改由程式產生 | 文字版日報，在 GitHub 上瀏覽用 |
-| `.github/workflows/daily_scan.yml` | 改寫 | 每天跑兩次、actions v4/v5、Python 3.12、`concurrency`、`pull --rebase` |
+| `.github/workflows/daily_scan.yml` | 改寫 | 每天跑兩次、checkout v5 / setup-python v6、Python 3.13（Ubuntu 26.04 沒有 3.9 和 3.12 的預編版本）、`concurrency`、`pull --rebase` |
 | `.nojekyll` | 新增 | 關掉 Jekyll，讓 Pages 直接提供 `index.html` |
 | `.gitignore` | 新增 | `__pycache__/` |
 | `keywords.txt`、`news.json`（根目錄）、`_config.yml`、`assets/css/style.scss` | 刪除 | v2 不再使用 |
