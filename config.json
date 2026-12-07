@@ -3,10 +3,13 @@
   "keep_days": 30,
   "per_query": 8,
   "company_profile": {
-    "_說明": "首頁最上方「元鈦科技」專區。certifications 可自行增減；link 可留空。",
-    "name": "元鈦科技 MGCooling",
-    "legal_name": "META Green Cooling technology Co Ltd",
+    "_說明": "首頁最上方「元鈦科技」專區。certifications 可自行增減；link 可留空。此檔不會被每日自動更新覆寫。",
+    "name": "元鈦科技股份有限公司",
+    "legal_name": "META GREEN COOLING TECHNOLOGY CO., LTD.",
     "tagline": "AI 伺服器液冷散熱解決方案",
+    "website": "https://mg-cooling.com/",
+    "logo": "assets/mgc-logo-banner.png",
+    "stock_code": "7892",
     "certifications": [
       {
         "badge": "UL",
@@ -25,10 +28,22 @@
         "name": "UL TEC 測試報告",
         "detail": "ITAV・文件 ITAV.3292205",
         "link": "https://productiq.ulprospector.com/"
+      },
+      {
+        "badge": "CE",
+        "name": "CE 認證（歐盟）",
+        "detail": "已通過機種：TC-588、TC1288（380V~480V）、TLS69、SC088-B、SC088-T、SC130、AC006、AC025、AC035/AC035-A、AC035B/AC035C"
       }
     ],
     "models": "認證型號：TLS69、TC588 / TC1288 / TC1688 / TC2588 系列",
     "verify_note": "可至 UL Product iQ 搜尋「E542149」或「META Green Cooling」查證"
+  },
+  "official_site": {
+    "_說明": "官網「最新消息」頁所用的文章分類。每日排程寫入 data/news.json 的 official_news；抓取失敗時沿用上一筆，不會清空。",
+    "posts_api": "https://mg-cooling.com/wp-json/wp/v2/posts",
+    "category_id": 21,
+    "source_name": "元鈦官網",
+    "page": "https://mg-cooling.com/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/"
   },
   "exclude_keywords": [
     "Casio",

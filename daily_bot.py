@@ -4,6 +4,7 @@ MGCooling 產業情報站 — 每日自動蒐集
 - 去重、去雜訊、依時間排序、標註商機標籤
 - 抓相關個股行情（Yahoo Finance，失敗時沿用上次資料）
 - 若設定 ANTHROPIC_API_KEY，產生「今日三大重點」AI 摘要（可選）
+- 依 config.json 的 official_site 抓官網「最新消息」，寫入 official_news
 - 輸出 data/news.json（滾動保留 keep_days 天）與 README.md（文字版日報）
 """
 import html
@@ -285,6 +286,83 @@ def ai_summary(items, cfg):
         return None
 
 
+# ---------------------------------------------------------------- official site news
+def _plain(raw):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", raw or ""))).strip()
+
+
+def fetch_official_news(cfg, old_official):
+    """抓官網最新消息。失敗時回傳 None，呼叫端沿用上一筆，避免把清單清空。"""
+    conf = cfg.get("official_site") or {}
+    api = conf.get("posts_api")
+    cat = conf.get("category_id")
+    if not api or not cat:
+        return None
+    source = conf.get("source_name") or "元鈦官網"
+    old_by_id = {i["id"]: i for i in (old_official or []) if isinstance(i, dict) and i.get("id")}
+    posts = []
+    try:
+        page = 1
+        while page <= 10:
+            url = api + "?" + urllib.parse.urlencode({
+                "categories": cat,
+                "per_page": 100,
+                "page": page,
+                "orderby": "date",
+                "order": "desc",
+                "_fields": "id,date_gmt,link,title",
+            })
+            r = requests.get(url, headers=UA, timeout=20)
+            if r.status_code == 400 and page > 1:
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not isinstance(batch, list):
+                raise ValueError("官網回傳不是文章清單")
+            posts.extend(batch)
+            total_pages = int(r.headers.get("X-WP-TotalPages") or 1)
+            if page >= total_pages or not batch:
+                break
+            page += 1
+    except Exception as e:
+        print(f"  ⚠️ 官網最新消息抓取失敗，沿用上次資料: {e}")
+        return None
+
+    out, seen = [], set()
+    for p in posts:
+        title = _plain((p.get("title") or {}).get("rendered"))
+        link = (p.get("link") or "").strip()
+        if not title or not link or "/en/" in link:
+            continue
+        oid = f"official-{p.get('id')}"
+        if oid in seen:
+            continue
+        seen.add(oid)
+        try:
+            published = datetime.fromisoformat(p.get("date_gmt") or "").replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        prev = old_by_id.get(oid) or {}
+        out.append({
+            "id": oid,
+            "title": title,
+            "source": source,
+            "link": link,
+            "published": published.isoformat(),
+            "first_seen": prev.get("first_seen") or published.isoformat(),
+            "category": "company",
+            "query": "官網最新消息",
+            "tags": tag_item(title, cfg.get("tags", [])),
+            "origin": "official",
+        })
+    if not out:
+        print("  ⚠️ 官網最新消息是空的，沿用上次資料")
+        return None
+    out.sort(key=lambda x: x["published"], reverse=True)
+    print(f"📰 官網最新消息 {len(out)} 則")
+    return out
+
+
 # ---------------------------------------------------------------- README (文字版)
 def write_readme(data, cfg):
     gen = datetime.fromisoformat(data["generated_at"]).astimezone(TW)
@@ -298,8 +376,11 @@ def write_readme(data, cfg):
     if data.get("summary"):
         lines += ["## ✨ 今日重點（AI 摘要）", ""] + [f"- {b}" for b in data["summary"]] + [""]
     for cat in cfg["categories"]:
-        its = [i for i in data["items"] if i["category"] == cat["id"]
-               and (cat["id"] == "company" or datetime.fromisoformat(i["published"]) >= since)][:6]
+        if cat["id"] == "company" and data.get("official_news"):
+            its = data["official_news"][:6]
+        else:
+            its = [i for i in data["items"] if i["category"] == cat["id"]
+                   and (cat["id"] == "company" or datetime.fromisoformat(i["published"]) >= since)][:6]
         if not its:
             continue
         lines += [f"## {cat.get('icon', '')} {cat['name']}", ""]
@@ -320,6 +401,11 @@ def main():
     old = load_json(DATA_PATH, {})
 
     items, added = collect_news(cfg, old.get("items", []))
+    official = fetch_official_news(cfg, old.get("official_news") or [])
+    if official is None:
+        official = old.get("official_news") or []
+        if official:
+            print(f"📰 沿用上次官網最新消息 {len(official)} 則")
     stocks = fetch_stocks(cfg, old.get("stocks", []))
     summary = ai_summary(items, cfg)  # 未設定金鑰時為 None；舊摘要不沿用，避免過時資訊被當成今日重點
     data = {
@@ -333,6 +419,7 @@ def main():
         ],
         "tags": [{"name": t["name"], "icon": t["icon"]} for t in cfg.get("tags", [])],
         "stocks": stocks,
+        "official_news": official,
         "items": items,
     }
     os.makedirs("data", exist_ok=True)
