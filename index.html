@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MGCooling 產業情報站</title>
+<title>MGC Intelligence V2.0｜全球液冷產業戰情室</title>
 <meta name="description" content="元鈦科技 MGCooling 每日液冷散熱、AI 與科技產業情報">
 <meta name="theme-color" content="#123445">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,14 +165,17 @@ footer a{color:var(--flow)}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/intelligence-v2.css">
+<script defer src="assets/intelligence-engine.js"></script>
+<script defer src="assets/intelligence-ui.js"></script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="head">
       <div class="brand">
-        <h1>MGCooling 產業情報站</h1>
-        <p>液冷散熱・AI 伺服器・科技產業，每天早上自動整理</p>
+        <h1>MGCooling 產業情報站 <small style="font-size:.48em">V2.0</small></h1>
+        <p>全球液冷產業｜經營・商機・工程品質</p>
       </div>
       <div class="stamp" id="stamp"><strong>載入中…</strong></div>
     </div>
@@ -181,47 +184,23 @@ footer a{color:var(--flow)}
 </header>
 
 <main class="wrap">
-  <section class="spot" id="spot" hidden>
-    <div class="spot-head">
-      <a class="logo-link" id="spot-logo-link" hidden>
-        <img id="spot-logo" alt="" width="845" height="97">
-      </a>
-      <p class="stock-code" id="stock-code"></p>
-      <div class="spot-name-row">
-        <h2 id="spot-name"></h2>
-        <a class="site-link" id="spot-site" hidden>官網</a>
-      </div>
-      <p class="sub" id="spot-tag"></p>
-    </div>
-    <div class="spot-grid">
-      <div>
-        <h3>認證與資格</h3>
-        <ul class="certs" id="certs"></ul>
-        <p class="spot-note" id="spot-note"></p>
-      </div>
-      <div>
-        <h3>元鈦最新報導</h3>
-        <div id="spot-news"></div>
-        <button class="btn" id="spot-more" type="button" hidden>顯示較早的消息</button>
-      </div>
-    </div>
-  </section>
+  <div id="intelligence-v2" aria-label="MGC 戰情室"></div>
 
   <section id="brief-sec" hidden>
     <div class="brief">
-      <h2>今日重點</h2>
+      <h2>選用 AI 摘要（原版）</h2>
       <ul id="brief"></ul>
     </div>
   </section>
 
   <section>
     <h2>業務快報</h2>
-    <p class="sub">散熱同業與伺服器客戶最近 3 天的動態</p>
+    <p class="sub">重點類別最近 3 天的動態（原版快報）</p>
     <div class="priority" id="priority"></div>
   </section>
 
   <section>
-    <h2>全部新聞</h2>
+    <h2>全部新聞｜原始資料庫</h2>
     <div class="bar">
       <div class="chips" id="chips" role="group" aria-label="分類"></div>
       <div class="tools">
@@ -238,6 +217,32 @@ footer a{color:var(--flow)}
     <button class="btn more" id="more" hidden>顯示更多</button>
   </section>
 
+  <section class="spot" id="spot" hidden>
+    <div class="spot-head">
+      <a class="logo-link" id="spot-logo-link" hidden>
+        <img id="spot-logo" alt="" width="845" height="97">
+      </a>
+      <p class="stock-code" id="stock-code"></p>
+      <div class="spot-name-row">
+        <h2 id="spot-name"></h2>
+        <a class="site-link" id="spot-site" hidden>官網</a>
+      </div>
+      <p class="sub" id="spot-tag"></p>
+    </div>
+    <div class="spot-grid">
+      <div>
+        <h3>認證與資格（既有資料，適用型號待原始文件核對）</h3>
+        <ul class="certs" id="certs"></ul>
+        <p class="spot-note" id="spot-note"></p>
+      </div>
+      <div>
+        <h3>元鈦最新報導</h3>
+        <div id="spot-news"></div>
+        <button class="btn" id="spot-more" type="button" hidden>顯示較早的消息</button>
+      </div>
+    </div>
+  </section>
+
   <section class="market" id="market" hidden>
     <div class="market-title"><span>相關個股（紅漲綠跌）</span><span id="mkt-time"></span></div>
     <div class="tiles" id="tiles"></div>
@@ -246,7 +251,7 @@ footer a{color:var(--flow)}
 
 <footer>
   <div class="wrap">
-    資料來源：Google 新聞彙整各媒體、證交所／櫃買中心即時報價、Yahoo Finance。新聞標題與連結版權屬原媒體。
+    本網站供公開產業情報研究使用，非公司正式對外聲明。<br>資料來源：Google 新聞彙整各媒體、證交所／櫃買中心即時報價、Yahoo Finance。新聞標題與連結版權屬原媒體。
     <br>想調整追蹤主題？編輯 <a href="https://github.com/Odinchen2025/mgcooling-news-bot/blob/main/config.json">config.json</a>，或到
     <a href="https://github.com/Odinchen2025/mgcooling-news-bot/actions/workflows/daily_scan.yml">GitHub Actions</a> 手動更新。
   </div>
@@ -510,6 +515,8 @@ footer a{color:var(--flow)}
     DATA = data; NOW = Date.now(); PROFILE = cfg && cfg.company_profile;
     DATA.categories.forEach(c => CAT[c.id] = c);
     readHash(); renderHeader(); renderSpot(PROFILE); renderMarket(); renderBrief(); renderPriority(); bind(); update();
+    const bootV2 = () => { try { if (window.mountMGC) window.mountMGC(DATA); } catch(e) { console.error('V2 dashboard:', e); } };
+    if (!window.mountMGC && document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', bootV2, {once:true}); else bootV2();
   }
   const getJSON = u => fetch(u + "?t=" + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   if (window.__NEWS__) start([window.__NEWS__, null]);
