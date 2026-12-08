@@ -108,3 +108,56 @@
 .v24-vendor-all{display:block;margin-top:8px;padding:8px 10px;border:0;border-radius:7px;background:var(--vendor-bg);color:var(--vendor-ink);font:inherit;font-size:.82rem;cursor:pointer}
 @media(max-width:820px){#intelligence-v2 .certs,#intelligence-v2 #spot-news{grid-template-columns:repeat(2,minmax(0,1fr))}.v24-vendor-grid{grid-template-columns:1fr}}
 @media(max-width:480px){#intelligence-v2 #spot-news{grid-template-columns:1fr}.v22-ai,.v22-topic-card .v22-ai{padding:12px}.v24-vendor{padding:12px}}
+
+/* V2.5 Morandi identity — a single role token drives every matching surface. */
+#intelligence-v2[data-role="all"],#intelligence-v2 .v23-role[data-role="all"]{--role-main:#626E76;--role-soft:#EEF1F3}
+#intelligence-v2[data-role="ceo"],#intelligence-v2 .v23-role[data-role="ceo"]{--role-main:#526685;--role-soft:#E9EDF5}
+#intelligence-v2[data-role="sales"],#intelligence-v2 .v23-role[data-role="sales"]{--role-main:#687C60;--role-soft:#EDF2E9}
+#intelligence-v2[data-role="engineering"],#intelligence-v2 .v23-role[data-role="engineering"]{--role-main:#806D91;--role-soft:#F0EBF4}
+#intelligence-v2 .v23-role{background:var(--role-soft);border:2px solid var(--role-main);color:#24323d;box-shadow:none}
+#intelligence-v2 .v23-role .v23-role-index,#intelligence-v2 .v23-role .v23-role-desc{color:#34434b}
+#intelligence-v2 .v23-role[aria-pressed=true]{background:var(--role-main);border-color:var(--role-main);color:white;box-shadow:0 3px 8px #1a263222}
+#intelligence-v2 .v23-role[aria-pressed=true] span{color:white}
+#intelligence-v2 .v23-editorial{--role-accent:var(--role-main);--role-dark:var(--role-main);--role-light:var(--role-soft);border-top:4px solid var(--role-main)}
+#intelligence-v2 .v23-lead{background:var(--role-main);border-top-color:var(--role-main)}
+#intelligence-v2 .v23-lead .v23-kicker,#intelligence-v2 .v23-lead>p:last-child{color:white}
+#intelligence-v2 .v23-action{background:var(--role-soft);border-color:var(--role-main)}
+#intelligence-v2 .v23-action-num{color:var(--role-main)}
+#intelligence-v2 .v23-view{background:var(--role-soft)}
+#intelligence-v2 .v23-source-list summary,#intelligence-v2 .v23-details summary,#intelligence-v2 .v23-editorial .v2-link{color:#34434b}
+#intelligence-v2 #news-radar,#intelligence-v2 .v23-map-link[href="#news-radar"],#intelligence-v2 .v23-map-link[href="#decision"]{--module-accent:var(--role-main);--module-soft:var(--role-soft);--module-ink:#34434b}
+#intelligence-v2 #news-radar .v2-card{border-left-color:var(--role-main)}
+#intelligence-v2 #spot,#spot,#intelligence-v2 .v23-map-link[href="#spot"]{--module-accent:#7E8F7A;--module-soft:#E9EEE5;--module-ink:#40563D}
+#intelligence-v2 #topic-centers,#topic-centers,#intelligence-v2 .v23-map-link[href="#topic-centers"]{--module-accent:#83779A;--module-soft:#F0EBF4;--module-ink:#514260}
+#intelligence-v2 #topic-feed,#topic-feed,#intelligence-v2 .v23-map-link[href="#topic-feed"]{--module-accent:#7B8C92;--module-soft:#E8EFF0;--module-ink:#40545D}
+#intelligence-v2 #company-watch,#company-watch,#intelligence-v2 .v23-map-link[href="#company-watch"]{--module-accent:#7F8A72;--module-soft:#EDF0E7;--module-ink:#44523C}
+#intelligence-v2 #cdu-benchmark,#cdu-benchmark,#intelligence-v2 .v23-map-link[href="#cdu-benchmark"]{--module-accent:#6C7F97;--module-soft:#E9EDF5;--module-ink:#405571}
+#intelligence-v2 #source-directory,#source-directory,#intelligence-v2 .v23-map-link[href="#source-directory"]{--module-accent:#8E8573;--module-soft:#F3EFE6;--module-ink:#5D513B}
+#intelligence-v2 #raw-archive,#raw-archive,#intelligence-v2 .v23-map-link[href="#raw-archive"]{--module-accent:#7C8188;--module-soft:#EEF0F2;--module-ink:#454E59}
+#intelligence-v2 .v23-map-link{background:var(--module-soft);border-left:4px solid var(--module-accent);color:var(--module-ink)}
+#intelligence-v2 .v23-map-num,#intelligence-v2 .v23-map-link div span{color:var(--module-ink)}
+#intelligence-v2 .v23-map-link:hover{box-shadow:inset 0 0 0 1px var(--module-accent)}
+#intelligence-v2 .v2-hero{background:linear-gradient(125deg,#4e5d66,#6b7d82);border-top-color:#9aa899}
+#intelligence-v2 .v2-hero p,#intelligence-v2 .v2-stats span{color:white}
+#intelligence-v2 #spot-news .item,#intelligence-v2 .certs li{background:#F3F5F0}
+#intelligence-v2 #spot-news .item:hover{background:#E9EEE5;border-color:#7E8F7A}
+#intelligence-v2 .v24-vendor[data-vendor=vertiv]{--vendor:#8A6F5A;--vendor-bg:#F1E8DE;--vendor-ink:#644A38}
+#intelligence-v2 .v24-vendor[data-vendor=motivair]{--vendor:#73856D;--vendor-bg:#E9EFE4;--vendor-ink:#40573C}
+#intelligence-v2 .v24-vendor[data-vendor=coolit]{--vendor:#7C6F93;--vendor-bg:#EEE9F3;--vendor-ink:#55456F}
+#intelligence-v2 .v24-vendor[data-vendor=delta]{--vendor:#6C86A1;--vendor-bg:#E6EDF5;--vendor-ink:#365675}
+#intelligence-v2 .v23-lead h3{font-size:clamp(1.65rem,3.4vw,2.75rem)}
+#intelligence-v2 .v2-heading,#raw-archive>h2{font-size:clamp(1.4rem,2.5vw,2rem)}
+#intelligence-v2 .v22-ai,#raw-archive .v22-ai,#intelligence-v2 .v22-topic-card .v22-ai{font-size:1.125rem;line-height:1.75}
+#intelligence-v2 .v22-ai strong,#raw-archive .v22-ai strong{font-size:.95rem}
+#intelligence-v2 .v23-view p,#intelligence-v2 .v23-action p,#intelligence-v2 .v23-risk p{font-size:1.0625rem}
+@media(max-width:560px){#intelligence-v2 .v23-lead h3{font-size:1.75rem}#intelligence-v2 .v22-ai,#raw-archive .v22-ai{font-size:1.125rem}}
+#intelligence-v2 .v22-topic-card[data-topic="ceo"],#raw-archive .v22-archive-card[data-category="company"]{--module-accent:#526685;--module-soft:#E9EDF5;--module-ink:#394C6D}
+#intelligence-v2 .v22-topic-card[data-topic="sales"],#raw-archive .v22-archive-card[data-category="customers"]{--module-accent:#687C60;--module-soft:#EDF2E9;--module-ink:#40573C}
+#intelligence-v2 .v22-topic-card[data-topic="competitor"],#raw-archive .v22-archive-card[data-category="competitors"]{--module-accent:#8A6F5A;--module-soft:#F1E8DE;--module-ink:#644A38}
+#intelligence-v2 .v22-topic-card[data-topic="tech"],#raw-archive .v22-archive-card[data-category="cooling_tech"],#raw-archive .v22-archive-card[data-category="tech"]{--module-accent:#6C86A1;--module-soft:#E6EDF5;--module-ink:#365675}
+#intelligence-v2 .v22-topic-card[data-topic="factory"],#raw-archive .v22-archive-card[data-category="factory"]{--module-accent:#626E76;--module-soft:#EEF1F3;--module-ink:#39464F}
+#intelligence-v2 .v22-topic-card[data-topic="quality"],#raw-archive .v22-archive-card[data-category="quality"]{--module-accent:#A17B80;--module-soft:#F4EAEC;--module-ink:#754A50}
+#intelligence-v2 .v22-topic-card[data-topic="si"],#raw-archive .v22-archive-card[data-category="si"]{--module-accent:#718A87;--module-soft:#E7EFED;--module-ink:#3F605D}
+#intelligence-v2 .v22-topic-card[data-topic="standards"],#raw-archive .v22-archive-card[data-category="standards"]{--module-accent:#806D91;--module-soft:#F0EBF4;--module-ink:#55456F}
+#raw-archive .v22-archive-card[data-category=datacenter],#raw-archive .v22-archive-card[data-category=ai],#raw-archive .v22-archive-card[data-category=chips]{--module-accent:#7B8C92;--module-soft:#E8EFF0;--module-ink:#40545D}
+#intelligence-v2 .v22-topic-card .v2-topic[aria-pressed=true]{background:var(--module-ink);border-color:var(--module-ink);color:white}
