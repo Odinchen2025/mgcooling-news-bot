@@ -5396,6 +5396,203 @@
     ]
    }
   },
-  "module_analyzed_at": "2026-12-08"
+  "module_analyzed_at": "2026-12-08",
+  "roles": {
+   "all": {
+    "headline": "需求與落地分開看，競爭走向高功率與全生命週期服務",
+    "summary": "關注建案融資及採購進度，同時比較 MW 級 CDU 的實際工況與冷卻液管理能力。",
+    "actions": [
+     "經營：按融資與採購里程碑分級商機",
+     "業務：追蹤越南建案的業主、EPC 與冷卻架構",
+     "工程：建立同工況比較及水質驗收基線"
+    ],
+    "insight_titles": [
+     "需求仍在，但新興雲端擴產的融資與建置風險上升",
+     "越南同奈建案應列為早期商機，而非確定訂單",
+     "MW 級 CDU 競爭加速，不能只比額定功率",
+     "液冷競爭從硬體延伸到冷卻液全生命週期服務"
+    ],
+    "sources": [
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "KN Holdings 官方公告",
+      "url": "https://knic.com.vn/kn-holdings-unveils-3-85-billion-in-planned-projects-at-knic-nam-long-thanh/",
+      "date": "2026-12-05",
+      "type": "原始公告"
+     },
+     {
+      "name": "The Investor",
+      "url": "https://theinvestor.vn/kn-holdings-uaes-reech-group-plan-28-bln-ai-data-center-complex-in-southern-vietnam-d20608.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Schneider Electric 官方新聞稿（GlobeNewswire）",
+      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412645/0/en/schneider-electric-and-veolia-announce-partnership-to-advance-lifecycle-services-for-data-center-liquid-cooling.html",
+      "date": "2026-12-01",
+      "type": "原始公告"
+     },
+     {
+      "name": "Dynalene 官方公告",
+      "url": "https://www.dynalene.com/dynalene-expands-fluid-care-program-for-data-centers-with-free-commissioning-assurance-and-free-5-year-proactive-fluid-care/",
+      "date": "2026-12-01",
+      "type": "原始公告索引；全文未能開啟"
+     }
+    ]
+   },
+   "ceo": {
+    "headline": "先管控建案轉換風險，再決定產能與產品布局",
+    "summary": "新興雲端業者的資本支出預測下修是特定市場風險，不等於整體液冷衰退；高功率與生命週期服務仍值得評估。",
+    "actions": [
+     "按已融資、已核准、已採購與早期意向區分商機",
+     "以確認里程碑滾動配置產能及長交期物料",
+     "評估 MW 級 CDU 與流體服務的差異化價值"
+    ],
+    "insight_titles": [
+     "需求仍在，但新興雲端擴產的融資與建置風險上升",
+     "MW 級 CDU 競爭加速，不能只比額定功率",
+     "液冷競爭從硬體延伸到冷卻液全生命週期服務"
+    ],
+    "sources": [
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Schneider Electric 官方新聞稿（GlobeNewswire）",
+      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412645/0/en/schneider-electric-and-veolia-announce-partnership-to-advance-lifecycle-services-for-data-center-liquid-cooling.html",
+      "date": "2026-12-01",
+      "type": "原始公告"
+     },
+     {
+      "name": "Dynalene 官方公告",
+      "url": "https://www.dynalene.com/dynalene-expands-fluid-care-program-for-data-centers-with-free-commissioning-assurance-and-free-5-year-proactive-fluid-care/",
+      "date": "2026-12-01",
+      "type": "原始公告索引；全文未能開啟"
+     }
+    ]
+   },
+   "sales": {
+    "headline": "越南建案列早期商機，先找決策鏈再談設備需求",
+    "summary": "優先核對業主、投資許可、EPC、ODM 與冷卻架構；不要把投資金額或建案容量直接換算為 CDU 訂單。",
+    "actions": [
+     "建立越南同奈建案追蹤卡，確認業主與 EPC",
+     "核對客戶融資、供電、採購與招標里程碑",
+     "取得機櫃功率及冷卻介面後再評估產品配適"
+    ],
+    "insight_titles": [
+     "越南同奈建案應列為早期商機，而非確定訂單",
+     "需求仍在，但新興雲端擴產的融資與建置風險上升"
+    ],
+    "sources": [
+     {
+      "name": "KN Holdings 官方公告",
+      "url": "https://knic.com.vn/kn-holdings-unveils-3-85-billion-in-planned-projects-at-knic-nam-long-thanh/",
+      "date": "2026-12-05",
+      "type": "原始公告"
+     },
+     {
+      "name": "The Investor",
+      "url": "https://theinvestor.vn/kn-holdings-uaes-reech-group-plan-28-bln-ai-data-center-complex-in-southern-vietnam-d20608.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "engineering": {
+    "headline": "同工況驗證 CDU，強化流體品質與可維護性",
+    "summary": "額定 MW 不代表現場可用性能；把 ATD、流量、差壓、故障降額與水質驗收納入產品及 SI 研究。",
+    "actions": [
+     "RD：取得 PQ 曲線、ATD 與備援降額條件",
+     "QA：建立清潔度、取樣點及冷卻液相容性驗證",
+     "SI：確認沖洗、FAT/SAT、維護與責任界面"
+    ],
+    "insight_titles": [
+     "MW 級 CDU 競爭加速，不能只比額定功率",
+     "液冷競爭從硬體延伸到冷卻液全生命週期服務"
+    ],
+    "sources": [
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Schneider Electric 官方新聞稿（GlobeNewswire）",
+      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412645/0/en/schneider-electric-and-veolia-announce-partnership-to-advance-lifecycle-services-for-data-center-liquid-cooling.html",
+      "date": "2026-12-01",
+      "type": "原始公告"
+     },
+     {
+      "name": "Dynalene 官方公告",
+      "url": "https://www.dynalene.com/dynalene-expands-fluid-care-program-for-data-centers-with-free-commissioning-assurance-and-free-5-year-proactive-fluid-care/",
+      "date": "2026-12-01",
+      "type": "原始公告索引；全文未能開啟"
+     }
+    ]
+   }
+  }
  }
 }
