@@ -5,7 +5,7 @@ MGCooling 產業情報站 — 每日自動蒐集
 - 抓相關個股行情（Yahoo Finance，失敗時沿用上次資料）
 - 若設定 ANTHROPIC_API_KEY，產生「今日三大重點」AI 摘要（可選）
 - 依 config.json 的 official_site 抓官網「最新消息」，寫入 official_news
-- 輸出 data/news.json（滾動保留 keep_days 天）與 README.md（文字版日報）
+- 輸出 data/staged-news.json（等待 ChatGPT 驗收發布；公開情報）
 """
 import html
 import json
@@ -22,7 +22,8 @@ import requests
 
 TW = timezone(timedelta(hours=8))
 NOW = datetime.now(timezone.utc)
-DATA_PATH = os.path.join("data", "news.json")
+DATA_PATH = os.path.join("data", "staged-news.json")
+PUBLISHED_PATH = os.path.join("data", "news.json")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
@@ -407,7 +408,7 @@ def main():
     cfg = load_json("config.json", None)
     if not cfg:
         raise SystemExit("❌ 找不到 config.json")
-    old = load_json(DATA_PATH, {})
+    old = load_json(DATA_PATH, load_json(PUBLISHED_PATH, {}))
 
     items, added = collect_news(cfg, old.get("items", []))
     official = fetch_official_news(cfg, old.get("official_news") or [])
@@ -416,7 +417,7 @@ def main():
         if official:
             print(f"📰 沿用上次官網最新消息 {len(official)} 則")
     stocks = fetch_stocks(cfg, old.get("stocks", []))
-    summary = ai_summary(items, cfg)  # 未設定金鑰時為 None；舊摘要不沿用，避免過時資訊被當成今日重點
+    summary = None  # ChatGPT editorial task owns analysis and publication; no paid API call.
     data = {
         "generated_at": NOW.isoformat(),
         "new_count": added,
@@ -434,8 +435,7 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    write_readme(data, cfg)
-    print("💾 已輸出 data/news.json 與 README.md")
+    print("💾 已輸出 data/staged-news.json，等待 AI 分析驗收發布；正式網站維持上一版")
 
 
 if __name__ == "__main__":
