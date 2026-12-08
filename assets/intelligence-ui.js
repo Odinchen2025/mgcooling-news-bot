@@ -9,10 +9,19 @@ function mountMGC(data){
  const title=(p,t,s)=>{add(p,"h2","v2-heading",t);if(s)add(p,"p","v2-muted",s)};
  const topics=E.topics,roleDefs=[["all","總覽"],["ceo","董事長／經營"],["sales","業務／商機"],["engineering","RD／工廠／QA／SI"]];
  let role="all",active="all",query="",limit=12;
- const hero=add(root,"div","v2-hero");add(hero,"p","v2-kicker","MGC INTELLIGENCE  /  V2.0");
+ const hero=add(root,"div","v2-hero");add(hero,"p","v2-kicker","MGC INTELLIGENCE  /  V2.1");
  add(hero,"h2","","全球 AI 液冷產業戰情室");
  add(hero,"p","","經營決策 × 業務商機 × 技術品質　｜　公開情報研究用途");
  const stats=add(hero,"div","v2-stats");for(const [n,v] of [["已收錄新聞",data.items.length],["優先情報 P0",ranked.filter(x=>x.score>=80).length],["事件候選",ranked.length],["更新日期",date(data.generated_at)]]){const b=add(stats,"div","");add(b,"strong","",String(v));add(b,"span","",n)}
+
+ const editorial=add(root,"section","v2-panel");
+ const ed=data.editorial;
+ if(ed && ed.source_generated_at===data.generated_at && ed.publisher==="ChatGPT" && ed.status==="reviewed" && Array.isArray(ed.insights) && ed.insights.length){
+  title(editorial,"AI 決策分析｜ChatGPT", "分析時間："+new Date(ed.analyzed_at).toLocaleString("zh-TW",{timeZone:"Asia/Taipei"})+"｜蒐集批次："+new Date(data.generated_at).toLocaleString("zh-TW",{timeZone:"Asia/Taipei"}));
+  add(editorial,"p","",ed.summary);
+  const grid=add(editorial,"div","v2-grid");
+  for(const x of ed.insights){const card=add(grid,"article","v2-card");add(card,"div","v2-meta",x.role+"｜可信度："+x.confidence);add(card,"h3","",x.title);for(const [label,value] of [["已知事實",x.fact],["AI 解讀",x.analysis],["建議行動",x.action],["反面證據／待確認",x.uncertainty]]){const p=add(card,"p","");add(p,"strong","",label+"：");add(p,"span","",value)}for(const s of x.sources||[]){const p=add(card,"p","v2-muted");link(p,s.name,s.url);add(p,"span",""," · "+s.date+" · "+s.type)}}
+ }else{title(editorial,"AI 決策分析｜等待正式驗收","目前尚無對應本批資料的正式 AI 分析，不以規則式摘要冒充。")}
  const nav=add(root,"nav","v2-nav");nav.setAttribute("aria-label","角色視角");const roleBtns=[];
  for(const [id,name] of roleDefs){const b=add(nav,"button","v2-btn",name);b.type="button";roleBtns.push([b,id]);b.addEventListener("click",()=>{role=id;active="all";limit=12;render()})}
  const briefing=add(root,"section","v2-panel");const topicsPanel=add(root,"section","v2-panel");const listPanel=add(root,"section","v2-panel");
@@ -24,7 +33,7 @@ function mountMGC(data){
  const heading=add(form,"span","v2-muted");const list=add(listPanel,"div","v2-grid");const more=add(listPanel,"button","v2-btn","顯示更多");more.type="button";more.addEventListener("click",()=>{limit+=12;renderList()});
  function scope(){return ranked.filter(x=>x.score>=40&&(role==="all"||x.topics.some(t=>E.roles[role].includes(t))))}
  function renderList(){const items=scope().filter(x=>(active==="all"||x.topics.includes(active))&&(!query||(x.title+" "+x.source+" "+x.topics.map(id=>topics.find(t=>t[0]===id)?.[1]).join(" ")).toLowerCase().includes(query)));heading.textContent=`${topics.find(t=>t[0]===active)?.[1]||"全部相關情報"}｜${items.length} 則候選`;list.replaceChildren();for(const x of items.slice(0,limit))item(list,x);if(!items.length)add(list,"p","v2-muted","目前無符合條件的公開情報。");more.hidden=items.length<=limit}
- function render(){for(const [b,id] of roleBtns)b.setAttribute("aria-pressed",String(role===id));briefing.replaceChildren();title(briefing,"今日決策摘要","依標題相關性排序，非已確認訂單、技術規格或 AI 推論。");const grid=add(briefing,"div","v2-grid");const fresh=scope().filter(x=>Date.parse(data.generated_at)-Date.parse(x.published)<=72*3600000&&x.score>=60).slice(0,5);for(const x of fresh)item(grid,x);if(!fresh.length)add(grid,"p","v2-muted","近三日無高關聯情報。");
+ function render(){for(const [b,id] of roleBtns)b.setAttribute("aria-pressed",String(role===id));briefing.replaceChildren();title(briefing,"新聞雷達｜規則排序","依標題相關性排序，與上方 ChatGPT 分析分開。");const grid=add(briefing,"div","v2-grid");const fresh=scope().filter(x=>Date.parse(data.generated_at)-Date.parse(x.published)<=72*3600000&&x.score>=60).slice(0,5);for(const x of fresh)item(grid,x);if(!fresh.length)add(grid,"p","v2-muted","近三日無高關聯情報。");
  topicsPanel.replaceChildren();title(topicsPanel,"八大情報中心","點選專區即可篩選；以實際新聞數量呈現。");const tiles=add(topicsPanel,"div","v2-topic-grid");for(const t of topics){const b=add(tiles,"button","v2-topic");b.type="button";b.setAttribute("aria-pressed",String(active===t[0]));add(b,"strong","",t[1]);add(b,"span","",`${ranked.filter(x=>x.score>=40&&x.topics.includes(t[0])).length} 則候選`);b.addEventListener("click",()=>{if(!E.roles[role].includes(t[0]))role="all";active=active===t[0]?"all":t[0];limit=12;render();listPanel.scrollIntoView({block:"start",behavior:"smooth"})})}renderList()}
  title(companyPanel,"企業與商機追蹤池","選擇企業即可搜尋現有新聞。名單為公開研究對象，非 MGC 客戶關係證明。");
  for(const [label,names] of [["CDU／散熱",["Vertiv","Schneider","Motivair","CoolIT","Boyd","台達電","奇鋐","雙鴻","nVent","Rittal","STULZ","三星"]],["AI／ODM",["NVIDIA","AMD","緯創","緯穎","廣達","鴻海","英業達","技嘉","Supermicro","Dell","HPE"]],["CSP／資料中心",["Microsoft","AWS","Google","Meta","Oracle","CoreWeave","Equinix","Digital Realty","NTT","Vantage","AirTrunk"]]]){add(companyPanel,"h3","",label);const g=add(companyPanel,"div","v2-nav");for(const n of names){const b=add(g,"button","v2-btn",n);b.type="button";b.addEventListener("click",()=>{role="all";active="all";query=n.toLowerCase();search.value=n;limit=12;render();listPanel.scrollIntoView({block:"start",behavior:"smooth"})})}}
