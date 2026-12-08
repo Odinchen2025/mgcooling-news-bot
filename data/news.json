@@ -107,7 +107,7 @@
   {
    "symbol": "3017.TW",
    "name": "奇鋐",
-   "price": 2570.0,
+   "price": 2570,
    "change_pct": -9.98,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -116,7 +116,7 @@
   {
    "symbol": "3324.TWO",
    "name": "雙鴻",
-   "price": 864.0,
+   "price": 864,
    "change_pct": -6.09,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -125,8 +125,8 @@
   {
    "symbol": "3653.TW",
    "name": "健策",
-   "price": 4590.0,
-   "change_pct": -10.0,
+   "price": 4590,
+   "change_pct": -10,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
    "stale": false
@@ -134,8 +134,8 @@
   {
    "symbol": "2308.TW",
    "name": "台達電",
-   "price": 1080.0,
-   "change_pct": -10.0,
+   "price": 1080,
+   "change_pct": -10,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
    "stale": false
@@ -143,7 +143,7 @@
   {
    "symbol": "3231.TW",
    "name": "緯創",
-   "price": 157.0,
+   "price": 157,
    "change_pct": -4.27,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -152,7 +152,7 @@
   {
    "symbol": "6669.TW",
    "name": "緯穎",
-   "price": 1440.0,
+   "price": 1440,
    "change_pct": -7.1,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -161,7 +161,7 @@
   {
    "symbol": "2317.TW",
    "name": "鴻海",
-   "price": 214.0,
+   "price": 214,
    "change_pct": -4.04,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -170,7 +170,7 @@
   {
    "symbol": "2382.TW",
    "name": "廣達",
-   "price": 262.0,
+   "price": 262,
    "change_pct": -2.96,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -179,7 +179,7 @@
   {
    "symbol": "2330.TW",
    "name": "台積電",
-   "price": 2140.0,
+   "price": 2140,
    "change_pct": -5.31,
    "currency": "TWD",
    "updated": "2026-12-07T19:04:36.567039+00:00",
@@ -4870,5 +4870,106 @@
    "query": "元鈦科技",
    "tags": []
   }
- ]
+ ],
+ "editorial": {
+  "publisher": "ChatGPT",
+  "status": "reviewed",
+  "source_generated_at": "2026-12-07T19:04:36.567039+00:00",
+  "analyzed_at": "2026-12-08T15:49:00+08:00",
+  "summary": "今日判斷：市場需求與建案落地速度必須分開評估；MW 級 CDU 及全生命週期服務是值得追蹤的兩條競爭軸。短期先把商機分級、規格比較條件與水質驗收方法落地。",
+  "insights": [
+   {
+    "role": "經營決策",
+    "confidence": "中（研究預測，非實績）",
+    "title": "需求仍在，但新興雲端擴產的融資與建置風險上升",
+    "fact": "Bloomberg Intelligence 對 2027–2030 年新興雲端業者資本支出預測由約 1.27 兆美元下修至 7548 億美元；DCD 於 12/7 報導。",
+    "analysis": "下修的是特定客群的多年預測，不是所有 AI 液冷需求下降四成。CDU 供應商的真正風險是建案延後、訂單轉換率與庫存，而非單純總市場規模。",
+    "action": "經營與業務：將商機按已融資、已核准、已採購、早期意向分層；產能與長交期料件以確認里程碑滾動配置。",
+    "uncertainty": "研究模型會變動；大型 CSP 不必然同方向，不能推定個別公司的訂單或營收下降。",
+    "sources": [
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   {
+    "role": "業務商機",
+    "confidence": "高（意向協議）；需求待核",
+    "title": "越南同奈建案應列為早期商機，而非確定訂單",
+    "fact": "KN Holdings 12/5 公告與 Reech Corporations Group 簽署預期投資 28 億美元的 AI 資料中心初步條款，園區第一階段基礎設施已大致完成。",
+    "analysis": "園區完成與資料中心設備採購是兩回事；現階段適合建立業主、EPC 與系統整合商的關係圖，不適合直接估算 CDU 台數。",
+    "action": "業務：追蹤投資許可、電力配額、EPC 選定、招標及冷卻架構；確認後才提升商機等級。",
+    "uncertainty": "液冷採用比例、產品規格、施工進度及 MGC 參與均未確認。",
+    "sources": [
+     {
+      "name": "KN Holdings 官方公告",
+      "url": "https://knic.com.vn/kn-holdings-unveils-3-85-billion-in-planned-projects-at-knic-nam-long-thanh/",
+      "date": "2026-12-05",
+      "type": "原始公告"
+     },
+     {
+      "name": "The Investor",
+      "url": "https://theinvestor.vn/kn-holdings-uaes-reech-group-plan-28-bln-ai-data-center-complex-in-southern-vietnam-d20608.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   {
+    "role": "競品與 RD",
+    "confidence": "中（媒體報導）",
+    "title": "MW 級 CDU 競爭加速，不能只比額定功率",
+    "fact": "DIGITIMES 12/7 與 Seoul Economic Daily 12/2 報導三星布局 4MW 級 CDU、目標 2027 年量產。",
+    "analysis": "高功率競爭涉及流量、差壓、ATD、維修空間及備援；單一 MW 數字不能代表現場可用冷卻能力。集中式架構也未必能取代所有 In-row 應用。",
+    "action": "RD／產品：建立同工況 benchmark，取得原廠曲線與故障切換資料，確認目標客群與產品路線。",
+    "uncertainty": "未取得原廠正式規格及量產、客戶認證證明；不視為已出貨產品。",
+    "sources": [
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   {
+    "role": "工廠／QA／SI",
+    "confidence": "高（公開合作與服務公告）；效益待驗",
+    "title": "液冷競爭從硬體延伸到冷卻液全生命週期服務",
+    "fact": "Schneider Electric 與 Veolia 12/1 宣布液冷生命週期服務合作；Dynalene 公告擴大 commissioning 與五年流體照護方案。",
+    "analysis": "業界正在把水質、流體監測、沖洗及維護整合為服務價值。對 CDU/SI 供應商而言，驗收後的可維護性與水質責任界面也可能成為差異化能力。",
+    "action": "QA／RD／SI：先建立公開通用的水質基線、取樣點、沖洗驗收及定期維護檢查表；依冷卻液與材料規格設定限值，不直接套用競品方案。",
+    "uncertainty": "公告中的服務承諾不等於已證實可靠度改善；須確認商用條款、測試條件及客戶責任界面。",
+    "sources": [
+     {
+      "name": "Schneider Electric 官方新聞稿（GlobeNewswire）",
+      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412645/0/en/schneider-electric-and-veolia-announce-partnership-to-advance-lifecycle-services-for-data-center-liquid-cooling.html",
+      "date": "2026-12-01",
+      "type": "原始公告"
+     },
+     {
+      "name": "Dynalene 官方公告",
+      "url": "https://www.dynalene.com/dynalene-expands-fluid-care-program-for-data-centers-with-free-commissioning-assurance-and-free-5-year-proactive-fluid-care/",
+      "date": "2026-12-01",
+      "type": "原始公告索引；全文未能開啟"
+     }
+    ]
+   }
+  ]
+ }
 }
