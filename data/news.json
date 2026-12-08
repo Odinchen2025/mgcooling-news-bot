@@ -4970,6 +4970,432 @@
      }
     ]
    }
-  ]
+  ],
+  "modules": {
+   "company": {
+    "summary": "官網與媒體近期聚焦元鈦液冷成長；業務可引用正式公開資訊，但財務數字、認證型號與客戶關係須回查公告。",
+    "sources": [
+     {
+      "name": "富聯網",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRUVwYXY3Z01JRWJxazBnS3dtSDRkYl91dVpyWUtKQjJuZHlxTFdCUE9ESzNHclkwc3R5VkFySmkyMmIwT1RuTDdESlgwc2l4TUx5ZzdsblVEYkxBM0hYNnI2SGZfOUpfRTVQTl9PR1VuMmwzb0pWVEV3R0xyTjJUVlhIb243MjQ2?oc=5",
+      "date": "2026-11-30",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "經理人",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aZHhmT09TZFpOMDB2cnlfNHpUOFNFYTZsWFB6UFV5S3UzSjJIVlN5STc3M3phZkMtcFJHQXk2cTBnc1ZkMTdNTkR1QjAzOFpaZmptQmxVMmNEMmI2aXNlaw?oc=5",
+      "date": "2026-11-18",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "radar": {
+    "summary": "優先把市場資本支出與專案落地分開，再看 MW 級 CDU、液冷生命週期服務。排除單純股價文章；下列新聞保留原始來源供追蹤。",
+    "sources": [
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "watchlist": {
+    "summary": "先追蹤已公布投資意向的資料中心與 MW 級競品；企業名單只作公開研究，不代表元鈦客戶或合作。業務應以 EPC、ODM、採購與冷卻架構作商機升級條件。",
+    "sources": [
+     {
+      "name": "KN Holdings 官方公告",
+      "url": "https://knic.com.vn/kn-holdings-unveils-3-85-billion-in-planned-projects-at-knic-nam-long-thanh/",
+      "date": "2026-12-05",
+      "type": "原始公告"
+     },
+     {
+      "name": "The Investor",
+      "url": "https://theinvestor.vn/kn-holdings-uaes-reech-group-plan-28-bln-ai-data-center-complex-in-southern-vietnam-d20608.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "benchmark": {
+    "summary": "公開市場已涵蓋 600 kW 至 3 MW 級產品及 800 VDC 展示方案。Vertiv 公布 4°C ATD 與流量，其他廠商部分未公開工況。建議先比較相同 ATD、有效流量、可用揚程、N+1 故障降額、濾網與維修性，勿直接排名；台達 800 VDC 產品應另查電氣安全與量產狀態。",
+    "sources": [
+     {
+      "name": "Vertiv 技術手冊",
+      "url": "https://www.vertiv.com/49daea/globalassets/shared/vertiv-coolchip-cdu-br-en-gl-sl-80233-web.pdf#page=8",
+      "date": "2026-12-08 查閱",
+      "type": "原廠手冊（文字版）"
+     },
+     {
+      "name": "Motivair 公告",
+      "url": "https://www.motivaircorp.com/news/motivair-by-schneider-electric-announces-new-cdu/",
+      "date": "2026-01-21",
+      "type": "原廠公告"
+     },
+     {
+      "name": "台達 COMPUTEX 2026",
+      "url": "https://www.deltaww.com/zh-TW/landing/Computex-2026",
+      "date": "2026-12-08 查閱",
+      "type": "原廠展覽頁"
+     },
+     {
+      "name": "CoolIT CHx3000",
+      "url": "https://www.coolitsystems.com/cdu-product/chx3000/",
+      "date": "2026-12-08 查閱",
+      "type": "原廠搜尋摘要，全文未開啟"
+     }
+    ]
+   },
+   "sources": {
+    "summary": "本批尚無足以確認新版強制規範的正式條文。優先查 OCP、ASHRAE、NVIDIA 公開文件與認證原始紀錄；客戶要求與產業指引分開管理。",
+    "sources": [
+     {
+      "name": "Detroit Free Press",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOcVRDaXlmZUpCa3dndWIwc2NYMGxWelp6TlhSeTh0SmNsM1ZNeW4tVE14QS1nSU1RMXFLYzB2UklxaXNOODdST3MyZmRWMGNRVzcwSDdDQ0hHM056cHYzb2tUdXBjSzVvYmc1M1RDY3FGdXhIcm9id1owY2YtYVlWaWtzTnJydXIzZjlsZlJKejExSWx1a2QyZFVDRnRmOFZlLXJxVUNTcUdoeHhkQjMzZnlnNHJkVEwzY0tBMQ?oc=5",
+      "date": "2026-11-27",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Data Centre Solutions",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOU3lyMVI1aGY5SE1ZTXI0c3RGVV96bTZnX2duN09pY0tuVzNaVXhDSTJQYm5LSUVjV29ySWZSZ1FDcUttaUJoR3N0M1c4RTRiWFRRT2p6RkFFSmhubUhQU2hMNU4xaVdldG4zdXZxVHpDWTlRN2xJVF9qNWJVenE2T2VEeEdhM1h5MFQ1RDZPMkc5ajdHYjQ3V3h2ZHoyQ21TbkV2WlIzdUJKUHJoVVY3SG1DS0NpbzJJNm5tRjZDUlhKQjZ6?oc=5",
+      "date": "2026-11-20",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "archive": {
+    "summary": "原始資料庫保留來源及日期，按分類顯示前三則，展開可查全部；AI 評論不替代原文。部分分類無資料時維持空狀態。",
+    "sources": []
+   }
+  },
+  "categories": {
+   "company": {
+    "summary": "官網與媒體近期聚焦元鈦液冷成長；業務可引用正式公開資訊，但財務數字、認證型號與客戶關係須回查公告。",
+    "sources": [
+     {
+      "name": "富聯網",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRUVwYXY3Z01JRWJxazBnS3dtSDRkYl91dVpyWUtKQjJuZHlxTFdCUE9ESzNHclkwc3R5VkFySmkyMmIwT1RuTDdESlgwc2l4TUx5ZzdsblVEYkxBM0hYNnI2SGZfOUpfRTVQTl9PR1VuMmwzb0pWVEV3R0xyTjJUVlhIb243MjQ2?oc=5",
+      "date": "2026-11-30",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "經理人",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aZHhmT09TZFpOMDB2cnlfNHpUOFNFYTZsWFB6UFV5S3UzSjJIVlN5STc3M3phZkMtcFJHQXk2cTBnc1ZkMTdNTkR1QjAzOFpaZmptQmxVMmNEMmI2aXNlaw?oc=5",
+      "date": "2026-11-18",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "competitors": {
+    "summary": "同業營收與整合冷卻平台是兩條不同競爭訊號；優先追蹤 CDU 系統能力、服務與實際出貨，不以股價判斷產品競爭力。",
+    "sources": [
+     {
+      "name": "TVBS新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1xRG1aMzI0ZjU1RVNUSHJkTXYzaVlRWVNmc2hLaEIwQnU5czdGVi05QWpvM096dXEzTFlRQ1Zva29mR21WMEt6UEJBelFodw?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Data Centre Solutions",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQdENsaXltNGhCNy1UaXpLVTdmMGR0SEJKUGUwS3NnbE4xeUVxbUdfV2xfQ0ZZNlR3WG1BWXFNMXJYSHpqMU5FVDJ0NGFhOXZ3QzdBM2VCOU5VZEZ4aV9JdnJyMkRhWWlYUkRZTHAxbUg5c19pU2RpdkRtNDZNVDNjZ0RJTzNqV3FTYlhOMGxJa0t2LUwtYWcxT0hQNDdRODUzTG5tN09GcDJlc2hmNmhVWGNPS2REb2tMaXhVdDBYU0p0QXEtLWF1M2ZhanlNcEYxR0VqcFVPMFNjcnVXMDdzUW5xV1Y5VTNQNmQwSnJzT3lwUTRNMEZ2djhXQ1Z5dlBHSGcw?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "customers": {
+    "summary": "英業達報導顯示 GPU 以外的 ASIC 伺服器也值得追蹤。業務應按平台區分機櫃功率與冷卻架構，不把 ODM 營收直接換算成 CDU 訂單。",
+    "sources": [
+     {
+      "name": "DIGITIMES",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91T1o1bi15WHczVU5xdDdjSUNWNnFqNnI4VXBSLTJmbExKOXlqM3RfM0k2aWlNdS1OZ0haQy13T0MzeVI5bWRhdV9jQzJndEQ4M1g4VUNIYW9rZXo2alZib0F0a1k1dTVTZVdN?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "自由財經",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8telVKeHFqNmRBdEFJVEl4eGtwcXVzb0M0X2RFbEJXYW5MVmd1bGNqSXZwQnJqM2dQT2hqbmZ5VUxmNWNlbXRxeU40WDJxN3cxUEYyTWxlLVdSTTNjRzFn0gFkQVVfeXFMTldDRU52NVdXbmdmSmpZV3J4Qk5oZFR5dHdWUGNvZ1VHR1hvQVh5bzVsOWJGMVR4eDVaYy1tYUVHaFFLaWNtX0ZwWmREd0tQU0NzeEtNbjRiTWtsZkFWdmdQVEV4cg?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "cooling_tech": {
+    "summary": "噴霧冷卻與 MW 級 CDU 是不同技術方向；RD 宜先核對熱通量、工質、維護與現場驗證條件，不能假定可直接替代。",
+    "sources": [
+     {
+      "name": "ET Datacenters",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQTkljX0xkS0JrTUpYdEFEU09jcGNKRG8wUEZaMTZnLVFocXo3Wlp0V01tWVJtV3Z1emlVN18wdERMUWJwblJNTEFIeEZ5ckhHX0dZV2g1aTJLb2lWUEJNVGNzdU9xNHZpRnlWSXFjeGMxVGRRcmZtMnBoOGJhbkctLTVWV2tXWFhickJsbmJoeHVDVnE3NE9ITzFiTEpZbUlZZXRwanRPT3JGdWsycEhVS3AxbEhBRjc2Z0M1aU5hREZFNFVoVXZRU0pmZmtJOFhRMXNwTEhvOFEtb1Q2NTc1UkZXN0luNExlYWFZRm0tWG3SAfYBQVVfeXFMTVktblRoNEJnSVZQckhVekpJdXNLSnRublJkX2lvY2tJVHVWajNxeUxfRlVQaS1jZlpxVXBkME1kRW5qN0hFQUhVZlBGd3JkS2FVUERTZ3BuVUphZjUzdFFqM2JLUzEzZWVKVy1RaE1UNkRVQ0xjZVRTclc2ZU9PTXFUUGxhOTRBSV9wc1lDY0pmQ19fRTF5TGlsVFAzcjdzQ25Xa3BQTVBBOWRSUWI0NkU5NHBCb3RhT29OSU9RWWlIaW5hRDFtTVJXRWQ2cDdqRVE4dkZXVUhUNmU1VFpsMHRLZEZfeVBRaWg2cHVjUm5oaGM1dEJB?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "DIGITIMES",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQWpiVVhDTXhqTTMwZkRqQldMYmNrZzIxb3hTS1FLeWJTNHZhQ3psbGpzeTZydGxBdHQyaFpqMEhGMlBCVm1oMUl3VVlRSnA0TDZKUmNjUnVVVnZ5NFRLVjRQNUNWYmxNM2Z0UTR0N1NSS0cwRXJxNmF5UkY3cS14MzNWRkFvRW1DUFN6T1Rn?oc=5",
+      "date": "2026-12-06",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "chips": {
+    "summary": "GPU 與 ASIC 平台的成本效益競爭會改變部署組合；冷卻需求仍需依實際機櫃功率和液冷比例判定，性能／價格傳聞不足以估算需求。",
+    "sources": [
+     {
+      "name": "Digg",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9iaDA2ZEgtT19fcmwtbW9hR3ctcjRZSzZJMzZwY3FZLVlxVXZxMHF3WXA1eWxFRUhZUUxEbXRDaXpfdw?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1vRUJrc2tNRVB6TWJ3QmEyaUtfdUNUZVdGZTFhMHo5NDZkRW5fRFdIVEdfMzQ2U0R3c204d3VmYnBLbk5KZUV5MWVjZDFIRFE0Uk9nZFU1TXRud9IBX0FVX3lxTFBrUEVWSVBWWGF5Z1FyMUNiR1o0SnByTHVjcHB2cXlCbWktTWUwTVNRdEctT2pXRm9lOVkwR0dYbEctcmlvUmJBR3JlN2IyTWd4U3A3dEVTalE4X0pma0Vv?oc=5",
+      "date": "2026-12-06",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "datacenter": {
+    "summary": "新興雲端融資及建置時程成為重要變數。追蹤電力、許可、EPC 與採購里程碑，區分早期商機與落地需求。",
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONU5XN3hWT25BN2JxSGc4eXJXUVV5RjFfN2lINGh5V3FOa2FqQnVJRWY0b09WUGlRaXZJUmFPWW1UbkpldmxvNEZtVHVTV0pwTy1uX0wyYmhBQzZZQm9YdGtGT0gxVlQ5dXZnTzFKak02WUNPNWZfdVROZnR1VlN1MWtSdHEtaVN1aDIwRFgxcXBtLXJ1eUhMLS1wMVpyX3EwRUI4MlBHN2tGUFlMeWJTb3Vna2g?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5zX3d6Y0tMeC1iYlhiU2hDNEt2SWd4OUxuVWxmZS1zaElLb2RNWXhPOG5vRDJsTS1YWE5ZOE9LOHB6cGlLUkFmMnVNdGg3T28?oc=5",
+      "date": "2026-12-06",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "quality": {
+    "summary": "流體監測與 commissioning 維護服務顯示生命週期品質值得布局；優先確認取樣位置、清潔度、冷卻液相容性及服務責任。",
+    "sources": [
+     {
+      "name": "PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZzhmdTlMR2ROcGkxMnVad2RsMC1oWDZRc1lwMEhvemFrSEVSZmJiblVlUWNtaTMxT1lsTmdfODZyRjJRdVE5aU1XVncyQWh3N0M3d2xrd2loa3VEZUI2S2lBQWVQOVVhOWtrRDVPYWMwTWE2QUR5LWhrejM0bExSUkZFcU02QUpFRGVVQVF3WkY4bWxnckM2ZXl3LUh5cEM1MXozYmtVbjVwcmVEMmhjWHoyejBFcFdpWmhSOGtTcEdTTDhr?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Cincinnati Enquirer",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNN1dQSkVjdnN3Qm9BWG5hV29pUlVYT1RCNzVONUJOUlgyN09xTGFjbG50MVVTbjB1Mzg5S01CWXRzRWd4NnZxOTBGUDJ5and0WjV1bUttSHZiRk00ZFdGWHpGSDFBQUpWRjk2cmY2X0RWeTNEaXk3cTliYjAyUXQ4WVhNUklPbDhMQWhFMWpsQ2piTFJVdTRDZUVuQmM5d0c0UUVUQk0yM1pFaG1UZHdKNmxpZE5ZbFdqdHJjbXdRZjdfVjM5cy1ZUm11UWQ0U3BSZkF5dWRBU0lWanZLdVpMemRrY242NS1BdVpkSlV6OUNBTFpjTDZYVTFPWVBJaWpvMkE?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "si": {
+    "summary": "本批 SI 專屬分類尚無文章。可由流體照護訊號延伸研究沖洗、FAT/SAT 與水力平衡；目前不足以判定新增 SI 案件或工程規範。",
+    "sources": []
+   },
+   "standards": {
+    "summary": "互通性與驗證是目前值得研究的議題；零組件新品不是標準更新，須取得 OCP、ASHRAE、IEC 等正式文件及適用條件後才引用。",
+    "sources": [
+     {
+      "name": "Detroit Free Press",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOcVRDaXlmZUpCa3dndWIwc2NYMGxWelp6TlhSeTh0SmNsM1ZNeW4tVE14QS1nSU1RMXFLYzB2UklxaXNOODdST3MyZmRWMGNRVzcwSDdDQ0hHM056cHYzb2tUdXBjSzVvYmc1M1RDY3FGdXhIcm9id1owY2YtYVlWaWtzTnJydXIzZjlsZlJKejExSWx1a2QyZFVDRnRmOFZlLXJxVUNTcUdoeHhkQjMzZnlnNHJkVEwzY0tBMQ?oc=5",
+      "date": "2026-11-27",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Data Centre Solutions",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOU3lyMVI1aGY5SE1ZTXI0c3RGVV96bTZnX2duN09pY0tuVzNaVXhDSTJQYm5LSUVjV29ySWZSZ1FDcUttaUJoR3N0M1c4RTRiWFRRT2p6RkFFSmhubUhQU2hMNU4xaVdldG4zdXZxVHpDWTlRN2xJVF9qNWJVenE2T2VEeEdhM1h5MFQ1RDZPMkc5ajdHYjQ3V3h2ZHoyQ21TbkV2WlIzdUJKUHJoVVY3SG1DS0NpbzJJNm5tRjZDUlhKQjZ6?oc=5",
+      "date": "2026-11-20",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "factory": {
+    "summary": "本批工廠與供應鏈專屬分類尚無文章。先以公開產品的泵浦、過濾、備援與可維修性作為研究方向；未取得交期或供應短缺證據。",
+    "sources": []
+   },
+   "ai": {
+    "summary": "算力部署地域擴展與融資風險並存。避免把 AI 新聞一律視為液冷需求，須確認算力規模與機電建置。",
+    "sources": [
+     {
+      "name": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRV8yNkgzMG1FQXlJYWNyd0M1enhMQXdZY01Kdlo3OE9nb1FDMzdTYjJRWVAzSEdUejg2c2Vpa25FWldqR0ZDMkdHM2djM0lJcW1BNF9RQzJZLWl5bGUxR1BMeHR4c2ZPN09NajlmMTMycDZ6aEdGTEpMWDFzZUxQdlozaVpWRkdlaWF0N0FBSjlua2h3NTlDS0lFWk96X3Rk?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Natixis Corporate & Investment Banking - Natixis CIB",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWEVucHp0bnJzc1RKZTZkMUFLRDRLWlQ2NEhpQVFuZmFUZXU2TXZSRTczaUw5ajhfRzFIRXZNUkFJOFpacHdrMmtwbV9ob3l5WFN0MDJTVTdZemI4M0IxYV9pZ2NCSXRsOVBacmd0dU5TaXVoVW1QdFNSSWhLX0J0dUpWUnh0UXlRYWc?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "tech": {
+    "summary": "800 VDC 是值得注意的系統架構訊號；EE 應追蹤供電介面、隔離、保護與安全驗證，不能由電源架構直接推論 CDU 性能。",
+    "sources": [
+     {
+      "name": "TechNews 科技新報",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdXdOSjVFSllaMjBOVENlYlBmYnVRRU1xa213dEJnS3QzMjd1c2FXWlVFOFVPeGhCMzhKTW5sbHpkZlpWbVU4eGdSNnVMa3FjTnlCcVpkbFNBeTA2MTN5ZXQ5X1Zxa0VKWWExSTRvdVpkMTFabnZBT2tZSXlvT1lJWGFjM01EMzVLbEUzUWpFYlgxZjFMWmFHYWVYN0xLSGIy?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   }
+  },
+  "topics": {
+   "ceo": {
+    "summary": "下修的是特定客群的多年預測，不是所有 AI 液冷需求下降四成。CDU 供應商的真正風險是建案延後、訂單轉換率與庫存，而非單純總市場規模。",
+    "sources": [
+     {
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Bloomberg／Yahoo Finance",
+      "url": "https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "sales": {
+    "summary": "園區完成與資料中心設備採購是兩回事；現階段適合建立業主、EPC 與系統整合商的關係圖，不適合直接估算 CDU 台數。",
+    "sources": [
+     {
+      "name": "KN Holdings 官方公告",
+      "url": "https://knic.com.vn/kn-holdings-unveils-3-85-billion-in-planned-projects-at-knic-nam-long-thanh/",
+      "date": "2026-12-05",
+      "type": "原始公告"
+     },
+     {
+      "name": "The Investor",
+      "url": "https://theinvestor.vn/kn-holdings-uaes-reech-group-plan-28-bln-ai-data-center-complex-in-southern-vietnam-d20608.html",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "competitor": {
+    "summary": "高功率競爭涉及流量、差壓、ATD、維修空間及備援；單一 MW 數字不能代表現場可用冷卻能力。集中式架構也未必能取代所有 In-row 應用。",
+    "sources": [
+     {
+      "name": "DIGITIMES",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=1&cat=10&id=0000776965_VKJLGC8H5TT6LS64XVS1P",
+      "date": "2026-12-07",
+      "type": "媒體報導"
+     },
+     {
+      "name": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/02/samsung-to-mass-produce-4-mw-cooling-units-for-vera-rubin",
+      "date": "2026-12-02",
+      "type": "媒體報導"
+     }
+    ]
+   },
+   "tech": {
+    "summary": "公開市場已涵蓋 600 kW 至 3 MW 級產品及 800 VDC 展示方案。Vertiv 公布 4°C ATD 與流量，其他廠商部分未公開工況。建議先比較相同 ATD、有效流量、可用揚程、N+1 故障降額、濾網與維修性，勿直接排名；台達 800 VDC 產品應另查電氣安全與量產狀態。",
+    "sources": [
+     {
+      "name": "Vertiv 技術手冊",
+      "url": "https://www.vertiv.com/49daea/globalassets/shared/vertiv-coolchip-cdu-br-en-gl-sl-80233-web.pdf#page=8",
+      "date": "2026-12-08 查閱",
+      "type": "原廠手冊（文字版）"
+     },
+     {
+      "name": "Motivair 公告",
+      "url": "https://www.motivaircorp.com/news/motivair-by-schneider-electric-announces-new-cdu/",
+      "date": "2026-01-21",
+      "type": "原廠公告"
+     },
+     {
+      "name": "台達 COMPUTEX 2026",
+      "url": "https://www.deltaww.com/zh-TW/landing/Computex-2026",
+      "date": "2026-12-08 查閱",
+      "type": "原廠展覽頁"
+     },
+     {
+      "name": "CoolIT CHx3000",
+      "url": "https://www.coolitsystems.com/cdu-product/chx3000/",
+      "date": "2026-12-08 查閱",
+      "type": "原廠搜尋摘要，全文未開啟"
+     }
+    ]
+   },
+   "factory": {
+    "summary": "本批工廠與供應鏈專屬分類尚無文章。先以公開產品的泵浦、過濾、備援與可維修性作為研究方向；未取得交期或供應短缺證據。",
+    "sources": []
+   },
+   "quality": {
+    "summary": "流體監測與 commissioning 維護服務顯示生命週期品質值得布局；優先確認取樣位置、清潔度、冷卻液相容性及服務責任。",
+    "sources": [
+     {
+      "name": "PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZzhmdTlMR2ROcGkxMnVad2RsMC1oWDZRc1lwMEhvemFrSEVSZmJiblVlUWNtaTMxT1lsTmdfODZyRjJRdVE5aU1XVncyQWh3N0M3d2xrd2loa3VEZUI2S2lBQWVQOVVhOWtrRDVPYWMwTWE2QUR5LWhrejM0bExSUkZFcU02QUpFRGVVQVF3WkY4bWxnckM2ZXl3LUh5cEM1MXozYmtVbjVwcmVEMmhjWHoyejBFcFdpWmhSOGtTcEdTTDhr?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Cincinnati Enquirer",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNN1dQSkVjdnN3Qm9BWG5hV29pUlVYT1RCNzVONUJOUlgyN09xTGFjbG50MVVTbjB1Mzg5S01CWXRzRWd4NnZxOTBGUDJ5and0WjV1bUttSHZiRk00ZFdGWHpGSDFBQUpWRjk2cmY2X0RWeTNEaXk3cTliYjAyUXQ4WVhNUklPbDhMQWhFMWpsQ2piTFJVdTRDZUVuQmM5d0c0UUVUQk0yM1pFaG1UZHdKNmxpZE5ZbFdqdHJjbXdRZjdfVjM5cy1ZUm11UWQ0U3BSZkF5dWRBU0lWanZLdVpMemRrY242NS1BdVpkSlV6OUNBTFpjTDZYVTFPWVBJaWpvMkE?oc=5",
+      "date": "2026-12-07",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   },
+   "si": {
+    "summary": "本批 SI 專屬分類尚無文章。可由流體照護訊號延伸研究沖洗、FAT/SAT 與水力平衡；目前不足以判定新增 SI 案件或工程規範。",
+    "sources": []
+   },
+   "standards": {
+    "summary": "互通性與驗證是目前值得研究的議題；零組件新品不是標準更新，須取得 OCP、ASHRAE、IEC 等正式文件及適用條件後才引用。",
+    "sources": [
+     {
+      "name": "Detroit Free Press",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOcVRDaXlmZUpCa3dndWIwc2NYMGxWelp6TlhSeTh0SmNsM1ZNeW4tVE14QS1nSU1RMXFLYzB2UklxaXNOODdST3MyZmRWMGNRVzcwSDdDQ0hHM056cHYzb2tUdXBjSzVvYmc1M1RDY3FGdXhIcm9id1owY2YtYVlWaWtzTnJydXIzZjlsZlJKejExSWx1a2QyZFVDRnRmOFZlLXJxVUNTcUdoeHhkQjMzZnlnNHJkVEwzY0tBMQ?oc=5",
+      "date": "2026-11-27",
+      "type": "收錄標題／全文待核"
+     },
+     {
+      "name": "Data Centre Solutions",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOU3lyMVI1aGY5SE1ZTXI0c3RGVV96bTZnX2duN09pY0tuVzNaVXhDSTJQYm5LSUVjV29ySWZSZ1FDcUttaUJoR3N0M1c4RTRiWFRRT2p6RkFFSmhubUhQU2hMNU4xaVdldG4zdXZxVHpDWTlRN2xJVF9qNWJVenE2T2VEeEdhM1h5MFQ1RDZPMkc5ajdHYjQ3V3h2ZHoyQ21TbkV2WlIzdUJKUHJoVVY3SG1DS0NpbzJJNm5tRjZDUlhKQjZ6?oc=5",
+      "date": "2026-11-20",
+      "type": "收錄標題／全文待核"
+     }
+    ]
+   }
+  },
+  "module_analyzed_at": "2026-12-08"
  }
 }
