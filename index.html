@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MGC Intelligence V2.3｜全球液冷產業戰情室</title>
+<title>MGC Intelligence V2.4｜全球液冷產業戰情室</title>
 <meta name="description" content="元鈦科技 MGCooling 每日液冷散熱、AI 與科技產業情報">
 <meta name="theme-color" content="#123445">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,16 +165,16 @@ footer a{color:var(--flow)}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/intelligence-v2.css?v=2.3">
+<link rel="stylesheet" href="assets/intelligence-v2.css?v=2.4">
 <script defer src="assets/intelligence-engine.js"></script>
-<script defer src="assets/intelligence-ui.js?v=2.3"></script>
+<script defer src="assets/intelligence-ui.js?v=2.4"></script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="head">
       <div class="brand">
-        <h1>MGCooling 產業情報站 <small style="font-size:.48em">V2.3</small></h1>
+        <h1>MGCooling 產業情報站 <small style="font-size:.48em">V2.4</small></h1>
         <p>全球液冷產業｜經營・商機・工程品質</p>
       </div>
       <div class="stamp" id="stamp"><strong>載入中…</strong></div>
@@ -363,7 +363,7 @@ footer a{color:var(--flow)}
     const official = officialNews();
     const more = $("#spot-more");
     if (!official.length) {
-      const news = DATA.items.filter(i => i.category === "company").slice(0, 6);
+      const news = DATA.items.filter(i => i.category === "company").slice(0, 3);
       $("#spot-news").innerHTML = news.length ? news.map(i => `
         <a class="item" href="${esc(i.link)}" target="_blank" rel="noopener">
           <span class="t">${isNew(i) ? '<span class="new">新</span> ' : ""}${esc(i.title)}</span>
@@ -372,15 +372,15 @@ footer a{color:var(--flow)}
       if (more) more.hidden = true;
       return;
     }
-    const shown = spotNewsAll ? official : official.slice(0, 6);
+    const shown = spotNewsAll ? official : official.slice(0, 3);
     $("#spot-news").innerHTML = shown.map(i => `
       <a class="item" href="${esc(i.link)}" target="_blank" rel="noopener">
         <span class="t">${isNew(i) ? '<span class="new">新</span> ' : ""}${esc(i.title)}</span>
         <span class="m">${esc(i.source || "元鈦官網")}　${ymd(i.published)}</span>
       </a>`).join("");
     if (more) {
-      more.hidden = official.length <= 6;
-      more.textContent = spotNewsAll ? "收合較早的消息" : `顯示較早的消息（還有 ${official.length - 6} 則）`;
+      more.hidden = official.length <= 3;
+      more.textContent = spotNewsAll ? "收合較早的消息" : `顯示較早的消息（還有 ${official.length - 3} 則）`;
     }
   }
   function renderPriority() {
@@ -424,7 +424,7 @@ footer a{color:var(--flow)}
  $("#archive-ai").replaceChildren();note($("#archive-ai"),verified?ed.modules?.archive:null);
  $("#count").textContent=`符合篩選 ${list.length} 則｜每類預設 3 則，按需展開`;
  for(const cat of DATA.categories.filter(x=>state.cat==="all"||state.cat===x.id)){
-  const group=list.filter(i=>i.category===cat.id),card=el(root,"article",undefined,"v22-archive-card");el(card,"h3",cat.icon+" "+cat.name+" · "+group.length+" 則");note(card,verified?ed.categories?.[cat.id]:null);
+  const group=list.filter(i=>i.category===cat.id),card=el(root,"article",undefined,"v22-archive-card");card.dataset.category=cat.id;el(card,"h3",cat.icon+" "+cat.name+" · "+group.length+" 則");note(card,verified?ed.categories?.[cat.id]:null);
   const makeItem=(p,i)=>{const a=el(p,"div",undefined,"v22-archive-item");safeLink(a,i.title,i.link);el(a,"div",`${ymd(i.published)} · ${i.source}`, "v2-muted")};
   for(const i of group.slice(0,3))makeItem(card,i);
   if(!group.length)el(card,"p","目前篩選範圍無資料。","v2-muted");
