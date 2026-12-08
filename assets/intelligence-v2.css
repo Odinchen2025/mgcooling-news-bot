@@ -23,3 +23,13 @@
 .v2-table-wrap{overflow-x:auto}.v2-table{border-collapse:collapse;width:100%;min-width:680px;font-size:.84rem}.v2-table td,.v2-table th{padding:10px;text-align:left;border-bottom:1px solid #d3dee5;vertical-align:top}.v2-table th{background:#edf2f5}
 #intelligence-v2 [hidden]{display:none!important}
 @media(max-width:680px){.v2-grid{grid-template-columns:1fr}.v2-topic-grid,.v2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-nav .v2-btn{font-size:.84rem;padding:9px 11px}.v2-card{padding:12px}}
+
+/* V2.2 editorial-first compact cards */
+.v22-ai{border-left:3px solid #0a6e8a;background:#f2f7f8;border-radius:6px;padding:10px 13px;margin:10px 0;font-size:.86rem;line-height:1.65;color:#123445;overflow-wrap:anywhere}
+.v22-ai strong{color:#075c6c;display:block;font-size:.77rem;letter-spacing:.02em}.v22-ai p{margin:5px 0}.v22-ai details{font-size:.76rem;margin:4px 0}.v22-ai summary,.v22-expand summary{cursor:pointer;color:#075c79;font-weight:600}.v22-ai a{color:#075c79}
+.v22-topic-card{border:1px solid #d3dee5;border-radius:10px;padding:9px;min-width:0}.v22-topic-card .v2-topic{width:100%}.v22-topic-card .v22-ai{margin:8px 0 0;padding:8px;font-size:.8rem}
+.v22-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.v22-archive-card{background:white;border:1px solid #d3dee5;border-radius:12px;padding:14px;min-width:0}.v22-archive-card h3{font-size:.98rem;margin:0 0 9px}.v22-archive-item{padding:10px 0;border-top:1px solid #d3dee5;overflow-wrap:anywhere}.v22-archive-item a{font-weight:600;text-decoration:none;color:#123445;line-height:1.5}.v22-archive-item a:hover{text-decoration:underline}.v22-archive-item .v2-muted{margin:4px 0 0;font-size:.72rem}.v22-expand{margin-top:8px;font-size:.84rem}
+.v22-benchmark{min-width:1180px}.v22-benchmark td:first-child{font-weight:700;min-width:150px}.v22-benchmark td:nth-child(3){font-weight:700;white-space:nowrap}
+#intelligence-v2 .spot{margin:0}
+@media(max-width:900px){.v22-archive-grid,.v2-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.v22-archive-grid,.v2-topic-grid{grid-template-columns:1fr}}
