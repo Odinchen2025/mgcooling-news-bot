@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MGC Intelligence V2.0｜全球液冷產業戰情室</title>
+<title>MGC Intelligence V2.2｜全球液冷產業戰情室</title>
 <meta name="description" content="元鈦科技 MGCooling 每日液冷散熱、AI 與科技產業情報">
 <meta name="theme-color" content="#123445">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,14 +193,15 @@ footer a{color:var(--flow)}
     </div>
   </section>
 
-  <section>
+  <section hidden>
     <h2>業務快報</h2>
     <p class="sub">重點類別最近 3 天的動態（原版快報）</p>
     <div class="priority" id="priority"></div>
   </section>
 
   <section>
-    <h2>全部新聞｜原始資料庫</h2>
+    <h2>原始資料庫｜分類卡片</h2>
+    <div id="archive-ai"></div>
     <div class="bar">
       <div class="chips" id="chips" role="group" aria-label="分類"></div>
       <div class="tools">
@@ -243,10 +244,7 @@ footer a{color:var(--flow)}
     </div>
   </section>
 
-  <section class="market" id="market" hidden>
-    <div class="market-title"><span>相關個股（紅漲綠跌）</span><span id="mkt-time"></span></div>
-    <div class="tiles" id="tiles"></div>
-  </section>
+  
 </main>
 
 <footer>
@@ -263,7 +261,7 @@ footer a{color:var(--flow)}
   const $ = s => document.querySelector(s);
   const SITE = "https://odinchen2025.github.io/mgcooling-news-bot/";
   const WEEK = "日一二三四五六";
-  const state = { cat: "all", hours: 168, q: "", tag: null, limit: 60 };
+  const state = { cat: "all", hours: 720, q: "", tag: null, limit: 60 };
   let spotNewsAll = false;
   let DATA = null, PROFILE = null, CAT = {}, NOW = Date.now();
 
@@ -310,23 +308,6 @@ footer a{color:var(--flow)}
     const rgb = p >= 0 ? mix(base, [200, 64, 47]) : mix(base, [30, 132, 73]);
     return `rgb(${rgb.join(",")})`;
   }
-  function renderMarket() {
-    const s = DATA.stocks || [];
-    if (!s.length) return;
-    $("#market").hidden = false;
-    const latest = s.map(x => x.updated).sort().pop();
-    $("#mkt-time").textContent = `報價時間 ${md(latest)} ${hm(latest)}`;
-    $("#tiles").innerHTML = s.map(x => {
-      const c = x.change_pct;
-      const sign = c == null ? "" : c > 0 ? "▲" : c < 0 ? "▼" : "";
-      const code = x.symbol.split(".")[0];
-      return `<div class="tile${x.stale ? " stale-q" : ""}" style="background:${heat(c)}" title="${esc(x.symbol)}${x.stale ? "（報價未更新）" : ""}">
-        <span class="n">${esc(x.name)} ${/^\d/.test(code) ? code : ""}</span>
-        <span class="p">${x.price.toLocaleString("zh-TW")}</span>
-        <span class="c">${c == null ? "—" : `${sign} ${Math.abs(c).toFixed(2)}%`}</span></div>`;
-    }).join("");
-  }
-
   // ---------- brief + priority ----------
   function renderBrief() {
     if (!DATA.summary || !DATA.summary.length) return;
@@ -434,33 +415,29 @@ footer a{color:var(--flow)}
     $("#tags").innerHTML = (DATA.tags || []).map(t =>
       `<button class="tagf" data-tag="${esc(t.name)}" aria-pressed="${state.tag === t.name}">${t.icon} ${esc(t.name)}</button>`).join("");
   }
-  function renderFeed() {
-    const list = filtered();
-    const shown = list.slice(0, state.limit);
-    $("#count").textContent = list.length ? `共 ${list.length} 則${list.length > shown.length ? `，顯示前 ${shown.length} 則` : ""}` : "";
-    if (!list.length) {
-      $("#feed").innerHTML = `<p class="empty">這個條件下沒有新聞。試試放寬時間範圍、換個關鍵字，或取消標籤篩選。</p>`;
-      $("#more").hidden = true; return;
-    }
-    let html = "", cur = null, open = false;
-    for (const i of shown) {
-      const d = dayLabel(i.published);
-      if (d !== cur) { if (open) html += "</ul>"; html += `<h3 class="day">${d}</h3><ul class="feed">`; cur = d; open = true; }
-      const c = CAT[i.category] || {};
-      html += `<li class="row"><span class="time">${ageH(i.published) < 24 ? hm(i.published) : md(i.published)}</span>
-        <div><a href="${esc(i.link)}" target="_blank" rel="noopener">${hl(i.title)}</a>
-        <div class="meta">${isNew(i) ? '<span class="new">新</span>' : ""}<span class="cat">${esc(c.name || "")}</span><span>${esc(i.source)}</span>${(i.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></li>`;
-    }
-    html += "</ul>";
-    $("#feed").innerHTML = html;
-    $("#more").hidden = list.length <= shown.length;
-  }
+  function renderFeed(){
+ const list=filtered(),root=$("#feed");root.replaceChildren();root.classList.add("v22-archive-grid");
+ const ed=DATA.editorial,verified=ed&&ed.source_generated_at===DATA.generated_at&&ed.publisher==="ChatGPT"&&ed.status==="reviewed";
+ const el=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n};
+ const safeLink=(p,label,url)=>{try{const u=new URL(url,location.href);if(!["https:","http:"].includes(u.protocol))return;const a=el(p,"a",label);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer"}catch{}};
+ const note=(p,x)=>{const n=el(p,"aside",undefined,"v22-ai");el(n,"strong","AI 彙整｜ChatGPT");el(n,"p",x?.summary||"本批尚無已驗收的 AI 彙整。");if(x?.sources?.length){const d=el(n,"details");el(d,"summary","來源與依據");for(const s of x.sources){const l=el(d,"p",undefined,"v2-muted");safeLink(l,s.name,s.url);el(l,"span"," · "+s.date+" · "+s.type)}}};
+ $("#archive-ai").replaceChildren();note($("#archive-ai"),verified?ed.modules?.archive:null);
+ $("#count").textContent=`符合篩選 ${list.length} 則｜每類預設 3 則，按需展開`;
+ for(const cat of DATA.categories.filter(x=>state.cat==="all"||state.cat===x.id)){
+  const group=list.filter(i=>i.category===cat.id),card=el(root,"article",undefined,"v22-archive-card");el(card,"h3",cat.icon+" "+cat.name+" · "+group.length+" 則");note(card,verified?ed.categories?.[cat.id]:null);
+  const makeItem=(p,i)=>{const a=el(p,"div",undefined,"v22-archive-item");safeLink(a,i.title,i.link);el(a,"div",`${ymd(i.published)} · ${i.source}`, "v2-muted")};
+  for(const i of group.slice(0,3))makeItem(card,i);
+  if(!group.length)el(card,"p","目前篩選範圍無資料。","v2-muted");
+  if(group.length>3){const d=el(card,"details",undefined,"v22-expand");el(d,"summary",`展開其餘 ${group.length-3} 則`);for(const i of group.slice(3))makeItem(d,i)}
+ }
+ $("#more").hidden=true;
+}
   function update(resetLimit = true) {
     if (resetLimit) state.limit = 60;
     renderChips(); renderFeed();
     const h = new URLSearchParams();
     if (state.cat !== "all") h.set("cat", state.cat);
-    if (state.hours !== 168) h.set("h", state.hours);
+    if (state.hours !== 720) h.set("h", state.hours);
     if (state.tag) h.set("tag", state.tag);
     if (state.q) h.set("q", state.q);
     try { history.replaceState(null, "", h.toString() ? "#" + h : location.pathname); } catch (e) {}
@@ -470,18 +447,13 @@ footer a{color:var(--flow)}
   function digest() {
     const g = DATA.generated_at;
     const lines = [`【MGCooling 產業情報 ${md(g)}】`];
-    if (DATA.summary && DATA.summary.length) { lines.push("", "▍今日重點"); DATA.summary.forEach(s => lines.push("• " + s)); }
+    const ed=DATA.editorial;if(ed&&ed.source_generated_at===DATA.generated_at&&ed.publisher==="ChatGPT"&&ed.status==="reviewed"){lines.push("","▍AI 決策分析",ed.summary);for(const x of ed.insights||[])lines.push("• "+x.role+"："+x.title+"｜"+x.action)}
     DATA.categories.filter(c => c.priority).forEach(c => {
       const its = priorityItems(c.id, 4).filter(i => c.id !== "company" || ageH(i.published) <= 168);
       if (!its.length) return;
       lines.push("", "▍" + c.name);
       its.forEach(i => lines.push(`• ${i.title}（${i.source}）`));
     });
-    const tiles = (DATA.stocks || []).filter(s => s.change_pct != null && !s.stale);
-    if (tiles.length) {
-      lines.push("", "▍個股");
-      lines.push(tiles.map(s => `${s.name} ${s.change_pct > 0 ? "+" : ""}${s.change_pct}%`).join("、"));
-    }
     lines.push("", "完整內容：" + SITE);
     return lines.join("\n");
   }
@@ -506,7 +478,7 @@ footer a{color:var(--flow)}
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("cat")) state.cat = h.get("cat");
-    if (h.get("h")) state.hours = +h.get("h") || 168;
+    if (h.get("h")) state.hours = +h.get("h") || 720;
     if (h.get("tag")) state.tag = h.get("tag");
     if (h.get("q")) { state.q = h.get("q"); $("#q").value = state.q; }
   }
@@ -514,7 +486,7 @@ footer a{color:var(--flow)}
   function start([data, cfg]) {
     DATA = data; NOW = Date.now(); PROFILE = cfg && cfg.company_profile;
     DATA.categories.forEach(c => CAT[c.id] = c);
-    readHash(); renderHeader(); renderSpot(PROFILE); renderMarket(); renderBrief(); renderPriority(); bind(); update();
+    readHash(); renderHeader(); renderSpot(PROFILE); bind(); update();
     const bootV2 = () => { try { if (window.mountMGC) window.mountMGC(DATA); } catch(e) { console.error('V2 dashboard:', e); } };
     if (!window.mountMGC && document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', bootV2, {once:true}); else bootV2();
   }
