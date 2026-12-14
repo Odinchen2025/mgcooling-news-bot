@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '30 22 * * *'    # 台北 06:30：早上上班前的新聞
     - cron: '10 6 * * 1-5'   # 台北 14:10：台股收盤後更新股價與午間新聞
+    - cron: '17 23,0,1 * * *' # morning recovery
+    - cron: '47 6,7,8 * * 1-5' # afternoon recovery
   workflow_dispatch:          # 可在 Actions 頁面手動執行
 
 permissions:
@@ -20,15 +22,46 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Check current batch
+        id: batch
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          tz = timezone(timedelta(hours=8))
+          now = datetime.now(tz)
+          due = now.replace(hour=6, minute=30, second=0, microsecond=0)
+          if now < due:
+              due -= timedelta(days=1)
+          afternoon = due.replace(hour=14, minute=10)
+          if due.weekday() < 5 and now >= afternoon:
+              due = afternoon
+          try:
+              with open("data/staged-news.json", encoding="utf-8") as f:
+                  d = json.load(f)
+              stamp = datetime.fromisoformat(d["generated_at"])
+              fresh = due <= stamp <= now and bool(d.get("items")) and bool(d.get("categories"))
+          except (OSError, ValueError, TypeError, KeyError):
+              fresh = False
+          run = not fresh or os.environ["EVENT_NAME"] == "workflow_dispatch"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("run=" + str(run).lower(), file=f)
+          PY
+
       - uses: actions/setup-python@v6
+        if: steps.batch.outputs.run == 'true'
         with:
           python-version: '3.13'
           cache: pip
 
       - name: 安裝套件
+        if: steps.batch.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: 蒐集新聞與股價
+        if: steps.batch.outputs.run == 'true'
         env:
           # 選用：在 Settings → Secrets → Actions 新增 ANTHROPIC_API_KEY，即會自動產生「今日重點」AI 摘要
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -36,10 +69,11 @@ jobs:
         run: python daily_bot.py
 
       - name: 提交更新
+        if: steps.batch.outputs.run == 'true'
         run: |
           git config user.name  "MGCooling-Bot"
           git config user.email "bot@mgcooling.com"
-          git add README.md data/
+          git add data/staged-news.json
           git diff --cached --quiet && exit 0
           git commit -m "Auto-update: $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           git pull --rebase
