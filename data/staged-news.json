@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T16:10:39.967828+00:00",
- "new_count": 57,
+ "generated_at": "2026-12-16T02:12:58.403774+00:00",
+ "new_count": 37,
  "summary": null,
  "summary_at": null,
  "categories": [
@@ -107,82 +107,82 @@
   {
    "symbol": "3017.TW",
    "name": "奇鋐",
-   "price": 2205.0,
-   "change_pct": -5.57,
+   "price": 2085.0,
+   "change_pct": -5.44,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "3324.TWO",
    "name": "雙鴻",
-   "price": 765.0,
-   "change_pct": -5.32,
+   "price": 698.0,
+   "change_pct": -8.76,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "3653.TW",
    "name": "健策",
-   "price": 4800.0,
-   "change_pct": -4.48,
+   "price": 4465.0,
+   "change_pct": -6.98,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "2308.TW",
    "name": "台達電",
-   "price": 919.0,
-   "change_pct": -2.23,
+   "price": 894.0,
+   "change_pct": -2.72,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "3231.TW",
    "name": "緯創",
-   "price": 141.0,
-   "change_pct": -3.75,
+   "price": 135.0,
+   "change_pct": -4.26,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "6669.TW",
    "name": "緯穎",
-   "price": 1370.0,
-   "change_pct": -1.79,
+   "price": 1365.0,
+   "change_pct": -0.36,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "2317.TW",
    "name": "鴻海",
-   "price": 206.0,
-   "change_pct": -1.44,
+   "price": 204.5,
+   "change_pct": -0.73,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "2382.TW",
    "name": "廣達",
-   "price": 258.5,
-   "change_pct": -2.45,
+   "price": 260.5,
+   "change_pct": 0.77,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
    "symbol": "2330.TW",
    "name": "台積電",
-   "price": 2000.0,
-   "change_pct": -2.44,
+   "price": 1985.0,
+   "change_pct": -0.75,
    "currency": "TWD",
-   "updated": "2026-12-15T16:10:39.967828+00:00",
+   "updated": "2026-12-16T02:12:58.403774+00:00",
    "stale": false
   },
   {
@@ -519,6 +519,189 @@
  ],
  "items": [
   {
+   "id": "川湖提前擴產ai伺服器出貨仍受供應鏈牽動",
+   "title": "川湖提前擴產，AI伺服器出貨仍受供應鏈牽動",
+   "source": "台視全球資訊網",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdWJHWHlobGF5S3hCNm1zRmxERm5NQ2pvdEtBVE1WSTBZS09HSE5FcGRDaFVtREprTElhMUlZc3dyOW11S1h0WHlqbVktbGxQWTdYS01rZFNTdngzTVNCcmRpbERGbFFja0RmU3hUdlE2TTVXcTVIUmR5RmVucnd4VFExWWpqTFBabGM4VThDUVYwUQ?oc=5",
+   "published": "2026-12-16T02:03:45+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "訂單/合作",
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "熱門族群甲骨文資金無虞台ai鏈沾光",
+   "title": "《熱門族群》甲骨文資金無虞 台AI鏈沾光",
+   "source": "富聯網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcFhWek1ZMDVEamg0Q040LUhrQmRaRnc3S3Q5Q2xFUS1aVEl6SzkzWXNBOWJ5WFVaQVluaEo5Y01ZT0s5ZVFDc1AyVjZROXUwTXkzU3MxMlF1Y2YwdkEyUGo4aDkxQXNtNlJKZHFrOWdqUU5DZmR5eXNhMmM3ZF81eThDZ2gyTzBM?oc=5",
+   "published": "2026-12-15T23:54:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "competitors",
+   "query": "奇鋐 液冷",
+   "tags": []
+  },
+  {
+   "id": "鴻海廣達緯穎目標價誰最猛5大ai伺服器股法人只買這2檔冠軍明年eps估飆224元",
+   "title": "鴻海、廣達、緯穎目標價誰最猛？5大AI伺服器股法人「只買這2檔」 冠軍明年EPS估飆224元",
+   "source": "FTNN 新聞網",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9WbUd2eVFkQWFrV29xY3RRY09PRzlFUWxDYmlrdTN3QkMwdEJUa2IwUGxMdkhBdGxkMlpNYjdsSDZucjBTdkZUaXU5WQ?oc=5",
+   "published": "2026-12-15T23:50:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "customers",
+   "query": "鴻海 AI伺服器",
+   "tags": [
+    "財報/營收",
+    "股市/法人"
+   ]
+  },
+  {
+   "id": "台積電adr跌18輝達收119美元",
+   "title": "台積電ADR跌1.8% 輝達收119美元",
+   "source": "蕃新聞",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9jMUdDR3UyOFIyQ0lRaWJONlZjRE1nck93SjVWVmpjQVI1SC1CM0NHYnlxamx3bUxmSk9rZDgwMVNvQ0pRRFZQOUJYSWpLekRPX1E?oc=5",
+   "published": "2026-12-15T23:30:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": []
+  },
+  {
+   "id": "datacenterworkerinfluxsqueezeswesttexash",
+   "title": "Data center worker influx squeezes West Texas housing market",
+   "source": "Marketplace.org",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQnNwb2QxaU9pUGZ4X21LTjNoUkdlaHFkOWxaTHlYSlE1MDdQa0NOSTdtXzRxaTQ1MmdKZF9rVVkyRnNJa3FIV3JwTlZiTFVaSmtBV0QtaG1rR09MV0k4UE9JMEExOHl1NW1nMW9KOTNpOWJoUEs2OEFWOTNPMnRNYlAyVk1fUERuWE9sWFN3OHVhaVZEYmRmNllzX0lTX3huNzViY19pNXZ5aGk1RmdXZg?oc=5",
+   "published": "2026-12-15T22:50:09+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "美加強管制代理式ai崛起台廠34檔吃補",
+   "title": "美加強管制代理式AI崛起 台廠34檔吃補",
+   "source": "鏡週刊Mirror Media",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5Bem1nMnJXSXk2UFJoeDBUUllrb25CdnFFVDdiMTVNSUpoSWp3empXdzlBSndsVmh6N0hmUUZab09TNlNGakRheGhQOXQ2UU1VV1pEZkhYOUZfYWpx?oc=5",
+   "published": "2026-12-15T22:45:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "政策/法規"
+   ]
+  },
+  {
+   "id": "ai資料中心重稅來了美民主黨提案10年徵4410億美元",
+   "title": "AI資料中心重稅來了？美民主黨提案10年徵4410億美元",
+   "source": "鉅亨網",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9iNGMxeTJ0Ni10UF9LdnVFZ1VUZWhrRzhiZGJpWjRmVGZua0N2QVlzeXdzMEQzTlZ0MVhPQ25KNlZfTUdxaTZLa3dKal9wWDA?oc=5",
+   "published": "2026-12-15T22:13:07+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "AI 資料中心 興建",
+   "tags": []
+  },
+  {
+   "id": "asaireshapesthedatacentercyberrecoverymu",
+   "title": "As AI reshapes the data center, cyber recovery must change too",
+   "source": "SC Media",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOTZldVpOa1N2c0I2ZVZRY2NjNEVrR25tSlZBSnZpOVhkMU1PWGhOWVhRSThGZ2RKZm0zeEU2UDBkb3RKVGZBS0tqaGVHaUd5WVltSk9wN2g5UlRtcVJqeDBCMXNiXzM1N08wd0YxZ3pYNjBRek45b01wYl9TektrZ2gxV3NUSDRhWnpFT2hHLURIYjF4VEZVVElR?oc=5",
+   "published": "2026-12-15T21:29:34+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "applieddigitalceowescumminsonthenextgiga",
+   "title": "Applied Digital CEO Wes Cummins on the Next Gigawatt",
+   "source": "Data Center Frontier",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONXZPY1FfNEZSXy1ZcFc0TDk0aHlEM0s3N3pKN0FIUDV6RVlobk1GdFU2LVl6dXhvaGFLVGFGOG80RmQtcmRmRUtXaHpZV1JkWEJhVWViUTdnVUxpeDdXVTM0MTlwenhSbm1jVVYzaF9sQ1F6R2UxcmNfandzdkE1UkF0a1RuVkQ0aDFHSC1rQTBJbVN3THRVenpzclVfa1ljajhRWlowaTk1UGdYdkNFYTBHRXRha096ZVVWc1d3?oc=5",
+   "published": "2026-12-15T20:35:28+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "marlboroughsconnectmstrikestentativedeal",
+   "title": "Marlborough’s ConnectM strikes tentative deal to develop small-scale AI data centers",
+   "source": "Worcester Business Journal",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVlB0OVM0QmZkVGFVTS1WZ25BVkowVlN1YVN5dzVaaDlZVnMzUl9GaUd4YUkxUkkzTUhSaW5yRTlnR2M1OXEtd3JoekVVLXB3MjVQdEpVUE4wYjNScGQ1Sy1xbjNKMEFjRTFpOVgzcWs4cFRrTzlDbkg2R1JfV0RoYlNHUjRYUU96OVp5a0dTbGR3SjUwWXF6MVV4Tl80ekxNSEZ6a05YdTdhQWdMdFNWd29iSW8?oc=5",
+   "published": "2026-12-15T19:48:38+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": [
+    "訂單/合作"
+   ]
+  },
+  {
+   "id": "博通上修財測進補台廠27強",
+   "title": "博通上修財測 進補台廠27強",
+   "source": "三立新聞",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5TdGZQUUNpaTMyWXpscUxfNHBFazNoOVJ4dXlFeExFZXpzdVJJdjZyRVZzdlI5WGloMllJRkE3a1NvdHVvQmt0SF9vOA?oc=5",
+   "published": "2026-12-15T19:03:03+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": []
+  },
+  {
+   "id": "aifearpeaksascapexcontinuestosurge",
+   "title": "AI Fear Peaks as CAPEX Continues to Surge",
+   "source": "Zacks Investment Research",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSGMxdUJTRGxaZVR2NEtCY1NTcXNoazdjY0pKVGwtQ2oxZWk3blhBbUwxS19QalU0N1FTX1RUOF9DN3pwUE9UbWo4YjNwbjF1MGxudGRCaEdQdlNjYk9VTmN1bFJvdnlwYTJPbWw4Nm1QNEtKdXFoSGNnTExtOG52bzJfNWZ5c2xOdFE?oc=5",
+   "published": "2026-12-15T18:36:38+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "hyperscaler capex AI",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "八大科技巨頭ai資本支出將超越全美經濟卡萊爾集團示警風險",
+   "title": "八大科技巨頭AI資本支出將超越全美經濟，卡萊爾集團示警風險",
+   "source": "BigGo 財經",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9wclBVZXYxY2lpZGVUOHBDRGxFQVNrRUZFRjhTaXh1Vi1kbnJFOWNGb2lJOS11ZV9mRzdEYzNiR2EzTno5Q2cxRWcwaU45Zi03aDRaRExobVJON0F2ZlVQZEUzYjA1WTRFRTFNbjlqdG5xWGtMTEE4bGFR?oc=5",
+   "published": "2026-12-15T18:35:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI 基礎設施 資本支出",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "市場擔憂ai資本支出疑慮國泰看台股留意三關鍵",
+   "title": "市場擔憂 AI 資本支出疑慮 國泰看台股 留意三關鍵",
+   "source": "經濟日報",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQOUpFeWYtRldNWVYxc294LVVwQ1JuZV9mLURaNEdZYTNKcnVfdm1BcG5vOEY5Vm1TVFNsZjMwQW90d0MzaXo1bDFQNzM4VGZQUjhlV3F0RnhQSXJqVTF5aTNBMmJCUmRSY0RCVF9xcmZHRHN6ZHZLWGRGcDZPZWhMd3pLZVpabXd2U1d3QldJWjjSAV9BVV95cUxQVXIyQjlDNk1EVnZwVHBCbU5pdnZadzFjTzAzU2NjUHk1V0s0T3NYazlCR3lTZ2thZzQ2bE9jcGNTcDZRNXFWeW5MOVdQWUVDQllfYURKTkJUcGphWnR0aw?oc=5",
+   "published": "2026-12-15T17:13:09+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "CSP 資本支出",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "datacentercapexjumps95inq3onstrongaiinfr",
+   "title": "Data center capex jumps 95% in Q3 on strong AI infrastructure deployments",
+   "source": "Lightwave Online",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVFJGY0FBNWVYWHF4WUhjbzZ0aEpMOF9sdXcyN1FVWlhCZzJmeWR5WlVJeFJBSUhQQU5iTURBR0ZZX3BabWVKVlByM215TzN1RWhIR3hiZm01LWxrOVVXMERCVjNOc1RYTlNNalk1M0tVSUFTTmh6RnlFZWVxeGlTZ3hQUGVDRUF1dDJqVWxZVTYzTjJiZFBvNkRQZXJYWU90Um84Q1hRVXRHdVF4S2lrQll0bFFkM0htX3hpOWpieFQ?oc=5",
+   "published": "2026-12-15T16:14:17+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
    "id": "gridoronsitetheaiinfrastructuredecision",
    "title": "Grid or on-site? The AI infrastructure decision",
    "source": "Data Center Dynamics",
@@ -527,6 +710,30 @@
    "first_seen": "2026-12-15T16:10:39.967828+00:00",
    "category": "ai",
    "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "serverrevenuehitsrecord2276billionasaisp",
+   "title": "Server Revenue Hits Record $227.6 Billion as AI Spending Surges",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdDlCN1hOQmE3SWROWFFuYWdNWjVaS21GeXVmRnZCd01FODJTd2xHSFhoWjY5cmxYWEl4Nl9CeE9YTEtaU2JpS3UycTBZd3d1aTR2MW12LTY2bVY1RWpVSjZ5SzNXbWNweEhkV2xoUUphWU15aFpjcnpQM25ROU5fcE95LWptQUV0M0IzZElwZTVyWXNaSEFod3RB?oc=5",
+   "published": "2026-12-15T15:23:52+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "customers",
+   "query": "Dell OR HPE OR ODM liquid cooling AI server",
+   "tags": [
+    "財報/營收"
+   ]
+  },
+  {
+   "id": "willexpandingliquidcoolingdemanddriveaao",
+   "title": "Will Expanding Liquid Cooling Demand Drive AAON's Growth in 2027?",
+   "source": "Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcTFpbUw0OXg2bWxMSmtVX2ZtcVhpT1B6OHR0VEhSc1o4cmZXOWxaZzY4c0c0Zm9VTU5raVNDODhMalh5U3lrdlJIZEJWU2xkVjFXY2ZIaTFMcXMtVmlBbXpjd2hIcDQ5WWpfd1luZ0h3Nk1iTlA1a2d5MjNyMFd2b3RKZ2U2TkU2Rm0wd3RTUVV2b2EtdVNr?oc=5",
+   "published": "2026-12-15T15:01:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
    "tags": []
   },
   {
@@ -556,6 +763,19 @@
    ]
   },
   {
+   "id": "美國oracle2026q4電話會議算力管制下rpo首度回落財經ｍ平方短評",
+   "title": "美國 Oracle 2026Q4 電話會議：算力管制下RPO首度回落| 財經Ｍ平方短評",
+   "source": "LINE TODAY",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQUTBBRndHUzFvUEM0WTJuTnVrT0tlWEswNGV1cjdXTGlaZjZWZ0ZkcGVpdDB0MTZIYmJEQTlsOEs0cFNLanRINzVFakxGRHNJbkxQeXBZU2RSX0JNYzJ6bGdxSkluVjlZY3FUQk9nR0JYMWE4UE90TjZmYW82Tlc4ejVqVlF5Z1AtR1E?oc=5",
+   "published": "2026-12-15T14:02:11+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI 基礎設施 資本支出",
+   "tags": [
+    "政策/法規"
+   ]
+  },
+  {
    "id": "ai資本支出風暴逼近華爾街憂晶片熱變成股市寒冬",
    "title": "AI資本支出風暴逼近：華爾街憂「晶片熱」變成股市寒冬",
    "source": "CMoney",
@@ -567,6 +787,17 @@
    "tags": [
     "擴產/投資"
    ]
+  },
+  {
+   "id": "beyondthechippoweringamericasaigrowth",
+   "title": "Beyond the chip: Powering America’s AI growth",
+   "source": "Spectra by MHI",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT0JTQTBMZ0ZEaUNCVk5uUUtSZlpRWVJTT0pidjQ5Y0g4VzRMSExxYmFwbnlIbnJKUy1zbGN5MUxqSWdfOG9NWm5rNV9ZSUdOWEZjeG5wdzlqeVcwSmFaSVR3Qk00Y2lsa0k1d0VjYy1KblhLeVhGNTY3LVRGRDVhbE53cXpocUVja3dWODJiQmZqdw?oc=5",
+   "published": "2026-12-15T14:00:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
   },
   {
    "id": "growingcompanyplansmajorexpansionincheek",
@@ -641,6 +872,17 @@
    ]
   },
   {
+   "id": "美媒親中共份子在美引導反ai資料中心運動",
+   "title": "美媒：親中共份子在美引導反AI資料中心運動",
+   "source": "經濟日報",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90YVpLSTh2OTZJN0tpYWxiYlVxTGI0S21QZ3dEZWs1ZWRDTzQ2Um5hRW5ndWVEaWRzQll3SEJ5YU15MDBVVzlWWkVtZkRybThiQVE2WWtTcUJnd9IBX0FVX3lxTFBWU1FtX3MyMXo2Y0U4bXRSS0s3R1Z1WnduV1hMZlg0aXRsbXNhYzI4WmNJcEtfNFktdm1Ed0FaaFN4TWhxYlRUMEFzMTZMTy1mUGVIempGM1RpaGJ0aWNj?oc=5",
+   "published": "2026-12-15T10:17:30+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "AI 資料中心 興建",
+   "tags": []
+  },
+  {
    "id": "specifyinganadvancedliquidcoolingwaterqu",
    "title": "Specifying an Advanced Liquid Cooling Water Quality Sensor Soluti",
    "source": "The National Law Review",
@@ -688,6 +930,17 @@
    "tags": [
     "財報/營收"
    ]
+  },
+  {
+   "id": "givingaidatacentersthegiftoftime",
+   "title": "Giving AI data centers the gift of time",
+   "source": "Data Center Dynamics",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcGdIdmJPZ0l5cUp4UDRxU0lSd3I3VjBlY2lrNVFFV1JEdm53Mnl5VDVwLTE0ei1WdkJHekxIY1prbHBmQTJuX2RaRlZoelJUOTZBRS1MbnNfSmw2SGNlM0lFQzRKOFlIakE1Z3ZaeHZxalhIQlcwT21aV1UzTmhIUWVIRXdLSW54VkZ6SjVzWFhWMFB4?oc=5",
+   "published": "2026-12-15T08:02:16+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
   },
   {
    "id": "環科搶攻ai與太空電源商機800vhvdc輔助電源拚明年量產",
@@ -911,6 +1164,19 @@
    "tags": []
   },
   {
+   "id": "台達電股價慘對折網悲觀800v專電股東大摩仍逆風挺",
+   "title": "台達電股價慘對折！網悲觀「800V專電股東」 大摩仍逆風挺",
+   "source": "TVBS新聞",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8xNXJ1VDhhNGRPZEQ5T1NLOFlXakFySlVzNS02ZTB2RUJUa1NsMkY3ZkI3TUNtQk1lXzhqYjFsaUZfNVJyU21ZUG1zY3pyLXc?oc=5",
+   "published": "2026-12-15T02:29:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "tech",
+   "query": "800VDC OR 伺服器電源 AI",
+   "tags": [
+    "股市/法人"
+   ]
+  },
+  {
    "id": "美國海外算力禁令發威oracle證實部分合約遭取消台灣ai伺服器廠恐遭波及財經中",
    "title": "美國海外算力禁令發威！Oracle證實部分合約遭取消，台灣AI伺服器廠恐遭波及 | 財經中心 | 財經",
    "source": "風傳媒",
@@ -1097,6 +1363,17 @@
    "tags": []
   },
   {
+   "id": "coreweavejustfoundacheaperwaytofunditsai",
+   "title": "CoreWeave Just Found a Cheaper Way to Fund Its AI Buildout",
+   "source": "Barron's",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQa3hfY2FibWliV3RWeGg3ak9aY3VSVUR0S3lnNWZRaDR5SUtzYW1FSzlhUkpJMUdrQzJpSlFDdnQzX1lqQTd1M3Nod1BRWTZwZEM3X19hb1d0VEYxOUliMVZna1V2aDRLbk5iQ0o5RXpNd25nRWRkZUJZVGFIQ0RDMnhR?oc=5",
+   "published": "2026-12-14T19:29:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "CoreWeave OR Equinix OR Vantage data center expansion",
+   "tags": []
+  },
+  {
    "id": "美光回落28現在是買點嗎",
    "title": "美光回落28% 現在是買點嗎？",
    "source": "三立新聞",
@@ -1138,6 +1415,17 @@
    "first_seen": "2026-12-15T01:24:32.725763+00:00",
    "category": "chips",
    "query": "AMD MI400 OR MI355",
+   "tags": []
+  },
+  {
+   "id": "nvidiatensorrtllmdeliversfastestmlperfv6",
+   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin | NVIDIA Technical Blog",
+   "source": "NVIDIA Developer",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdzJwazEySHI4azgtTGstV1oybi16QWt5a3pDaGJrbjNYc1lxSDZsMDNMZXVyVl94bkZZdW42TlNNeGZpbUtFNFhlREtkVXBNQVJ1eHlrNkxCSEY0Mzh3T0wtSDdGS1FWdmJtT0VLRzRySnJsWEpkd3JEcGZadEU0bDVCcjVORy1LTDY1SFpqYjFleXY2VDNKSXNLOVlhcjMzOFJka2hfaVJiaHJkNWFwZUlyR2pqSWM?oc=5",
+   "published": "2026-12-14T17:03:48+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "chips",
+   "query": "NVIDIA GB300 OR Rubin",
    "tags": []
   },
   {
@@ -1563,6 +1851,19 @@
    ]
   },
   {
+   "id": "powerlandandtalentmalaysiaemergesasabatt",
+   "title": "“Power, land and talent”: Malaysia emerges as a battleground for AI data center investment as Google, Microsoft and Amazon pour in",
+   "source": "economy.ac",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5feVVqWE1FNy1VWkFQSy1xMmg0U3dyaFl0eUg4UnRlRVF1U1FXWXczMkg3Yy01cTREdUFqRTJiQ1N4U0FRNFA4a2NPVWlfRGxnTVZWcUtuclR6dw?oc=5",
+   "published": "2026-12-14T02:41:27+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "Microsoft OR Google OR Meta OR AWS data center investment",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
    "id": "ai電力需求爆發康舒營收年增近3成hvdc拚量產",
    "title": "AI電力需求爆發！康舒營收年增近3成、HVDC拚量產",
    "source": "緯來新聞網",
@@ -1871,6 +2172,17 @@
    "tags": []
   },
   {
+   "id": "ai從缺算力變缺電黃仁勳提ai工廠最快14天部署台達為何提醒供電至少提前3年規畫",
+   "title": "AI 從缺算力變缺電！黃仁勳提 AI 工廠最快 14 天部署，台達為何提醒供電至少提前 3 年規畫？",
+   "source": "未來商務",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5laTRhYktVS29Ja2Vaakg2a002dVZoLVBxVHM3WXZXMlFNVU1xaWVwdDVkYkVxRXM5cklhNEVZSGRKT2FVLVlrRlpXSmM3azFvMGY3Mg?oc=5",
+   "published": "2026-12-13T01:00:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "competitors",
+   "query": "台達電 液冷",
+   "tags": []
+  },
+  {
    "id": "廣達ai伺服器續強",
    "title": "廣達 AI伺服器續強",
    "source": "中時新聞網",
@@ -1906,6 +2218,17 @@
    "tags": [
     "擴產/投資"
    ]
+  },
+  {
+   "id": "nvidiatradeschipsalesforrentalstakingonr",
+   "title": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjlSZmNGa2F2eG5iY2NNUVBiNkh4R0pCV3hFbDloVlRfeTU5VktnazBnZi1WRnVhLWNGV2k4UDRGaWgzcG45RlZJTjdoQlZqOFJLN0hZVS1GeVNIWU5peEY2bGJwaXgweGpua2cwOE1OdjNMeHNvQ2hOeWh0NTJMbDlibl9TbExIM1pYRGFGX3I4bUJWWGViekJHelZabDB2VGFyN0xleDB3b2h5?oc=5",
+   "published": "2026-12-12T18:47:46+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "chips",
+   "query": "NVIDIA GB300 OR Rubin",
+   "tags": []
   },
   {
    "id": "forget1techyields4stocksquietlycollectin",
@@ -2278,6 +2601,19 @@
    ]
   },
   {
+   "id": "zutacoreextendsseriescfundingaddsnttandm",
+   "title": "ZutaCore extends Series C funding - adds NTT and Mitsubishi as investors",
+   "source": "Data Center Dynamics",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa0JzMG5vYVh1Sy0xN1NRQVdtM2s0V0Ewa3hRVlMtWFExWVlKdlZ4aVhWcVlwVGJmMzRpQnpXWVZyUjM4S3luZmdaOTJCb3ZIYVNjbnBHOVpGMmk5YjZudTh0S0hWT1ZjZ3RvY2t0aFB4TzN0UlJMZk9KaGMxaVlURmJRVzdjM0tKT1ZFbTBPMmcxSURRczh5eTl1bDUwR1JCMVlNWXZtcG13TWtJMlU4RDNtc2c?oc=5",
+   "published": "2026-12-11T16:36:47+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "competitors",
+   "query": "Samsung CDU liquid cooling",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
    "id": "whatyourtownshouldaskbeforeitapprovesada",
    "title": "What Your Town Should Ask Before It Approves a Data Center | Opinion",
    "source": "Newsweek",
@@ -2287,6 +2623,19 @@
    "category": "ai",
    "query": "AI infrastructure data center",
    "tags": []
+  },
+  {
+   "id": "coreweavenebiusandirenwhichaicloudstocki",
+   "title": "CoreWeave, Nebius and IREN: Which AI Cloud Stock Is Most Vulnerable to the Financing Crunch?",
+   "source": "24/7 Wall St.",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUUdmREVfYzhHLUprUGw3ZWdiT1lfOGNSLVNrZWItSk9uM242d1MzdDEwWWg4LTV2SUVHUkxNWFpuRC1DWEVOc3BMR2FBN2dwN3NCbGdoRVRqdEtTX0RaeTJ5NXlpVTRoY0JBOTVObU1jVzFELUE3WndPcGpoenNHeS1ZSVpJMDNocnZDcDlSRDJMS0NqNC1udllPbndqc3ZKLXBJRElJTlZkYjNQdndiMEF0TlZwaVJpVWo1SEhnUDRja2xzTURGbF91VHJLQQ?oc=5",
+   "published": "2026-12-11T16:18:00+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "datacenter",
+   "query": "CoreWeave OR Equinix OR Vantage data center expansion",
+   "tags": [
+    "股市/法人"
+   ]
   },
   {
    "id": "為什麼ai現在是華爾街的故事benedictevansa16z",
@@ -2341,6 +2690,19 @@
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPS2FMYnl2YUwxbFM4SF9KcDJ0VlYzemM2V3k2SHF5cl8wSkJKUlBPNnVjNGhoSDAzWU83RElfcTMzVnRvRExUbHRJMkpJdjBTdFgzQ0lQM2ZGcnZDb3c0aS1iRVk1TG10aUNSX3pnbTJSLUhFMGotQjBUZ3BXQmVMaDNST05tYnpWWWlkSkpvRVhMX1VScnlWUnU1cFJZSjAzbWU5QlB5Q1dnRExBYkgwUURYOW8zb0RVcnJaS2tkWQ?oc=5",
    "published": "2026-12-11T15:51:56+00:00",
    "first_seen": "2026-12-11T23:18:06.744523+00:00",
+   "category": "datacenter",
+   "query": "CoreWeave OR Equinix OR Vantage data center expansion",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "aiimacquiresjohannesburghyperscaledatace",
+   "title": "AIIM acquires Johannesburg hyperscale data center from Vantage",
+   "source": "ET Datacenters",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYkR2N1UwUmJ5V0pZVW85Nk43eDllUlRaS0ROWEhVVlBhSmJXOThLX201cjUxQVloc2RGaDBPN0dZLXJHTnpzc2kySDJha0pqVS1YS21HSXRrc0RrUVJ0YUtaa1gtQ0pMdkIyNDBKQmgwdUJFbjBQcFVNNVVSRF9wM1FTYWRNWUdrTVVTUUhITU5NTUlqYU42SGFLU1cwOGhZTDJGUUljRDh1a3pUQ1kxQjNqQmI0RG9YeV9TUXZycFU0NzVwYmhIRkJRQXJfRUpJWXVWRkJpM0RQTnhu0gHiAUFVX3lxTE93WHV2b2s0OS1MMm5DODE0eEgydW5mT3V3Z3hObzdCXzZINktKNmFVcXN2aW8tYnA5aXJvNUp2c0haalAxbmtaYjdPUEZaZmZneDBKTEFaNXRhalZkSWZ0NkRTTFpNRTdVaGU1NUpOT1NZVUw1eDNBb0dHaHpHSkVPVGZyOVRuaHl5Yjh5bkk0RlN2M0ZhSFBuUllvNnhqMlV5LXZpbDZJNjBSeWFfUEF3STRHcXdkMEFwNGRzaTAzUWxkQUpaNmdLNjlsOTNKeHlTUkNrVUJKQVlGZW1fUlVmU2c?oc=5",
+   "published": "2026-12-11T15:11:05+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
    "category": "datacenter",
    "query": "CoreWeave OR Equinix OR Vantage data center expansion",
    "tags": [
@@ -2430,6 +2792,17 @@
    "first_seen": "2026-12-11T23:18:06.744523+00:00",
    "category": "competitors",
    "query": "CoolIT OR Motivair OR \"Boyd\" liquid cooling",
+   "tags": []
+  },
+  {
+   "id": "thefactsonresponsiblewateruseindatacente",
+   "title": "The Facts on Responsible Water Use in Data Centers",
+   "source": "Data Center Frontier",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ3JzZFJLV0N2VkRUUEprTjhBQ2VYNnFtN09GdUlJLTFEdTZjOFc1SHduamFBVFgzQWJkUG9TVTgwbHBjTzZQOXJ1Q1FEa1RoZDhsRUtIQzBmZEpLVU9yMEgycGJnUWpNWm0xNEpBV20tZkc5TGtpWl9wSlpKSVJYZVhvdkVmZFYxLW9tRkU3SHRRUm51TFhoTlZiYVVUUUFjM0M4aWhlcnNyX3JKVkt4MjQ5UHc3UmNBN093RHBFTEV6TFdnM1Y2LXZ0X3g?oc=5",
+   "published": "2026-12-11T11:51:16+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
    "tags": []
   },
   {
@@ -3247,6 +3620,17 @@
    "first_seen": "2026-12-13T09:44:40.542636+00:00",
    "category": "chips",
    "query": "NVIDIA GB300 OR Rubin",
+   "tags": []
+  },
+  {
+   "id": "behindtheheadlinesamdheliosrtxsparkaigla",
+   "title": "Behind the Headlines: AMD Helios, RTX Spark, AI Glasses & EV Tech",
+   "source": "TechInsights",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNc19DeXVodTJ3eTlaTDkyMk5iZkppQWszTmNfUU5WYlpRM29vNFlLdXNQZDVpLWZFbUhTRERHTFpTd3cza05oSGU2WjZURXBiOTU5aU8wSExfR0VKdnBVRlhxa1F0Z0FzbC1JcXNxQUNHWXMxcUpRNkN0SjBUZTZ0S1ZyXzlxSVNUNjFLdDlXLTJlcUpDczdpNzBrcw?oc=5",
+   "published": "2026-12-10T19:47:32+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "chips",
+   "query": "AMD MI400 OR MI355",
    "tags": []
   },
   {
@@ -4201,6 +4585,19 @@
    "tags": []
   },
   {
+   "id": "新一代gpu伺服器逐步放量外資看好台達電明年再創高峰",
+   "title": "新一代 GPU 伺服器逐步放量，外資看好台達電明年再創高峰",
+   "source": "TechNews 科技新報",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZnFhOERtTXB4bnFzSHdRMXlxRHFTOUVUcVRuRWl5Zl9fQzVwMVVOajZqUXpKa1NTTThIeGpDNVJoNDhWd3JlRzRvZmhmSzI4Y21MWEtJRGdzUHp6eG1CWktYcmc5d19GT0ktMmpQenBQT004ZVNSdkozNlQ1LXJ0bGJRLUtmY0JzTzU4?oc=5",
+   "published": "2026-12-10T01:31:11+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "competitors",
+   "query": "台達電 液冷",
+   "tags": [
+    "股市/法人"
+   ]
+  },
+  {
    "id": "ai伺服器液冷需求升溫高盛看好奇鋐富世達明年擴產動能",
    "title": "AI 伺服器液冷需求升溫，高盛看好奇鋐、富世達明年擴產動能",
    "source": "TechNews 科技新報",
@@ -4557,6 +4954,19 @@
    "tags": []
   },
   {
+   "id": "samsungbets145billiononaidatacentercooli",
+   "title": "Samsung bets $14.5 billion on AI data center cooling with Modexus acquisition",
+   "source": "The American Bazaar",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcmZkXzJWY3lQYW01REFqSUhIbDg5RHdLcXJpSXRoS2lfOVhYUEIzRXBmVXhGQjJJQjVqem5Od3lVSFlSQlYwRVRMd0l5MzFHWDd3akdkTnkxYTZveHg3T1FLLWpEZndjUG1sQ2VJQ1lGOXppTkxrWWhvVTlOTHhDY3FwOFI3MXZ0R3FBTUQ4MllqT29ZVUhkMV9vUElwanZaSmIxZWd3?oc=5",
+   "published": "2026-12-09T17:34:33+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
    "id": "amivizpartnerswithsupermicrotoexpandsove",
    "title": "Amiviz Partners With Supermicro to Expand Sovereign Cloud and AI Infrastructure in Middle East",
    "source": "TechAfrica News",
@@ -4613,6 +5023,17 @@
    "first_seen": "2026-12-09T20:41:44.797515+00:00",
    "category": "ai",
    "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "aidatacentercoolingnortekscforceapproach",
+   "title": "AI Data Center Cooling: Nortek's C-Force Approach",
+   "source": "Bisnow",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOR2Vud2RhTmljVW10VWVfZkFSQkRTOUE5VU51cWFVQ3h0SS0xNEtaNmV4aWFRNU5xaFlBZFpqMV82Tm5jTXZ1WDZkWTA5ejYyaXdSNVVkc1lPenpLR3BYX2UzNjZzRzlNOUQteng2RWUyMGh6Z3Z3MWluZVVPcmNOaFpWZDFwSEE2N05hWG9XUWozVl92YkpjTXljNWxHcWN1SXlmLVI0dDFEYUl1cXB6OU0yckE2WFA5NTN3cFZId193Y09VZHNlQV9DT1JaU2dydUNscmVxRQ?oc=5",
+   "published": "2026-12-09T16:00:04+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
    "tags": []
   },
   {
@@ -4687,6 +5108,17 @@
    "first_seen": "2026-12-10T10:41:17.691173+00:00",
    "category": "chips",
    "query": "NVIDIA GB300 OR Rubin",
+   "tags": []
+  },
+  {
+   "id": "liquidcoolingmarketfordatacentresgrowing",
+   "title": "Liquid cooling market for datacentres growing at 30%+ CAGR",
+   "source": "Electronics Weekly",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeElxbzAzV0RSOUZFck5qZjQxNXVsRWpiM1RxMXBuRUJmaEloRnVyTG5OUWVkWXhvTFRFcHA4ZzFKYkxVU0pCeS1Wd1dYTUkwOG9uUUFad0V1czRLb2ZvU0dkcUJqYmZOMkh3bTNHMHpTckkxZW9VYkdzTTZPbWR4MURJUkJ5SzFXWTFnSVlERl9LM0lqLXBWZ21JTjFaaTkwYkdPTjV5TVBvZW11QjBFbnNJbw?oc=5",
+   "published": "2026-12-09T14:35:37+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "customers",
+   "query": "Dell OR HPE OR ODM liquid cooling AI server",
    "tags": []
   },
   {
@@ -5180,6 +5612,19 @@
    "first_seen": "2026-12-10T10:41:17.691173+00:00",
    "category": "customers",
    "query": "緯創 AI伺服器",
+   "tags": [
+    "財報/營收"
+   ]
+  },
+  {
+   "id": "建通營收連三月創高液冷微通道拚明年上半年有成",
+   "title": "建通營收連三月創高，液冷微通道拚明年上半年有成",
+   "source": "Yahoo股市",
+   "link": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxPczYtV0RMOEgwc2s1Y0hKT2habFFSTENuYWxyc3lZXzJhZXgyNFdfVkZuck1RS2JqVHhvTi1qWlYtVXdKbTNUdk5lMDh6Z3k1Mks1a01HaWtyZGNrOWV5QWNoY3RYNkN3eUp0RjUzUkRRN0xTWC1SSlViVDJmRjdqeEJxbFdubVI2M1E2ZE9ZS2NnUGlYV1QtRmVOUlRQejV5M0dCMEFIMzZMV0F0cGdteVhmSHQ5NHNNcDhOeHJ2S05ILUppbXBDZUxDN2NoQTFWVVQwU2s3YzZCdk5MRHItWi1GSGhvMmpwb0txRnlDcml4M24zRFpsNDBEbmJNSmc1TlpZX1FFejFRc0Z1eHpfS0ZHa3Roei1na3ZMaUVqQ3pFamlITE5sRnpYM3ZYNzJ0WUFfdG1sc0psT2VPTjlhV29pMHhpcUV4dTFMTWk2NnpEUWphNUpXd0tVcG5hdlRqbXpOWg?oc=5",
+   "published": "2026-12-09T05:54:07+00:00",
+   "first_seen": "2026-12-16T02:12:58.403774+00:00",
+   "category": "competitors",
+   "query": "雙鴻 液冷",
    "tags": [
     "財報/營收"
    ]
