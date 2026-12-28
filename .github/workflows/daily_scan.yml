@@ -1,12 +1,11 @@
 name: Daily AI Cooling News Scan
-
 on:
   schedule:
-    - cron: '30 22 * * *'    # 台北 06:30：早上上班前的新聞
-    - cron: '10 6 * * 1-5'   # 台北 14:10：台股收盤後更新股價與午間新聞
-    - cron: '17 23,0,1 * * *' # morning recovery
-    - cron: '47 6,7,8 * * 1-5' # afternoon recovery
-  workflow_dispatch:          # 可在 Actions 頁面手動執行
+    - cron: '30 22 * * *'     # 06:30 Taipei
+    - cron: '10 6 * * 1-5'    # 14:10 Taipei
+    - cron: '17 23,0,1 * * *'
+    - cron: '47 6,7,8 * * 1-5'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,37 +16,36 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'Odinchen2025/mgcooling-news-bot' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
-      - name: Check current batch
+      - name: Check batch and last publication
         id: batch
-        env:
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
-          import json, os
-          from datetime import datetime, timedelta, timezone
-          tz = timezone(timedelta(hours=8))
-          now = datetime.now(tz)
-          due = now.replace(hour=6, minute=30, second=0, microsecond=0)
-          if now < due:
-              due -= timedelta(days=1)
-          afternoon = due.replace(hour=14, minute=10)
-          if due.weekday() < 5 and now >= afternoon:
-              due = afternoon
-          try:
-              with open("data/staged-news.json", encoding="utf-8") as f:
-                  d = json.load(f)
-              stamp = datetime.fromisoformat(d["generated_at"])
-              fresh = due <= stamp <= now and bool(d.get("items")) and bool(d.get("categories"))
-          except (OSError, ValueError, TypeError, KeyError):
-              fresh = False
-          run = not fresh or os.environ["EVENT_NAME"] == "workflow_dispatch"
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              print("run=" + str(run).lower(), file=f)
+          import os
+          from datetime import timedelta
+          from release import gate, load_json, now, window, STAGE, NEWS, timestamp, TW
+          clock = now()
+          stage, news = load_json(STAGE), load_json(NEWS)
+          state = gate(stage, news, clock)
+          done = timestamp(news["generated_at"])
+          ready = timestamp(stage["generated_at"])
+          due = window(clock)
+          run = bool(due and window(ready) != due)
+          if clock - done > timedelta(hours=24):
+              print("::warning::Published news is over 24h old. Check editorial and deployment.")
+          print("slot",due,"stage",ready.astimezone(TW),"published",done.astimezone(TW),state)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("run="+str(run).lower(),file=f)
+              print("slot="+str(due),file=f)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print(f"Taipei {due} | stage {ready.astimezone(TW)} | news {done.astimezone(TW)} | {state} | collect={run}",file=f)
           PY
 
       - uses: actions/setup-python@v6
@@ -56,25 +54,34 @@ jobs:
           python-version: '3.13'
           cache: pip
 
-      - name: 安裝套件
+      - name: Install collector dependency
         if: steps.batch.outputs.run == 'true'
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
-      - name: 蒐集新聞與股價
+      - name: Collect into staging only
         if: steps.batch.outputs.run == 'true'
-        env:
-          # 選用：在 Settings → Secrets → Actions 新增 ANTHROPIC_API_KEY，即會自動產生「今日重點」AI 摘要
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}   # 選用：repo variable，留空則用預設模型
         run: python daily_bot.py
 
-      - name: 提交更新
+      - name: Verify and commit staging only
         if: steps.batch.outputs.run == 'true'
+        env:
+          SLOT: ${{ steps.batch.outputs.slot }}
         run: |
-          git config user.name  "MGCooling-Bot"
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from release import gate, load_json, now, window, STAGE, NEWS, timestamp
+          clock = now()
+          stage, news = load_json(STAGE), load_json(NEWS)
+          state = gate(stage, news, clock)
+          if window(timestamp(stage["generated_at"])) != os.environ["SLOT"] or window(clock) != os.environ["SLOT"]:
+              raise SystemExit("Collection crossed a batch boundary. No push.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print(f"Collected {len(stage['items'])} items, {stage['new_count']} fresh. Editorial status {state}. No public news update.",file=f)
+          PY
+          git config user.name "MGCooling-Bot"
           git config user.email "bot@mgcooling.com"
-          git add data/staged-news.json
-          git diff --cached --quiet && exit 0
+          git add -- data/staged-news.json
+          test "$(git diff --cached --name-only)" = data/staged-news.json
           git commit -m "Auto-update: $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
-          git pull --rebase
-          git push
+          git push origin HEAD:refs/heads/main

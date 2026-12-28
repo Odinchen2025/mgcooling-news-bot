@@ -3,7 +3,6 @@ MGCooling 產業情報站 — 每日自動蒐集
 - 依 config.json 的分類與搜尋字串抓 Google News RSS
 - 去重、去雜訊、依時間排序、標註商機標籤
 - 抓相關個股行情（Yahoo Finance，失敗時沿用上次資料）
-- 若設定 ANTHROPIC_API_KEY，產生「今日三大重點」AI 摘要（可選）
 - 依 config.json 的 official_site 抓官網「最新消息」，寫入 official_news
 - 輸出 data/staged-news.json（等待 ChatGPT 驗收發布；公開情報）
 """
@@ -11,6 +10,7 @@ import html
 import json
 import os
 import re
+import tempfile
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -18,22 +18,122 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 
-import requests
-
 TW = timezone(timedelta(hours=8))
-NOW = datetime.now(timezone.utc)
+CONFIG_PATH = "config.json"
 DATA_PATH = os.path.join("data", "staged-news.json")
 PUBLISHED_PATH = os.path.join("data", "news.json")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
 # ---------------------------------------------------------------- utils
-def load_json(path, default):
+def http_get(*args, **kwargs):
+    # Keep offline validation and the pre-install batch check standard-library only.
+    import requests
+    return requests.get(*args, **kwargs)
+
+
+def _unique_keys(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return obj
+
+
+def _invalid_number(value):
+    raise ValueError("non-finite JSON number")
+
+
+def load_json(path):
+    # A missing or corrupt stage may contain unpublished items. Never reset to news.json.
+    with open(path, encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=_unique_keys, parse_constant=_invalid_number)
+
+
+def timestamp(value):
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() is None:
+        raise ValueError("timestamp without timezone")
+    return stamp
+
+
+def web_link(url):
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 for c in url):
+        return False
     try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return default
+        parsed = urllib.parse.urlsplit(url)
+        return (parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
+                and parsed.port in (None, 443) and "\\" not in url)
+    except ValueError:
+        return False
+
+
+def validate_snapshot(data, now):
+    """Check schema and batch consistency without requiring an article per category."""
+    stamp = timestamp(data["generated_at"])
+    if stamp > now:
+        raise ValueError("future batch")
+    for k in ("items", "categories", "tags", "stocks", "official_news"):
+        if not isinstance(data[k], list):
+            raise ValueError(f"invalid {k}")
+    categories = {c["id"] for c in data["categories"]}
+    if (not categories or len(categories) != len(data["categories"]) or not data["items"]
+            or any(not c["id"] or not c["name"] for c in data["categories"])):
+        raise ValueError("empty items or invalid categories")
+    if data["summary"] is not None or data["summary_at"] is not None:
+        raise ValueError("unexpected legacy summary")
+    fresh_count = 0
+    for key in ("items", "official_news"):
+        ids = set()
+        for row in data[key]:
+            if (any(not isinstance(row[f], str) or not row[f].strip()
+                    for f in ("id", "title", "query", "source"))
+                    or row["id"] in ids or row["category"] not in categories
+                    or not isinstance(row["tags"], list) or not web_link(row["link"])):
+                raise ValueError(f"invalid or duplicate row in {key}")
+            ids.add(row["id"])
+            first = timestamp(row["first_seen"])
+            if not timestamp(row["published"]) <= first <= stamp:
+                raise ValueError(f"invalid publication/first_seen in {key}")
+            if key == "items":
+                if row["id"] != norm(row["title"])[:40]:
+                    raise ValueError("item id does not match title")
+                fresh_count += first == stamp
+    if type(data["new_count"]) is not int or fresh_count != data["new_count"]:
+        raise ValueError("new_count does not match first_seen")
+    if len({x["symbol"] for x in data["stocks"]}) != len(data["stocks"]):
+        raise ValueError("duplicate stock symbol")
+    for quote in data["stocks"]:
+        if timestamp(quote["updated"]) > stamp or not quote["price"] > 0:
+            raise ValueError("invalid stock quote")
+    return stamp
+
+
+def validate_retention(previous, candidate, keep_days):
+    """Every unexpired article must survive the transition with its original first_seen."""
+    cutoff = timestamp(candidate["generated_at"]) - timedelta(days=keep_days)
+    current = {row["id"]: row for row in candidate["items"]}
+    for row in previous["items"]:
+        if row["category"] == "company" or timestamp(row["published"]) >= cutoff:
+            if current.get(row["id"]) != row:
+                raise ValueError("unexpired article missing or changed")
+
+
+def write_stage(data, previous):
+    # Same-directory rename keeps an interrupted write from truncating the last batch.
+    tmp = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=os.path.dirname(DATA_PATH) or ".",
+                                      prefix=".staged-", delete=False)
+    try:
+        with tmp:
+            json.dump(data, tmp, ensure_ascii=False, indent=1, allow_nan=False)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        if load_json(DATA_PATH) != previous:
+            raise RuntimeError("staged data changed during collection")
+        os.chmod(tmp.name, os.stat(DATA_PATH).st_mode & 0o666)
+        os.replace(tmp.name, DATA_PATH)
+    finally:
+        if os.path.exists(tmp.name):
+            os.unlink(tmp.name)
 
 
 def norm(text):
@@ -58,34 +158,35 @@ def fetch_rss(query, window):
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, **locale})
     for attempt in range(3):
         try:
-            r = requests.get(url, headers=UA, timeout=15)
+            r = http_get(url, headers=UA, timeout=15)
             r.raise_for_status()
-            return r.content
+            channel = ET.fromstring(r.content).find("channel")
+            if channel is None:
+                raise ValueError("missing RSS channel")
+            return channel
         except Exception as e:
-            print(f"  ⚠️ {query}: {e} (retry {attempt + 1})")
-            time.sleep(2 + attempt * 2)
+            print(f"  RSS {type(e).__name__} ({attempt + 1}/3)")
+            if attempt < 2:
+                time.sleep(2 + attempt * 2)
     return None
 
 
-def parse_rss(xml_bytes, limit):
+def parse_rss(channel, limit, now):
     items = []
-    if not xml_bytes:
-        return items
-    try:
-        root = ET.fromstring(xml_bytes)
-    except ET.ParseError as e:
-        print(f"  ⚠️ XML 解析失敗: {e}")
-        return items
-    for it in root.findall("./channel/item")[:limit]:
+    for it in channel.findall("item")[:limit]:
         title, source = split_title(it.findtext("title"))
-        src_node = it.find("source")
-        if src_node is not None and src_node.text:
-            source = src_node.text.strip()
-        try:
-            published = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc)
-        except Exception:
+        source = (it.findtext("source") or source).strip()
+        link = (it.findtext("link") or "").strip()
+        if not norm(title) or not source or not web_link(link):
             continue
-        items.append({"title": title, "source": source, "link": it.findtext("link"), "published": published})
+        try:
+            published = parsedate_to_datetime(it.findtext("pubDate"))
+            if published.utcoffset() is None or published > now:
+                continue
+        except (ValueError, TypeError, OverflowError):
+            continue
+        items.append({"title": title, "source": source, "link": link,
+                      "published": published.astimezone(timezone.utc)})
     return items
 
 
@@ -104,42 +205,42 @@ def is_duplicate(key, title, pool_keys, recent_titles):
     return False
 
 
-def collect_news(cfg, old_items):
+def collect_news(cfg, old_items, now):
     exclude = [w.lower() for w in cfg.get("exclude_keywords", [])]
     keep_days = cfg.get("keep_days", 30)
     per_query = cfg.get("per_query", 8)
-    cutoff = NOW - timedelta(days=keep_days)
+    cutoff = now - timedelta(days=keep_days)
 
     # 舊資料先放進來（滾動保留）
     pool, keys = [], set()
     for it in old_items:
-        try:
-            pub = datetime.fromisoformat(it["published"])
-        except Exception:
-            continue
+        pub = timestamp(it["published"])
         if pub < cutoff and it.get("category") != "company":
             continue
-        k = norm(it["title"])[:40]
-        if k in keys:
-            continue
-        keys.add(k)
+        keys.add(it["id"])
         pool.append(it)
     recent_titles = [norm(i["title"]) for i in pool]
 
     added = 0
-    successful_feeds = 0
+    successful_feeds = total_feeds = valid_rows = 0
     for cat in cfg["categories"]:
         must = [m.lower() for m in cat.get("must_include", [])]
         print(f"📂 {cat['name']}")
+        failed = 0
         for q in cat["queries"]:
-            raw = fetch_rss(q, cat.get("window", "7d"))
-            if raw:
-                try:
-                    if ET.fromstring(raw).find("channel") is not None:
-                        successful_feeds += 1
-                except ET.ParseError:
-                    pass
-            for it in parse_rss(raw, per_query):
+            total_feeds += 1
+            channel = fetch_rss(q, cat.get("window", "7d"))
+            if channel is None:
+                failed += 1
+                continue
+            rows = parse_rss(channel, per_query, now)
+            if not rows and channel.find("item") is not None:
+                # Distinguish a genuinely empty query from a malformed/future-only response.
+                failed += 1
+                continue
+            successful_feeds += 1
+            valid_rows += len(rows)
+            for it in rows:
                 low = it["title"].lower()
                 if any(w in low for w in exclude):
                     continue
@@ -159,17 +260,22 @@ def collect_news(cfg, old_items):
                     "source": it["source"],
                     "link": it["link"],
                     "published": it["published"].isoformat(),
-                    "first_seen": NOW.isoformat(),
+                    "first_seen": now.isoformat(),
                     "category": cat["id"],
                     "query": q,
                     "tags": tag_item(it["title"], cfg.get("tags", [])),
                 })
                 added += 1
             time.sleep(0.6)  # 對 Google 客氣一點
+        if failed:
+            print(f"::warning::RSS {cat['id']} failed={failed}/{len(cat['queries'])}")
 
-    if not successful_feeds:
-        raise RuntimeError("All RSS feeds failed; preserving last valid published data")
-    pool.sort(key=lambda x: x["published"], reverse=True)
+    print(f"RSS successful={successful_feeds}/{total_feeds} valid_rows={valid_rows} added={added}")
+    if not successful_feeds or not pool:
+        raise RuntimeError("No successful RSS query or no retained articles. Previous stage kept.")
+    if not added:
+        print("::warning::RSS new_count=0. Retained articles keep their original first_seen.")
+    pool.sort(key=lambda x: timestamp(x["published"]), reverse=True)
     print(f"✅ 新增 {added} 則，資料庫共 {len(pool)} 則")
     return pool, added
 
@@ -187,7 +293,7 @@ def get_with_retry(url, headers=None, tries=4):
     err = None
     for i in range(tries):
         try:
-            r = requests.get(url, headers=headers or {}, timeout=15)
+            r = http_get(url, headers=headers or {}, timeout=15)
             r.raise_for_status()
             return r
         except Exception as e:
@@ -231,7 +337,7 @@ def fetch_us_quote(sym):
     raise err
 
 
-def fetch_stocks(cfg, old_stocks):
+def fetch_stocks(cfg, old_stocks, now):
     old = {s["symbol"]: s for s in old_stocks}
     conf = cfg.get("stocks", [])
     quotes = {}
@@ -240,13 +346,13 @@ def fetch_stocks(cfg, old_stocks):
         try:
             quotes.update(fetch_tw_quotes(tw))
         except Exception as e:
-            print(f"  ⚠️ 台股報價失敗: {e}")
+            print(f"  ⚠️ 台股報價失敗: {type(e).__name__}")
     for s in conf:
         if "." not in s["symbol"]:
             try:
                 quotes[s["symbol"]] = fetch_us_quote(s["symbol"])
             except Exception as e:
-                print(f"  ⚠️ 股價 {s['symbol']}: {e}")
+                print(f"  ⚠️ 股價 {s['symbol']}: {type(e).__name__}")
             time.sleep(0.4)
     out = []
     for s in conf:
@@ -255,45 +361,13 @@ def fetch_stocks(cfg, old_stocks):
             out.append({
                 "symbol": s["symbol"], "name": s["name"], "price": round(price, 2),
                 "change_pct": round((price - prev) / prev * 100, 2) if prev else None,
-                "currency": cur, "updated": NOW.isoformat(), "stale": False,
+                "currency": cur, "updated": now.isoformat(), "stale": False,
             })
         elif s["symbol"] in old:
             out.append({**old[s["symbol"]], "stale": True})
+    if len(quotes) < len(conf):
+        print(f"::warning::Stocks refreshed={len(quotes)}/{len(conf)} retained={len(out) - len(quotes)}")
     return out
-
-
-# ---------------------------------------------------------------- AI summary (optional)
-def ai_summary(items, cfg):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        return None
-    names = {c["id"]: c["name"] for c in cfg["categories"]}
-    since = NOW - timedelta(hours=36)
-    fresh = [i for i in items if datetime.fromisoformat(i["published"]) >= since][:80]
-    if not fresh:
-        return None
-    lines = "\n".join(f"- [{names.get(i['category'], '')}] {i['title']}（{i['source']}）" for i in fresh)
-    prompt = (
-        "你是液冷散熱公司「元鈦科技 MGCooling」的產業分析師。以下是過去一天的新聞標題。"
-        "請用繁體中文寫給公司業務主管與老闆的「今日重點」：挑出 3–5 則對液冷散熱業務最有意義的事，"
-        "每點一行、40 字內，說明發生什麼以及對我們業務的可能意涵（商機、客戶動向、競爭）。"
-        "只根據標題，不要編造數字。只輸出條列，每行以「• 」開頭。\n\n" + lines
-    )
-    try:
-        r = requests.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": os.environ.get("ANTHROPIC_MODEL") or "claude-haiku-5-5", "max_tokens": 800,
-                  "messages": [{"role": "user", "content": prompt}]},
-            timeout=60,
-        )
-        r.raise_for_status()
-        text = "".join(b.get("text", "") for b in r.json().get("content", []))
-        bullets = [l.lstrip("•-* ").strip() for l in text.splitlines() if l.strip()]
-        return bullets[:6] or None
-    except Exception as e:
-        print(f"  ⚠️ AI 摘要失敗（不影響其他功能）: {e}")
-        return None
 
 
 # ---------------------------------------------------------------- official site news
@@ -301,7 +375,7 @@ def _plain(raw):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", raw or ""))).strip()
 
 
-def fetch_official_news(cfg, old_official):
+def fetch_official_news(cfg, old_official, now):
     """抓官網最新消息。失敗時回傳 None，呼叫端沿用上一筆，避免把清單清空。"""
     conf = cfg.get("official_site") or {}
     api = conf.get("posts_api")
@@ -322,7 +396,7 @@ def fetch_official_news(cfg, old_official):
                 "order": "desc",
                 "_fields": "id,date_gmt,link,title",
             })
-            r = requests.get(url, headers=UA, timeout=20)
+            r = http_get(url, headers=UA, timeout=20)
             if r.status_code == 400 and page > 1:
                 break
             r.raise_for_status()
@@ -335,40 +409,50 @@ def fetch_official_news(cfg, old_official):
                 break
             page += 1
     except Exception as e:
-        print(f"  ⚠️ 官網最新消息抓取失敗，沿用上次資料: {e}")
+        print(f"  ⚠️ 官網最新消息抓取失敗，沿用上次資料: {type(e).__name__}")
         return None
 
     out, seen = [], set()
     for p in posts:
-        title = _plain((p.get("title") or {}).get("rendered"))
-        link = (p.get("link") or "").strip()
-        if not title or not link or "/en/" in link:
+        if not isinstance(p, dict) or not isinstance(p.get("title"), dict):
+            continue
+        if not isinstance(p["title"].get("rendered"), str) or not isinstance(p.get("link"), str):
+            continue
+        title = _plain(p["title"]["rendered"])
+        link = p["link"].strip()
+        if (not title or not web_link(link) or not p.get("id") or "/en/" in link
+                or urllib.parse.urlsplit(link).hostname != urllib.parse.urlsplit(api).hostname):
             continue
         oid = f"official-{p.get('id')}"
         if oid in seen:
             continue
-        seen.add(oid)
         try:
-            published = datetime.fromisoformat(p.get("date_gmt") or "").replace(tzinfo=timezone.utc)
+            published = datetime.fromisoformat(p.get("date_gmt") or "")
+            if published.tzinfo is None:  # WordPress date_gmt is UTC without an explicit offset.
+                published = published.replace(tzinfo=timezone.utc)
+            if published > now:
+                continue
         except Exception:
             continue
         prev = old_by_id.get(oid) or {}
+        if prev and timestamp(prev["first_seen"]) < published:
+            return None
+        seen.add(oid)
         out.append({
             "id": oid,
             "title": title,
             "source": source,
             "link": link,
             "published": published.isoformat(),
-            "first_seen": prev.get("first_seen") or published.isoformat(),
+            "first_seen": prev.get("first_seen") or now.isoformat(),
             "category": "company",
             "query": "官網最新消息",
             "tags": tag_item(title, cfg.get("tags", [])),
             "origin": "official",
         })
-    if not out:
-        print("  ⚠️ 官網最新消息是空的，沿用上次資料")
+    if not out or old_by_id.keys() - seen:
         return None
-    out.sort(key=lambda x: x["published"], reverse=True)
+    out.sort(key=lambda x: timestamp(x["published"]), reverse=True)
     print(f"📰 官網最新消息 {len(out)} 則")
     return out
 
@@ -376,7 +460,7 @@ def fetch_official_news(cfg, old_official):
 # ---------------------------------------------------------------- README (文字版)
 def write_readme(data, cfg):
     gen = datetime.fromisoformat(data["generated_at"]).astimezone(TW)
-    since = NOW - timedelta(hours=48)
+    since = gen - timedelta(hours=48)
     lines = [
         f"# 🧊 MGCooling 產業情報站 — {gen:%Y/%m/%d}",
         "",
@@ -405,24 +489,29 @@ def write_readme(data, cfg):
 
 # ---------------------------------------------------------------- main
 def main():
-    cfg = load_json("config.json", None)
-    if not cfg:
-        raise SystemExit("❌ 找不到 config.json")
-    old = load_json(DATA_PATH, load_json(PUBLISHED_PATH, {}))
+    now = datetime.now(timezone.utc)
+    cfg = load_json(CONFIG_PATH)
+    old = load_json(DATA_PATH)
+    published = load_json(PUBLISHED_PATH)
+    old_stamp = validate_snapshot(old, now)
+    if not validate_snapshot(published, now) <= old_stamp < now:
+        raise ValueError("stage is older than published data or clock did not advance")
+    days = cfg.get("keep_days", 30)
+    if type(days) is not int or days <= 0:
+        raise ValueError("invalid keep_days")
+    validate_retention(published, old, days)
 
-    items, added = collect_news(cfg, old.get("items", []))
-    official = fetch_official_news(cfg, old.get("official_news") or [])
+    items, added = collect_news(cfg, old["items"], now)
+    official = fetch_official_news(cfg, old["official_news"], now)
     if official is None:
-        official = old.get("official_news") or []
-        if official:
-            print(f"📰 沿用上次官網最新消息 {len(official)} 則")
-    stocks = fetch_stocks(cfg, old.get("stocks", []))
-    summary = None  # ChatGPT editorial task owns analysis and publication; no paid API call.
+        official = old["official_news"]
+        print(f"::warning::Official news unavailable. Retained {len(official)} rows.")
+    stocks = fetch_stocks(cfg, old["stocks"], now)
     data = {
-        "generated_at": NOW.isoformat(),
+        "generated_at": now.isoformat(),
         "new_count": added,
-        "summary": summary,
-        "summary_at": NOW.isoformat() if summary else None,
+        "summary": None,
+        "summary_at": None,
         "categories": [
             {k: c[k] for k in ("id", "name", "icon") if k in c} | {"priority": c.get("priority", False)}
             for c in cfg["categories"]
@@ -432,9 +521,9 @@ def main():
         "official_news": official,
         "items": items,
     }
-    os.makedirs("data", exist_ok=True)
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+    validate_snapshot(data, now)
+    validate_retention(old, data, days)
+    write_stage(data, old)
     print("💾 已輸出 data/staged-news.json，等待 AI 分析驗收發布；正式網站維持上一版")
 
 

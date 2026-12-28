@@ -33,8 +33,45 @@ function makeEngine(){
   if(!Number.isFinite(age)||age<0)score=Math.min(score,39);
   return {...item,topics:matched,score,grade:src.label,priority:score>=80?"P0":score>=60?"P1":score>=40?"P2":"P3"};
  }
- function similarity(a,b){const grams=s=>new Set(Array.from({length:Math.max(0,s.length-2)},(_,i)=>s.slice(i,i+3)));let x=grams(a),y=grams(b),n=0;for(const k of x)if(y.has(k))n++;return x.size+y.size?2*n/(x.size+y.size):0}
- function group(items,now=Date.now()){const sorted=items.filter(x=>x&&x.title&&x.link).map(x=>rank(x,now)).sort((a,b)=>b.score-a.score||Date.parse(b.published)-Date.parse(a.published));const groups=[];for(const x of sorted){const n=norm(x.title),old=groups.find(g=>x.link===g.link||n===norm(g.title)||(Math.abs(Date.parse(x.published)-Date.parse(g.published))<72*3600000&&similarity(n,norm(g.title))>.76));if(old){if(x.link!==old.link&&!old.related.some(r=>r.link===x.link))old.related.push(x);continue}groups.push({...x,related:[]})}return groups}
+ function group(items,now=Date.now()){
+  const sorted=items.filter(x=>x&&x.title&&x.link)
+   .map(x=>({item:rank(x,now),time:Date.parse(x.published)}))
+   .sort((a,b)=>b.item.score-a.item.score||b.time-a.time);
+  // Index only group leaders. A related article must never attract a later one.
+  const groups=[],byLink=new Map(),byTitle=new Map(),byGram=new Map();
+  for(const {item:x,time} of sorted){
+   const title=norm(x.title),grams=new Set();
+   for(let i=0;i+2<title.length;i++)grams.add(title.slice(i,i+3));
+   // The first matching leader wins, even if a later match is exact.
+   let first=Math.min(byLink.get(x.link)??groups.length,byTitle.get(title)??groups.length);
+   const overlap=new Map();
+   for(const gram of grams){
+    const leaders=byGram.get(gram);
+    if(!leaders)continue;
+    for(const leader of leaders){
+     if(leader.index>=first)break;
+     if(!(Math.abs(time-leader.time)<72*3600000))continue;
+     const count=(overlap.get(leader)||0)+1;
+     overlap.set(leader,count);
+     if(2*count/(grams.size+leader.size)>.76)first=leader.index;
+    }
+   }
+   const old=groups[first];
+   if(old){
+    if(x.link!==old.link&&!old.related.some(r=>r.link===x.link))old.related.push(x);
+    continue;
+   }
+   const leader={index:groups.length,time,size:grams.size};
+   byLink.set(x.link,leader.index);
+   byTitle.set(title,leader.index);
+   for(const gram of grams){
+    if(!byGram.has(gram))byGram.set(gram,[]);
+    byGram.get(gram).push(leader);
+   }
+   groups.push({...x,related:[]});
+  }
+  return groups;
+ }
  return {topics,roles,rank,group};
 }
 if(typeof module !== 'undefined') module.exports=makeEngine;

@@ -297,7 +297,7 @@ footer a{color:var(--flow)}
     $("#stamp").innerHTML = `<strong>${ymd(g)}（週${WEEK[t.getUTCDay()]}）</strong>更新於 ${hm(g)}，今日新增 ${DATA.new_count ?? 0} 則`;
     const h = ageH(g);
     if (h > 30) {
-      $("#stale").innerHTML = `<div class="stale">資料已經 ${Math.floor(h/24)} 天沒有更新。請到 <a href="https://github.com/Odinchen2025/mgcooling-news-bot/actions/workflows/daily_scan.yml">GitHub Actions</a> 確認自動排程是否啟用，或按「Run workflow」手動更新。</div>`;
+      $("#stale").innerHTML = `<div class="stale">正式資料已經 ${Math.floor(h/24)} 天未更新。請先到 <a href="https://github.com/Odinchen2025/mgcooling-news-bot/actions/workflows/daily_scan.yml">GitHub Actions</a> 查看收集紀錄，再核對 AI 編輯、正式提交及網站部署狀態。</div>`;
     }
   }
   function heat(p) {
