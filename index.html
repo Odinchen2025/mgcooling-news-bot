@@ -294,7 +294,8 @@ footer a{color:var(--flow)}
   // ---------- header + market ----------
   function renderHeader() {
     const g = DATA.generated_at, t = tw(g);
-    $("#stamp").innerHTML = `<strong>${ymd(g)}（週${WEEK[t.getUTCDay()]}）</strong>更新於 ${hm(g)}，今日新增 ${DATA.new_count ?? 0} 則`;
+    const addedToday = DATA.items.filter(i => i.first_seen && ymd(i.first_seen) === ymd(g)).length;
+    $("#stamp").innerHTML = `<strong>${ymd(g)}（週${WEEK[t.getUTCDay()]}）</strong>更新於 ${hm(g)}，本批新增 ${DATA.new_count ?? 0} 則 · 當日累計 ${addedToday} 則`;
     const h = ageH(g);
     if (h > 30) {
       $("#stale").innerHTML = `<div class="stale">正式資料已經 ${Math.floor(h/24)} 天未更新。請先到 <a href="https://github.com/Odinchen2025/mgcooling-news-bot/actions/workflows/daily_scan.yml">GitHub Actions</a> 查看收集紀錄，再核對 AI 編輯、正式提交及網站部署狀態。</div>`;
