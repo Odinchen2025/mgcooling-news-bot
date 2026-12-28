@@ -1,22 +1,47 @@
-const fs=require('node:fs');
-function runV25(engineCode,uiCode,css,html,data){
- let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
- class Node{constructor(tag){this.tag=tag;this.children=[];this.events={};this.attrs={};this.dataset={};this.textContent="";this.value="";this.id="";this.open=false}append(x){this.children.push(x)}prepend(x){this.children.unshift(x)}insertBefore(x,y){this.children=this.children.filter(z=>z!==x);this.children.splice(this.children.indexOf(y),0,x)}get lastElementChild(){return this.children.at(-1)}querySelector(q){return walk(this).find(x=>"."+x.className===q)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}getAttribute(k){return this.attrs[k]}addEventListener(k,v){this.events[k]=v}scrollIntoView(){}}
- const root=new Node("root"),spot=new Node("section"),spotGrid=new Node("div"),archive=new Node("section");spot.id="spot";spotGrid.className="spot-grid";spot.append(spotGrid);archive.id="raw-archive";
- const walk=x=>[x,...x.children.flatMap(walk)],win={},doc={getElementById:id=>id==="intelligence-v2"?root:id==="spot"?spot:id==="raw-archive"?archive:walk(root).find(x=>x.id===id),createElement:t=>new Node(t)};
- const URLMock=class{constructor(s){if(!/^https?:\/\//.test(s))throw Error("invalid");this.href=s;this.protocol=s.startsWith("https:")?"https:":"http:"}};
- new Function("window","module",engineCode)(win,undefined);new Function("window","document","location","URL",uiCode)(win,doc,{href:"https://odinchen2025.github.io/mgcooling-news-bot/"},URLMock);win.mountMGC(data);const node=id=>doc.getElementById(id);
- ok(root.children[0]===spot,"company first");ok(spot.children[0].className==="v22-ai","company AI ahead of details");ok(walk(node("role-navigation")).find(x=>x.className==="v23-map-link").href==="#spot","navigation first company");ok(walk(node("role-navigation")).filter(x=>x.className==="v23-map-link").length===9,"navigation count");
- const bench=node("cdu-benchmark"),vendors=walk(bench).filter(x=>x.className==="v24-vendor");ok(vendors.length===4,"four vendor groups");ok(walk(bench).filter(x=>x.className==="v24-product").length===12,"12 product cards");ok(walk(bench).filter(x=>x.className==="v24-vendor-detail").every(x=>!x.open),"vendor tables closed");const comparison=walk(bench).find(x=>x.className==="v24-comparison");ok(!comparison.open,"comparison closed");ok(walk(comparison).filter(x=>x.tag==="tr").length===13,"full 12-row table");
- for(const vendor of vendors){const buttons=walk(vendor).filter(x=>x.className==="v24-product"),detail=walk(vendor).find(x=>x.className==="v24-vendor-detail"),all=walk(vendor).find(x=>x.className==="v24-vendor-all");buttons[0].events.click();ok(detail.open&&buttons[0].getAttribute("aria-expanded")==="true","open "+vendor.dataset.vendor);ok(walk(detail).filter(x=>x.tag==="tr").length===2,"selected single spec");buttons[0].events.click();ok(!detail.open,"close selected");detail.events.toggle();ok(walk(detail).filter(x=>x.tag==="tr").length===buttons.length+1,"reset vendor");all.events.click();ok(detail.open&&walk(detail).filter(x=>x.tag==="tr").length===buttons.length+1,"all vendor");}
- const roleBtn=role=>walk(root).find(x=>x.dataset.role===role&&x.tag==="button");for(const role of ["all","ceo","sales","engineering"]){roleBtn(role).events.click();ok(node("decision").dataset.role===role,"role "+role);ok(root.dataset.role===role,"shared role state "+role);const lead=walk(node("decision")).find(x=>x.className==="v23-lead");ok(lead&&walk(lead).some(x=>x.textContent===data.editorial.roles[role].headline),"role headline "+role)}
- ok(css.includes("font-size:1.125rem;line-height:1.75"),"18px AI text");
- const colors={all:"#626E76",ceo:"#526685",sales:"#687C60",engineering:"#806D91"};
- for(const [id,h] of Object.entries(colors)){ok(css.includes('#intelligence-v2[data-role="'+id+'"],#intelligence-v2 .v23-role[data-role="'+id+'"]{--role-main:'+h),"shared color token "+id)}
- ok(css.includes(".v23-role[aria-pressed=true]{background:var(--role-main)"),"selected role uses shared token");
- ok(css.includes(".v23-lead{background:var(--role-main)"),"decision uses identical token");
- ok(css.includes('.v23-map-link[href="#news-radar"]'),"radar navigation palette");
- ok(css.includes('data-vendor=vertiv]{--vendor:#8A6F5A'),"vendor palette");ok(css.includes("#intelligence-v2 .certs{display:grid"),"cert cards");ok(css.includes("#intelligence-v2 #spot-news{display:grid"),"company news cards");ok(html.includes("official.slice(0, 3)"),"three company news");ok(html.includes("group.slice(0,3)"),"archive three");ok(!html.includes('id="market"'),"no stock panel");ok(html.includes("intelligence-ui.js?v=2.5"),"cache bust");for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(s[1]);ok(true,"legacy syntax");return {passed:n,vendors:vendors.map(x=>({vendor:x.dataset.vendor,products:walk(x).filter(y=>y.className==="v24-product").length}))}
+'use strict';
+// Offline smoke checks, run with Node alone. The DOM suite covers live interactions.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {Script} = require('node:vm');
+const read = name => fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+const html = read('index.html');
+const src = Array.from(html.matchAll(/\b(?:src|href)=["'](?:\.\/)?(assets\/[^?"']+)/g), m => m[1]);
+for(const file of ['dashboard.css','intelligence-engine.js','cdu-comparison.js','dashboard.js','mgc-logo-banner.png']){
+  const name = 'assets/'+file;
+  assert(src.includes(name), name+' missing from HTML');
+  if(name.endsWith('.js')) new Script(read(name),{filename:name});
+  else assert(fs.statSync(path.join(__dirname,'..',name)).size > 0, name+' empty');
 }
-const read=p=>fs.readFileSync(p,'utf8');
-console.log(runV25(read('assets/intelligence-engine.js'),read('assets/intelligence-ui.js'),read('assets/intelligence-v2.css'),read('index.html'),JSON.parse(read('data/news.json'))));
+for(const id of ['app','nav','modal','modalBody','openSearch','saved']) assert(html.includes('id="'+id+'"'),id);
+assert.match(html,/<footer\b[^>]*>[\s\S]*?V3\.0[\s\S]*?<\/footer>/i);
+assert.doesNotMatch(html,/id=["'](?:payload|profile|market)["']|intelligence-ui\.js|intelligence-v2\.css/);
+const ui = read('assets/dashboard.js');
+for(const token of ['config.json','data/news.json','source_generated_at','reviewed','ticker','data-insight','data-role','data-topic','data-catnote','data-days']){
+  assert(ui.includes(token),token);
+}
+assert(!ui.includes('staged-news.json'),'never serve unreviewed data');
+const E = require('../assets/intelligence-engine.js')();
+const topics = ['ceo','sales','competitor','tech','factory','quality','si','standards'];
+assert.deepEqual(E.topics.map(t=>t[0]).sort(),[...topics].sort());
+assert.deepEqual(Object.keys(E.roles).sort(),['all','ceo','engineering','sales']);
+assert.deepEqual([...E.roles.all].sort(),[...topics].sort());
+for(const keys of Object.values(E.roles)) assert(keys.length && keys.every(k=>topics.includes(k)));
+const t = Date.UTC(2025,0,1);
+const item = (title, id, age=1) => ({title,link:'https://example.invalid/'+id,source:'OCP',
+  published:new Date(t-age*3600000).toISOString(), category:'cooling_tech', tags:[]});
+const lead = item('OCP CDU 3 MW 液冷泵浦可靠度與流量平衡',1);
+const scored = E.rank(lead,t);
+assert.equal(scored.priority,'P0');
+assert.match(scored.grade,/待核/);
+for(const key of E.roles.engineering) assert(scored.topics.includes(key),key);
+assert(E.rank(item('AI 玩具 ETF 配息率',2),t).score < 40);
+for(const published of ['invalid',new Date(t+1000).toISOString()]) assert(E.rank({...lead,published},t).score<40);
+const input = [item('資料中心建廠',5,20),lead,{...lead},item(lead.title+'！',3,2),null,{}];
+const original = JSON.stringify(input);
+const group = E.group(input,t);
+assert.equal(group.length,2);
+assert.equal(group[0].link,lead.link);
+assert.deepEqual(group[0].related.map(x=>x.link),[input[3].link]);
+assert.equal(JSON.stringify(input),original,'group mutated input');
+console.log(JSON.stringify({staticContract:'V3.0',topics:topics.length,engine:'passed'}));
