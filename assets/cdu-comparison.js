@@ -43,7 +43,7 @@ function mountComparison(root, note, esc) {
   const card = m => `<article class="mgp-card" data-mgp-vendor="${m.key}" data-mgp-card="${m.i}">
     <div class="mgp-line">${brand(m)}${pick(m)}</div>
     <h3>${esc(m.model)}</h3><div class="mgp-arch">${esc(m.row[1])}</div>
-    <div class="mgp-line mgp-metrics"><strong>${esc(m.row[2])}</strong><span>ATD ${esc(m.row[3])}</span></div>
+    <div class="mgp-line mgp-metrics"><strong>${esc(m.row[2])}</strong><span class="mgp-atd${m.row[3] === '待核' ? ' mgp-tbc' : ''}">ATD ${esc(m.row[3])}</span></div>
     <details class="mgp-detail">
       <summary aria-label="${esc(m.row[0])} 規格與來源">規格與來源</summary>
       <dl>${fields.slice(1).map((name, i) =>
@@ -62,13 +62,34 @@ function mountComparison(root, note, esc) {
       ${fields.slice(1).map((_, j) => `<td>${value(m.row, j + 1)}</td>`).join('')}</tr>`).join('')}</tbody>
   </table>`, '規格總表，可左右捲動');
 
+  // Compare only the catalogue text. Missing data and different operating
+  // points do not establish the relative performance of two products.
+  function fieldState(rows, col) {
+    const values = rows.map(m => m.row[col]);
+    if (values.includes('待核')) return '待核';
+    return new Set(values).size > 1 ? '標示不同' : '';
+  }
+
   function selectedTable() {
     const rows = models.filter(m => chosen.has(m.i));
-    return strip(`<table class="mgp-selected" aria-label="已選 ${rows.length} 款 CDU 規格比較">
+    const atd = fieldState(rows, 3);
+    const conditions = atd === '待核' ? 'ATD 資料不全' :
+      atd ? 'ATD 不同' : 'ATD 標示相同';
+    const checks = [4,5,6].filter(i => fieldState(rows,i) === '待核').map(i => fields[i]);
+    const summary = `<div class="mgp-conditions" role="status">
+      <strong>${conditions}，不作效能排名</strong>
+      <p>${checks.length ? '尚待核對' + checks.join('、') + '。' : ''}比較冷卻能力前，請確認兩側水溫、流量、冷卻液與泵浦配置。</p>
+    </div>`;
+    const item = (name, col) => {
+      const state = col === 9 ? '' : fieldState(rows, col);
+      const label = state === '標示不同' ? '<span class="mgp-diff">標示不同</span>' : '';
+      return `<tr><th scope="row">${esc(name)}${label}</th>
+        ${rows.map(m => `<td>${value(m.row, col)}</td>`).join('')}</tr>`;
+    };
+    return summary + strip(`<table class="mgp-selected" aria-label="已選 ${rows.length} 款 CDU 規格比較">
       <thead><tr><th scope="col">比較項目</th>${rows.map(m => `<th scope="col" data-mgp-vendor="${m.key}">
         ${brand(m)}<strong>${esc(m.model)}</strong></th>`).join('')}</tr></thead>
-      <tbody>${fields.slice(1).map((name, j) => `<tr><th scope="row">${esc(name)}</th>
-        ${rows.map(m => `<td>${value(m.row, j + 1)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${fields.slice(1).map((name, j) => item(name, j + 1)).join('')}</tbody>
     </table>`, '所選規格，可左右捲動');
   }
 
@@ -115,6 +136,7 @@ function mountComparison(root, note, esc) {
 
   function render() {
     const cards = view === 'cards';
+    widget.classList.toggle('mgp-comparing', view === 'compare');
     filters.hidden = !cards;
     grid.hidden = !cards;
     table.hidden = cards;
@@ -122,7 +144,7 @@ function mountComparison(root, note, esc) {
     heading.textContent = view === 'compare' ? `已選 ${chosen.size} 款規格比較` : '全部 12 款規格表';
     change.textContent = cards ? '12 款規格表' : view === 'compare' ? '返回選取' : '返回產品卡';
     q('.mgp-hint').textContent = view === 'compare'
-      ? '先核對 ATD、流量與流體條件，再比較冷卻能力。可左右捲動查看其他機型。'
+      ? (chosen.size > 2 ? '左右捲動查看其他機型。' : '')
       : cards ? '勾選 2 至 4 款即可並排比較，切換廠牌會保留已選機型。'
       : '左右捲動查看完整規格，勾選 2 至 4 款可另行比較。';
     for (const button of filters.querySelectorAll('[data-mgp-filter]'))

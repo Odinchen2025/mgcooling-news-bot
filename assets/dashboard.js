@@ -1,4 +1,4 @@
-/* MGCooling V3.0.1. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.2. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -143,7 +143,7 @@ function home(){
  const title=headlineText(brief.headline);
  const rows=sel.map(x=>'<article class="insrow"><button class="ins" data-insight="'+x.i+'"><span class="pill '+x.role+'">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'</span><b>'+esc(x.title)+'</b><small>'+ico('source',13)+x.sources.length+' 來源</small>'+ico('right',16)+'</button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
  return companyTicker()+titleMain('每日戰情','<span class="dateLabel">'+ico('cal',16)+today.replaceAll('-','.')+' '+dayName+'</span><span class="timestamp">'+hm(t0)+' 更新<span class="zone">（台北）</span></span>',true)+
- '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+ico('star',20)+'AI 決策摘要</div><h2>'+title+'</h2><p>'+esc(brief.summary)+'</p></div>'+
+ '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+ico('star',20)+'AI 決策摘要<span class="roleLabel">'+roles[role][0]+'</span></div><h2>'+title+'</h2><p>'+esc(brief.summary)+'</p></div>'+
  '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',15)+'複製摘要</button></div></section>'+
  '<section class="card actions"><div class="sectionHd">'+heading('優先行動','checklist')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+actionText(x)+'</p></label>').join('')+'</div></section>'+
  '<section class="card insight"><div class="sectionHd">'+heading('關鍵情報','layers')+'<span class="count">'+sel.length+'</span><button class="txtbtn push" data-do="allInsights">閱讀全部 '+ico('arrow',16)+'</button></div><div class="rows">'+rows+'</div></section>'+
@@ -153,7 +153,7 @@ function home(){
 function taskCount(){
  const n=$('#taskCount');if(!n)return;
  const done=$$('.tick:checked').length;
- n.innerHTML='<span class="progressRing" aria-hidden="true" style="--done:'+done*120+'deg"></span>'+done+' / 3 已完成';
+ n.innerHTML='<span class="progressSteps" aria-hidden="true">'+[0,1,2].map(i=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')+'</span>'+done+' / 3 已完成';
  n.setAttribute('aria-live','polite');
 }
 function saveBtn(key,title){return '<button class="save" data-save="'+key+'" aria-pressed="'+bookmarks.has(key)+'" aria-label="收藏 '+esc(title)+'" title="收藏">'+ico('mark',17)+'</button>'}
@@ -181,12 +181,15 @@ function trend(){
    };
    line+=' C'+[px+d,py+slope(i-1),x-d,y-slope(i),x,y].join(' ');
  }
+ // At two weeks, pair the full trend with a keyboard-accessible two-row date index.
  const area='<svg aria-hidden="true" viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="series" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#317dff" stop-opacity=".24"/><stop offset="1" stop-color="#317dff" stop-opacity=".015"/></linearGradient></defs>'+
  '<path fill="url(#series)" d="'+line+' L600 150H0Z"/><path fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke" d="'+line+'"/></svg>';
  return '<div class="sectionHd">'+heading('收錄趨勢','wave')+'<div class="seg push">'+[7,14].map(d=>'<button data-days="'+d+'" aria-pressed="'+(days===d)+'">'+d+' 日</button>').join('')+'</div></div>'+
  '<div class="trendTop"><button class="todayNum" data-day="'+today+'"><b>'+now+'</b>則<span>'+(ymd(Date.now())===today?'今日收錄':md(t0)+' 收錄')+'</span></button><button class="latestNum" data-day="batch">本批 +'+D.new_count+ico('right',14)+'</button></div>'+
  '<div class="plot n'+days+'" style="--step:'+100/(days-1)+'%">'+area+
- hist.map(({date,label,n},i)=>'<button data-day="'+date+'" aria-label="'+label+' 首次收錄 '+n+' 則" title="查看 '+label+' 首次收錄的 '+n+' 則" class="dot barCol '+(date===today?'current':'')+'" style="left:'+pts[i][0]/6+'%;--y:'+pts[i][1]*2/3+'%"><span><b>'+n+'</b></span><small>'+(days===7?label:label.slice(3))+'</small></button>').join('')+'</div>'+
+ (days===14?'<div class="dayIndex">':'')+
+ hist.map(({date,label,n},i)=>'<button data-day="'+date+'" aria-label="'+label+' 首次收錄 '+n+' 則" title="查看 '+label+' 首次收錄的 '+n+' 則" class="barCol '+(days===7?'dot ':'dayKey ')+(date===today?'current':'')+'" style="--x:'+pts[i][0]/6+'%;--point:'+pts[i][1]/150+';--y:'+pts[i][1]*2/3+'%"><span><b>'+n+'</b></span><small>'+label+'</small></button>').join('')+
+ (days===14?'</div>':'')+'</div>'+
  '<div class="trendFoot">依首次收錄日統計<span>截至 '+hm(t0)+'（台北）</span></div>'
 }
 function insightDetail(i){
@@ -348,7 +351,7 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0.1　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.2　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
