@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T04:21:18.769004+00:00",
- "new_count": 56,
+ "generated_at": "2026-12-29T14:54:20.859678+00:00",
+ "new_count": 53,
  "summary": null,
  "summary_at": null,
  "categories": [
@@ -107,82 +107,82 @@
   {
    "symbol": "3017.TW",
    "name": "奇鋐",
-   "price": 2525.0,
-   "change_pct": 3.7,
+   "price": 2510.0,
+   "change_pct": 3.08,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "3324.TWO",
    "name": "雙鴻",
-   "price": 863.0,
-   "change_pct": 7.88,
+   "price": 880.0,
+   "change_pct": 10.0,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "3653.TW",
    "name": "健策",
-   "price": 5465.0,
-   "change_pct": 6.74,
+   "price": 5515.0,
+   "change_pct": 7.71,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "2308.TW",
    "name": "台達電",
-   "price": 1090.0,
-   "change_pct": 4.31,
+   "price": 1100.0,
+   "change_pct": 5.26,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "3231.TW",
    "name": "緯創",
-   "price": 149.0,
-   "change_pct": 1.71,
+   "price": 151.0,
+   "change_pct": 3.07,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "6669.TW",
    "name": "緯穎",
-   "price": 1635.0,
-   "change_pct": 3.15,
+   "price": 1640.0,
+   "change_pct": 3.47,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "2317.TW",
    "name": "鴻海",
-   "price": 228.0,
-   "change_pct": 2.24,
+   "price": 229.0,
+   "change_pct": 2.69,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "2382.TW",
    "name": "廣達",
-   "price": 289.5,
-   "change_pct": -2.03,
+   "price": 292.0,
+   "change_pct": -1.18,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
    "symbol": "2330.TW",
    "name": "台積電",
-   "price": 2135.0,
-   "change_pct": 0.71,
+   "price": 2140.0,
+   "change_pct": 0.94,
    "currency": "TWD",
-   "updated": "2026-12-29T04:21:18.769004+00:00",
+   "updated": "2026-12-29T14:54:20.859678+00:00",
    "stale": false
   },
   {
@@ -549,6 +549,417 @@
  ],
  "items": [
   {
+   "id": "coolantdistributionunitmarkettoreachusd8",
+   "title": "Coolant Distribution Unit Market to Reach USD 8.14 Billion by 2034, Growing at a CAGR of 20.70%",
+   "source": "openPR.com",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMG9GZW5HdXc3cnhldnlxTTZJZW9XQVl5akhJYzMyalNxcmFWb2h5WkNKYkFscFppNF8taXVSLTNWcVdiUEFfYXRUREFhbHZrZ3ZkRGVRd2UyRER3MXh6SjNZTUhVcEZIZU1oVFp3R3dxMXFmNzhOZXRIejRFMWZMVUM5V21CdGNMWTZpc2JmSWFTSjNzSmRVSUJB?oc=5",
+   "published": "2026-12-29T14:47:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "CoolIT OR Motivair OR \"Boyd\" liquid cooling",
+   "tags": []
+  },
+  {
+   "id": "coreweaveaddswirelesssecuritytoprotectai",
+   "title": "CoreWeave Adds Wireless Security to Protect AI Data Centers",
+   "source": "Data Center Knowledge",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQXc4clVDLURMaHZnZ1ZudEtROTlVVVg1QWhtYjIyNGhHeDViN2ozbFNhOFJnTTZPSHBfUFQ1MkFPYzVuZ2VmNWIzTlFfOTlwczJXelM0a3RWQXdfWjFUMF9BMm5RZ3pjNG80ZWhKWlVweWppS2g4dUJvaDM5eGZOckpvUTJvZ0pXV0ZTODRQRmZ5OUFlSWo1cWI1RW9UZXVsX2ZYTG1RN1NJa0JvVUNDVG9CMDZYM3MtX09jdlJnWWZsUQ?oc=5",
+   "published": "2026-12-29T14:34:58+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "CoreWeave OR Equinix OR Vantage data center expansion",
+   "tags": []
+  },
+  {
+   "id": "whyamericamustwintheairaceathome",
+   "title": "Why America Must Win the AI Race at Home",
+   "source": "The National Interest",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRzd6bEQzSktoaUhicGRnZ3p5eXY2TkRJVTVDT0JZVF90a3Y2TEIwRnVrY3ROYnFNLWM3TVIxRlRETjh6VEVvUWItWWl0N0dHTEJ3SUp5OG0wNEwxbWtXSXpLUHIzOUl2X1YtakE1SFcyWWk2R1BwVUI4QjhVempJcUttY18yZmlyTGlr?oc=5",
+   "published": "2026-12-29T14:03:06+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "3mtoshowcasethematerialssciencedrivingad",
+   "title": "3M to showcase the materials science driving advances in AI infrastructure, vehicles, devices and space technology at CES 2027",
+   "source": "Morningstar",
+   "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPRzZHTkZTUTNyT0daeWViVEhzbzRJMHFobEw1OFh2LU1PRmtCTkM4NFVPRElMNU5jSWVQTXhXVVJCUl9Ua3NqRzBtOGtwU0FMcFZJQTlZcmdrR3FlYWRIV3dHejZiWDdtQWlucnJZdWNCNlRjYVZTUnAtb3dBYVZCM2ZUT3R1aXRLdmRjdll0MWhhSG9OM3VtWElZMHcxQVdEeFVtajI0VzBfZFJ1NVotOUgxVXBqbzhPTlBWb2tvRFZTeHd0TzdHdFRJbU5OeVNoNEdmQW9fdzRKZnFCYWlNY2tpOENXZlFNMmJKNldESHFnaGNOLXl5Ymp0NUV2WFI0cTV4TWFoTjREYkxhZDZROHRNSQ?oc=5",
+   "published": "2026-12-29T13:35:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "naintechtounveilaiserverrackcoolingsyste",
+   "title": "Naintech to Unveil AI Server Rack Cooling System at CES 2027",
+   "source": "THE ELEC, Korea Electronics Industry Media",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1VkROcU5VV3RqSzhYY2x4enVIUlpzNkd2ck5CNkRYcHhvUFVuWmpRRjE4R2NVNFcyVmk3dG5JbmRUbHF6VWRvN3FTazFMUy1vbVRybWhjXzVnQmxNSml2blZSOFJBbmc?oc=5",
+   "published": "2026-12-29T13:16:25+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "\"coolant distribution unit\" OR \"cold plate\" AI",
+   "tags": [
+    "新產品/技術"
+   ]
+  },
+  {
+   "id": "supermicrocomputershed38ofitsmarketcapin",
+   "title": "Super Micro Computer Shed 38% Of Its Market Cap in 3 Months: This Wall Street Pro Says 143% Will Materialize Within 12 Months",
+   "source": "24/7 Wall St.",
+   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcUVQNEw5WjlaTk9DcVAwWTFIdF9ZaFNBWWFjSVRwNTZKaGtxaVpOUmFwMnhCd1hyUERaYWd1UUlFNXpMZnJHSzdzZnVISDRRTW9WZGowY2phUW9vVzVKdlJtVUFDYnFabHRZQ21YMGJjWmRTcUI3NG9iTTJhRTVKOVFhd0ctVnZxZFcwY3FQZHp0VS1WLWFDeWd0UW01UzVxN2N1c2xQRmEyM0VVWHF6TE03WnhSZ3R1MzQ1R1FFVmR3enhHVTJoc2J4VUlXZnZiSzZfMFBHQlpzVlg0c0VySEZzZFhuUE1kbWlLWm1kRDgxSFU2Si12Y01B?oc=5",
+   "published": "2026-12-29T12:37:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "Supermicro liquid cooling",
+   "tags": []
+  },
+  {
+   "id": "三大法人買賣超外資買超2454聯發科2317鴻海投信買超8299群聯3653健策",
+   "title": "三大法人買賣超 – 外資買超(2454)聯發科、(2317)鴻海，投信買超(8299)群聯、(3653)健策，法人合計買超378.42億元",
+   "source": "永豐金證券",
+   "link": "https://news.google.com/rss/articles/CBMixwRBVV95cUxOSDNpckkzLXpnUU0wNzVmVG1oSm9ET0dBYmVzR0hNNnJrZ2hLcmJ4NDk1ekEwcDJEWGJfQWRCdjdtdE5idmhoYUtWbVVSYWw4RGpwWnZDQ1VTa2tMdnlRb0FTai0tSjYwZzAyZWcyMFlfQ2xGUENXSFJNVHhBM29ETUVja1dlSXR2eEx1blAwcXdkSUwzN3dROHhORGk3eVR0a1RUUFpiRmFlYmt1ZE5tTkJYbFI3U1MzN3d4LWZyb3BoRE9vM25wdXZiOHZIcHVaczY0SGNWOTZLRmh0c20tTEdkOWhVdkhMVER4T19UMVRGUjNtbERCUHF3TTZ5WTNaT3pNaHREd0ViXzNISWhqQ25rU20tdF9mN0dESjZXUHNxQ0V0cE5NZzFPY1F6V280dlBrMlFUZnNOOWtRLWRSNnV1dGtMSnhnLXdQcnlaTHp4WGZ5OUwtazkyUUJqcXFwTkM0cGFoeUU0d29aTGhaM0xaVDI3bDMwWVB0N2x4WW84Tk9YT2pqRk9aa0FTUmw0alM2ZmVGV3hYb0d3VEluaUEtdkdVSUFuMXpqbGlpbnJfN05yVTZoUDRvU3plOEUySzVsWmNZZ2h1UXdraDhJUHEybkFUY25IWVdRU3JISm1Pb3hDRXY5M295dWticmVFcDU2TW53YUtzZldtZEs4TjN4ZFROODRLenBNQS10NVBrMy0weS1MU01hcWRPeEN0ZktzTi1iZ1l3clZSQnpFMnBxdzRrMVYtNk5ta2x3RFZBMHBWbE9r?oc=5",
+   "published": "2026-12-29T12:26:06+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "健策",
+   "tags": [
+    "股市/法人"
+   ]
+  },
+  {
+   "id": "聖育前三季營收年增174搶攻ai算力中心液冷商機",
+   "title": "聖育前三季營收年增174%！搶攻AI算力中心液冷商機",
+   "source": "壹蘋新聞網",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMTh2RjhRUTRxaWIwbDhKYTl5SzluYXVraEh2Z0FGZUo4aU53WWswcV95WEFOTkd1RE9fTGNpTDZXd2VvSmlET0lPMG1mMndoWmg3U21oRGpIWDg5RUl5OUxhRG9ibjJaVUh6WjA0bXA5akp6d2hvblc5MXQwOHZUTjBR?oc=5",
+   "published": "2026-12-29T12:13:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "浸沒式 液冷",
+   "tags": [
+    "財報/營收"
+   ]
+  },
+  {
+   "id": "整理包美晶片管制法將生效台積電衝擊程度曝光一表掌握對台影響",
+   "title": "整理包／美晶片管制法將生效 台積電衝擊程度曝光 一表掌握對台影響",
+   "source": "世界新聞網",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE84YUlKZ1drZENPTWt0V2xBZFUyTjVSUEtQNnNhY3MyVU5JckhWakc3eHM4WkdNcnlWMDFfQW5vbDZjcGR6aUZmSVM5c29EdWNxTm1yWUtFYmJCbUxxNlNoZ2FR0gFnQVVfeXFMUF84eFA3SnJCdlBNZVdkUmZJZTdPV1JCenRObmhndzVTTU1XR21sS3BNX1hVQ0lxMkRXRW5hMkdBeXpaNlZGQ1ltcFB0RXEwbi1icjFya1NCdEFKTUdHWVRLNUNhZ2FaZw?oc=5",
+   "published": "2026-12-29T12:10:05+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "政策/法規"
+   ]
+  },
+  {
+   "id": "ai泡沫逼近記憶體拐點將至2027全球晶片景氣暗潮洶湧",
+   "title": "AI泡沫逼近、記憶體拐點將至：2027全球晶片景氣暗潮洶湧",
+   "source": "CMoney投資網誌",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY2NhMEhkTVNxNEdtRDN5aUx2amxwQ0IzMDlMeW5KTlYtWXFJRmVvV2FoVm5MRHZQMi1PaEVERUg2WENXX2hYeEFOS0FDTWRTWUR5ajFEanZLRVRLVmFYYjZlZDdOWmx5N0lxNmU2d3BhTXJnclVNT01peWw4bnZYdHFwV0F4MEZGWlJQV1d3?oc=5",
+   "published": "2026-12-29T12:00:23+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI 基礎設施 資本支出",
+   "tags": []
+  },
+  {
+   "id": "aitrade202712tcapexwinnersbeyondtech",
+   "title": "AI Trade 2027: $1.2T Capex, Winners Beyond Tech",
+   "source": "shattered.io",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYUFwOEQ4a2R3cmlrX1pDUUtHTlJqRGJldTMteHBfMnMtXzdfTWtENGMwc0VBSEgxTEZkZWRxZ2t4d1B2N0h1MGVWSGpDa1hYbVYyMEt3ZV95NEJudFpaaWVHNmxIUFBZWENSRTY3YjFvWHQ5cTRLeHh2YmZQTjY1aDJpUlZ1NFdKR2ttZWFKcklsTTA?oc=5",
+   "published": "2026-12-29T11:19:14+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "hyperscaler capex AI",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "americasdatacentercapitalmovestomakethem",
+   "title": "America’s Data Center Capital Moves to Make Them Pay for Pollution",
+   "source": "Newsweek",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcWFaTS01REIyOFkxb3VfMmd4b2NBTXM0dHUwZ1pOcUJYX0ZuMWx3Q3NDeWE1SE9RRWRIRnkyZ3dOa0cwRTNNUldGNWNfeUd2dEJ6X284ZENZbW5aZm9hR1VBS1BmdVpmektlcXNuRGdsTTJFcmVKQmJ1RkQzTjZaQlduSC1ZS1pMRTlvMzdCZ2tNaldjdjIxRWdXQ0lKOERobGNR?oc=5",
+   "published": "2026-12-29T11:00:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "froresystemspartnerswithbroadcomonliquid",
+   "title": "Frore Systems Partners With Broadcom on LiquidJet AI Chip Cooling",
+   "source": "TOKENPOST",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1IMFg2N3FuSjVoSGJYc0pjQS1ub3MxTFZVX2NtcEFwMk9CMVdPcE9pTDg1VEFCdHRDS2lMU3JvLVBpaTQ1eEwxNUpveExEVmJCcDM5dl9DS24?oc=5",
+   "published": "2026-12-29T10:53:56+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "\"coolant distribution unit\" OR \"cold plate\" AI",
+   "tags": []
+  },
+  {
+   "id": "英業達增資北美子公司逾19億元擴大ai伺服器布局產經",
+   "title": "英業達增資北美子公司逾19億元擴大AI伺服器布局| 產經",
+   "source": "中央社 CNA",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE13SVF3NkF3d2l4OHlZNzU2MFlKdl83TXF3NlhfNGF1eFVxbkM2UDdrMzNBMGw1SExtX3k1elZDcGtldDEtcXROSHpzV0lwMzIyM1pXQUU3MnBwY08xbEE?oc=5",
+   "published": "2026-12-29T10:46:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "英業達 OR 技嘉 AI伺服器",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "中小伙來美讀博1理由轉行當電工可月賺8000美元",
+   "title": "中小伙來美讀博 1理由「轉行當電工」 可月賺8000美元",
+   "source": "世界新聞網",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sUk1wWDBWdUM4RVc1Zi1TR2pkaFdvR2ZzVjBfZHMwMWFWb1lPNVJSdTNJZFZhSzVnS0lJRnZ3OG1qNnVlYk5hQU9aWkpoVmZPdTV0aUtyb0RlNEpXZEZab3lHWXVpcTTSAWdBVV95cUxNbFJNcFgwVnVDOEVXNWYtU0dqZGhXb0dmc1YwX2RzMDFhVm9ZTzVSUnUzSWRWYUs1Z0tJSUZ2dzhtajZ1ZWJOYUFPWlpKaFZmT3U1dGlLcm9EZTRKV2RGWm95R1l1aXE0?oc=5",
+   "published": "2026-12-29T10:30:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "AI 資料中心 興建",
+   "tags": []
+  },
+  {
+   "id": "聖育搶ai資料中心商機明年q1掛牌",
+   "title": "聖育搶AI資料中心商機 明年Q1掛牌",
+   "source": "自由財經",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PT3VtZnpFOTdhRFdhcjMtRk8zZlFSY2d4QzR3WWZ3MTVBLU5iaklZc3J3N0wwOTI0aGxubGtnajdua0djdVNQNnNhN2RmLUZMX19ycTYwbFoxZVpFTnlF0gFkQVVfeXFMUGR1S2txTlNhM25yVVVQUWtoQ2Q3V2YyNEJyWnBMTkhUTXBWbmw5ZWN0ZFBwLTYwZkwyNDRidi1mNjBRRHVQb2hzNV9UMWx3WElqZG9ScjJFMGtXdjU1aWtmS3EyQg?oc=5",
+   "published": "2026-12-29T09:55:09+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "台達電 液冷",
+   "tags": []
+  },
+  {
+   "id": "ai伺服器訂單滿手為什麼股價還會跌2027年台股ai供應鏈獲利能力與估值重新檢驗",
+   "title": "AI 伺服器訂單滿手，為什麼股價還會跌？2027 年台股 AI 供應鏈獲利能力與估值重新檢驗",
+   "source": "vocus.cc",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NMW54REk1VkhhYzVuVl8wTXA5blNCMTlEU1IzdE8xeTdvaTNqS3lfQ2RZZUZYWW5TSTdIV203WXlSVUlubFlYV3BzNWhrQXZ6aUdpOGtqaU5zWFZUVmfSAWNBVV95cUxOT3FiT2EwZ1hjdHg2aVl4RURPM1dsNndNNG1GQ244WmFkMVA5SE1vUWljUHNtNDhJZ0xZUmJWQjNFX2E3VXZzLXNSMzhoT09WaXYyRWN0RklETDF2aDBxOHg5LXM?oc=5",
+   "published": "2026-12-29T09:52:57+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "訂單/合作",
+    "財報/營收",
+    "股市/法人"
+   ]
+  },
+  {
+   "id": "japanunitedstatesdatacenterliquidcooling",
+   "title": "Japan/United States Data Center Liquid Cooling Market | Global",
+   "source": "openPR.com",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcGlQbmoxX25JMWZvd1pvdEZRN0VrdzIwa2wxcHp2TEYyWFcyTEtPdXRLUW9CaGUyMENwa01sdjgzMXA3eGxobnFOOHdwX0RpWjczOG1XTmdHN2xocHZuUHBOalp2SllTYWp1MGxkT1RPMmNyWWZGUk9pYVNjdGFNOVNQQ2xWdDZRUjlSQ0FTdVRZOWtBTEhtNVJqX1Q?oc=5",
+   "published": "2026-12-29T09:45:30+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "CoolIT OR Motivair OR \"Boyd\" liquid cooling",
+   "tags": []
+  },
+  {
+   "id": "封關前夕狂飆904點凌華欣興立端大漲ai股反攻",
+   "title": "封關前夕狂飆904點！凌華⊕、欣興⊕、立端大漲、AI股反攻",
+   "source": "鉅亨網",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1KMXpSM0Zqc3dOeklSM2RMaW0yQ2x0Rm1TVmpNOHlaY1dNU1pCVjE1a3R2bjNkSnlsV2UxbFJRYU50aXBJcTVwUlBqOA?oc=5",
+   "published": "2026-12-29T09:30:09+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": []
+  },
+  {
+   "id": "aisnexttrilliondollarchallengecouldplayt",
+   "title": "AI's next trillion-dollar challenge could play to Israel's hardware strengths",
+   "source": "CTech",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xWURSa3BjSWd0V0JsRG9CRTIydGZ6OTZ4cFRtRnVXaWpQYUdhcXpvck1ZQTVfaUNOMkNnay1VTkRHd01FZVZYM2lheEFQOW5Ca0tlWVcyYmhtLVZTS002bmp1VUF3dk0?oc=5",
+   "published": "2026-12-29T09:28:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "輝達開發2兆參數模型nemotron預計2027年於verarubin平台推出",
+   "title": "輝達開發2兆參數模型Nemotron 預計2027年於Vera Rubin平台推出",
+   "source": "PChome Online 新聞",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNzMyXzRyNWRzdVVTZ200SFhwcUlld3RpTkF2eVo4ZGRjbkhHamZHUlpQQ1dwZWVsT2t6cGcyMjFqNFdYV0MtcnRETmtnNVFBY0RzT3UzRXBhMHExUXZCTkllenlOMjBpeTRPaTg4enFvWC1PYmZSVzZIY3VfT2taT2xRRk9sUk5tRXpvZg?oc=5",
+   "published": "2026-12-29T09:25:32+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "輝達 Rubin",
+   "tags": [
+    "新產品/技術"
+   ]
+  },
+  {
+   "id": "bullofthedayvertivvrt",
+   "title": "Bull of the Day: Vertiv (VRT)",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNOUptd3lfeWkyQ0d0SzNkeU9nRzZVSDktR0tCZTNLdXJzYlBuZGlFM0NhNnZQRU16Y1BkRHZVQVZjLUlTOHFKRmJWQ0RUNVIzMWk1b3gzbzJfQ1FuYldWNzF5YU1Mc0pUOGhldkZ6UWIzVjZFa1RvWTBac19JV3pxYXhRT1hWZEVMeEE?oc=5",
+   "published": "2026-12-29T09:20:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "Vertiv liquid cooling",
+   "tags": []
+  },
+  {
+   "id": "2027年ai概念股有哪些公司還值得投資嗎4圖表帶你看懂上中下游產業趨勢豐雲學堂",
+   "title": "2027 年AI概念股有哪些公司？還值得投資嗎？4圖表帶你看懂上中下游產業趨勢！｜豐雲學堂2026 年 12 月",
+   "source": "永豐金證券",
+   "link": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxNbEdiZGxoNUVwNkxZdVNQeENsLW5rSU9xOVRsZjZKdm5TQ0pQUUNRNmZCMnFMUUhfX3JqdmtjTkkyYnkzNlRudHpvdWs0cTlFZ3RfQ1FEc0hSb0MwR1k5UXpObzhOWFJUczNwLXhmM2hYVGE4bW5fckJGNTQ2aFdEcUlTNnE1NDJKZDZLU3N6eEstdFV0d05nSkd4eGxyRzYzYTlXWTJXSFRqc3dXZXY1bWZnSU12OEFYMWlxd3lXWHBHWFdZYzN4QVJCSmN3MUktdEJsZnd6RGFmYlBnSmg1S1VZekxMYlZHQks5ZDdlRGxNUXRBZy1mTDF3MnJyQk9RTzk3WjMwRXNlN0x2MjdwdEJkZXR2bHRDNno5NFI0X3hZZmhwbENxc2Y3SUZ3elNGTF9SU3JnekJmRDFDWkpOOWhMUmtpS1JwMHhmd0JNUlpHRmN0TWxQOUxhQ051RGlLcjlVbmVuLXVLU2J4cTB0ZW9sUXByOXk2amVVY1dDUWlzaWIta2ZxZGx4czFFcmhqUVdoZXNiX25xbDN3WEdaMzFHOC1yUjVUVUZ2MUNucDg3UmxPbDdIS2JIeVZ2OE1kWWpHWkNUVFdzMmFaQlllZXBFLW8zVVhsc2ZqM0YxWEZFbWpJelY0?oc=5",
+   "published": "2026-12-29T09:14:27+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "ai晶片愈強散熱商機愈大液冷族群搶搭元月行情",
+   "title": "AI晶片愈強、散熱商機愈大！液冷族群搶搭元月行情",
+   "source": "聚財網",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8zczFyZW1paGwyVHNwUDctRW92bXRfYmdxN1RXVEE0UXRheHAxbHJya05iZ0ticUU0TWFjb0JTajVya2VaS0F3d0N0dEE?oc=5",
+   "published": "2026-12-29T09:11:46+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "富世達 OR 高力 液冷",
+   "tags": []
+  },
+  {
+   "id": "領益智造完成兆瓦級cdu產品平台搭建及自主開發核心控制器",
+   "title": "領益智造完成兆瓦級 CDU 產品平台搭建及自主開發核心控制器",
+   "source": "TechRitual",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBudWVKT2hkV3R6ZERDNUhHTHZFMFV6OUc1Y2pBeEE3ZDFYT0VZaHJ5b3RSaEtZb2VxdHVyNV8yZm04TC1TeU9MaXBjSWR2bF9CYTc2MVN4MC0?oc=5",
+   "published": "2026-12-29T09:00:36+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "液冷 CDU",
+   "tags": []
+  },
+  {
+   "id": "elonmuskpushesbackon250bredcarpetrumorss",
+   "title": "Elon Musk Pushes Back On $250B “Red Carpet” Rumors, Says SpaceX Pays Standard NVIDIA Rates Even While Co-Developing ‘Starmind’ Versions Of Vera Rubin Hardware",
+   "source": "Wccftech",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRnlrel9TUFNHRDRSb3ZBN1E3OUoyTGN0aTVsZ1p0ZWNkZHFReWkybE12QjNZRXg3S2VQMzZJNkxIWFFnckhkQ0dPVWtiYWdsTDBSRzc1c1VVYUkxOXpjR1FNNUo2TWJlOHRabGF5bkpYVXNmUlJqa3l1RkN4VzdBMnprWHNhNFnSAYwBQVVfeXFMUDI4WDQyS1hkVXJPRzdOX0FtX1JpeWhOMTZoLU5jMmRFbTJLTXRyMkpkblozbktsZURGV1Y1MFF2VFhFTHlnNE4yaGs3Ykg4R3VvVWtkZ3FvWjV0eDItUUVnWTJuYUFUM2htZzlwMGFtMTdNSF8zdEVWQzk3YlBYS3FMc2QtRktUTmN0cmg?oc=5",
+   "published": "2026-12-29T08:45:23+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "NVIDIA GB300 OR Rubin",
+   "tags": []
+  },
+  {
+   "id": "ayearindatacentrepeoplemoves",
+   "title": "A Year in Data Centre People Moves",
+   "source": "Data Centre Magazine",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNEpfWk5EaEZWYmlxRlBTTmpDOGlMRFFFZ2ZFLXZkNFhsT2RVSXJLeW9mTWVKZTQyY0FOQzI2eWozMVJ4NnJ1UTB5QWZ1a3FoSkJpb21BV2E5bGg1SVBUN3NHMWMwa3VuU3ZKSmxRTzVFNHZ1dHlqOTBPeUZNMTZERWp5SHQ3RlRQWmRWYmRFRUw2VFp6S3hr?oc=5",
+   "published": "2026-12-29T08:30:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "ai",
+   "query": "AI infrastructure data center",
+   "tags": []
+  },
+  {
+   "id": "興櫃聖育ai應用比重66布局液冷散熱搶攻ai資料中心商機明年q1上櫃",
+   "title": "興櫃：聖育AI應用比重66%，布局液冷散熱，搶攻AI資料中心商機，明年Q1上櫃",
+   "source": "富聯網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVVhiR2w1S1VIQVlGSDdzdTNaZVN2Tm5KbDdaenNlZG9UVlVXaEtUazVSS1ZEeFFkY3pHNlQ0YndDdTdKb0kxbjExMGptU0VZdHV6VHUyVlNvWlJQalV1Um5saW5SN3hfNjFUS1p0cmJEb0JWMzM5YmhoRDlCeHB2ZUFRaVF2czNr?oc=5",
+   "published": "2026-12-29T07:51:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "浸沒式 液冷",
+   "tags": []
+  },
+  {
+   "id": "聖育從系統整合跨液冷散熱搶攻ai資料中心商機明年q1掛牌上櫃",
+   "title": "聖育從系統整合跨液冷散熱！搶攻AI資料中心商機 明年Q1掛牌上櫃",
+   "source": "知新聞",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9VZHd6QlIyYXV5aDFnUl9jMEFXTnRhVWdqdjRBWWdLenNDSXFMbXNNbUpnT1g5blU2eVBpOEpwdUM0X3lISi03dF9ScVptdzJrMmJYcVpIbjJjR3dFUDNydHVWWmxKMDdZdTBFQV9rdw?oc=5",
+   "published": "2026-12-29T07:30:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "浸沒式 液冷",
+   "tags": []
+  },
+  {
+   "id": "永續所李叢禎教授剖析地緣政治風險與ai供應鏈聚焦臺灣產業布局與經濟展望",
+   "title": "永續所李叢禎教授剖析地緣政治風險與AI供應鏈 聚焦臺灣產業布局與經濟展望",
+   "source": "蕃新聞",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1MdWpXQktXN3hFY0h2T1I0TmNiT2FnbXdRSFpTMjRNdUd1SEpHQU5aRnBNNUZXNmZHX2xTNENkQ1JSVFZUQ1JUZC1xQmFwY3Y4RkE?oc=5",
+   "published": "2026-12-29T07:23:43+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "AI 伺服器 供應鏈 先進封裝",
+   "tags": [
+    "訂單/合作"
+   ]
+  },
+  {
+   "id": "輝達verarubin供應鏈曝光45檔台股51家公司一次看",
+   "title": "輝達Vera Rubin供應鏈曝光！45檔台股、51家公司一次看",
+   "source": "Yahoo新聞",
+   "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxNdGFXTXlocVkyZUdLeF94N2pJWnc1T1pNODNLb0VlN1VhUXFuSS1qVl9haUpPLUZYYXJ1V3F4OUwwRE5UbkZTM1UyalF5aWxnazUwLTNramVWTTIweEpvT08tdEJmUGpTRkNHT2xTSUF0R05sRmwxQ3hnN2Zib3B2YXVkazNXZnNqNW80VW0yd24zSXdHYUxyT2NMcGVSQnd4dV96clhrYnZNcExUVTNDOWZ6aXBoN0NoODlFNk1vYkV4N3J4SzA0ZFFPRmY4MXZXbmowREpRODdMZ0s1bDJkc01yaHo2U05SNTdXeTByYXNWRVVub3BxWTFNVFkwY2NGNHd2cWIwWGFTcE9OaFVTVURBSXcyaFAwYkt4RmtR?oc=5",
+   "published": "2026-12-29T05:54:54+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "輝達 Rubin",
+   "tags": [
+    "訂單/合作"
+   ]
+  },
+  {
+   "id": "goldmansachsusaidatacenterinvestmenttogr",
+   "title": "Goldman Sachs: U.S. AI Data Center Investment to Grow Next Year",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDF0ck9EWUoyQWcyNW9PZjVmVUtQNXhndm5iT3huUzhPUlN2TmcyR043S2xTZGkxcWpBaGd2SFlVWlpxVkdfdk5wcFN0RE5fQVkxVF9jSzRiU0k4VEhncHlGR05Sem9NR1FnSFBCSEs5bG5NbkNHSGx6TXFSRmtIazNCc0g3cnpq?oc=5",
+   "published": "2026-12-29T05:29:44+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "Microsoft OR Google OR Meta OR AWS data center investment",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "bethkindigseesgooglerivalingnvidiain2027",
+   "title": "Beth Kindig Sees Google Rivaling Nvidia In 2027 AI Chip Race — But Sees A Bigger Threat Putting Micron In Focus",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNQjJCLWZRT1NUc0YtckFoX3JKTHlzMDhyZGx3Z19hTENiRzlPLTUtWDktNV85bEZ6ejFkazVPdVRRSkZWekdFYmdUZGw5T3BVYkRMeS15NWtHSXVVYVo1N25nR1h4THRiaVpXLURZWl9LM2dIZzk4dTFMWEVxXzJYdThUUE10NW1XMlNJS2VwWWd5Q1VsdU0wSmMybXVrbUhMb1Fvd3NEUGFoQk1DMi1Wa0lmcXY5aDVEeDItenQ0LWFxSko0dnk0WFk2RWVyOWUtYU53MXdJenpiakJ2dUxGMWliMmlQSkxEcWNqZXc5b1J5eFluZlh6UlI1YlF2bDg?oc=5",
+   "published": "2026-12-29T05:29:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "NVIDIA GB300 OR Rubin",
+   "tags": []
+  },
+  {
+   "id": "良維續攻100a800vdc泰國廠產能目標倍增",
+   "title": "良維續攻100A/800VDC，泰國廠產能目標倍增",
+   "source": "台視全球資訊網",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZV9DZmxGZHZqaTZKYmo3czB1RU5kc0RFZWFwR0FMVTctbkU0MmlraDhLb01hMnkwM3BhdjA3M0s0aFBnZ2FpZHl1UXVQY3VkU2g1ZzQ1V280OUxQbHJnQ1diRUx0TlhXQ1ItUDVNVGk0NnVEZW8xbXBzazlBTVNkU2NIeXlzdk9ORUpLb002VFN3QQ?oc=5",
+   "published": "2026-12-29T04:51:27+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "800VDC OR 伺服器電源 AI",
+   "tags": []
+  },
+  {
+   "id": "1214即時新聞光寶科2301盤中走強庫藏股與ai電源題材受關注",
+   "title": "【12:14 即時新聞】光寶科(2301)盤中走強，庫藏股與AI電源題材受關注",
+   "source": "CMoney投資網誌",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdGwxREdRSjBsM0QtQlVsdEJ3RWp6dTBQcWFqcVF3SHBMZ1k3cDE4YmRjM3RQLUR4MEprbVBxSFRzZVJXT05FTXl1bFR2b1dUQnU0RV9jcjdGdkNpVmlCRjFhYTFJRHBTTE85NE5BaVZaUlJvYkhDOERPbnVoVU1GdzNqOFBveGdvX3dYS3dB?oc=5",
+   "published": "2026-12-29T04:14:49+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "800VDC OR 伺服器電源 AI",
+   "tags": []
+  },
+  {
    "id": "富國喊話sp5002027目標上看82008400ai資本支出成市場能否續漲關鍵",
    "title": "富國喊話：S&P 500 2027目標上看8,200–8,400，AI資本支出成市場能否續漲關鍵",
    "source": "CMoney投資網誌",
@@ -745,6 +1156,19 @@
    "tags": []
   },
   {
+   "id": "danfossearnscdparatingsforclimatechangea",
+   "title": "Danfoss Earns CDP A Ratings for Climate Change and Water Security",
+   "source": "Refindustry",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWTBnWWlrSkxveU9fNFdoSlR6Q3ZmUF9MSXVxdTNvZ2V1ak9MLTQxeTBfSHlneUxTNWVxTjluTEFwaGFmWkpsaXdhQ05OQ2ZVZFJZbktfV041YTl6cS1ZUThIdGdJTnJTYjIwbWhjMEZ0QVBzLWRzMnFsdFdPVHV5NWpWY2NFdjFCbzhFdEFnbkNydEtwYThXY3Fuaw?oc=5",
+   "published": "2026-12-28T22:30:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "Schneider OR nVent OR STULZ OR Rittal CDU",
+   "tags": [
+    "股市/法人"
+   ]
+  },
+  {
    "id": "盤勢分析變數多避免追高殺低",
    "title": "盤勢分析》變數多 避免追高殺低",
    "source": "自由財經",
@@ -754,6 +1178,19 @@
    "category": "tech",
    "query": "AI 伺服器 供應鏈 先進封裝",
    "tags": []
+  },
+  {
+   "id": "munterswinsrecord450mdatacentrecoolingor",
+   "title": "Munters wins record $450M data centre cooling orders from a US firm",
+   "source": "The Next Web",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZENvSGhveERUMkFRT3pyaWxWQzN1bVRoZlVzZnRiRVZtN3NBS3NxQWRUakVLMG1USVktYS1lV2NmZWRKeXUtTmFZQzlwNm1TdFdzVk9sdGd2ZlJNNTFiUGRuc05LNF9oTzk5c1FleW5JaFk1ZzdnVW5WQU95blkzUXdTb1EzX2pKWkM4?oc=5",
+   "published": "2026-12-28T19:09:41+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
+   "tags": [
+    "訂單/合作"
+   ]
   },
   {
    "id": "westerndigitalstockandotheraiinfrastruct",
@@ -767,6 +1204,17 @@
    "tags": [
     "股市/法人"
    ]
+  },
+  {
+   "id": "台達電砸131億加碼泰國啟動ai產能關鍵布局",
+   "title": "台達電砸131億加碼泰國 啟動 AI 產能關鍵布局",
+   "source": "經濟日報",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KQXQ0TkNqaVVKUmxuVXF2aDBCWHZ4NEJ0NDIzNEZqUmh0ZVJwaUVEOFZLTjBILThOVmZxajZ2ajM5cXVqeWZzd2Q2OHJQajNWSlp1aG5pY2lmQdIBX0FVX3lxTE1KTFJYT2ZIUnhUVjdPZ1ZqdjhScFU1VVZFNC1rQXdraV9fMURNaldLU0w1SkRza2hYUVlGNmlVRmlCQkhIZHl5R2lRRlRHUF9UNDBxODlVWV96TXZVRzR3?oc=5",
+   "published": "2026-12-28T19:05:03+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "competitors",
+   "query": "台達電 液冷",
+   "tags": []
   },
   {
    "id": "三引擎齊發神準訂單看到2027年底",
@@ -868,6 +1316,19 @@
    "tags": []
   },
   {
+   "id": "hpesceoseesaideploymentjustbeginningwhyi",
+   "title": "HPE's CEO Sees AI Deployment Just Beginning — Why Is the Stock Falling?",
+   "source": "Benzinga",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZkFwUGRxSlJCZ014aWNjRTZic2JfbHNmV09NeExBNUZ4NWJYeC1WNy1JQW1NOXVuQTN4NFNzdnNTaGVPZ19QNzg5ZjNlOXdsYjZXdWg3a2U5SVliR1otcEFiVS04ME9qTkhkMVUyVWZETFNRVEZBRnM0ZU4xaVYzNHZrSGpieEFXS2hPQkhyU2VtUnI2XzJLZGRENzFpYmdRMkgyYjNFYTd4RVp1ekxHQmRWdWdMUFRTQThhTw?oc=5",
+   "published": "2026-12-28T15:21:47+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "Dell OR HPE OR ODM liquid cooling AI server",
+   "tags": [
+    "股市/法人"
+   ]
+  },
+  {
    "id": "whymicrosoftprivateequityfirmsshouldcons",
    "title": "Why Microsoft, Private Equity Firms Should Consider Buying CoreWeave",
    "source": "The Information",
@@ -890,6 +1351,17 @@
    "tags": [
     "擴產/投資"
    ]
+  },
+  {
+   "id": "alphabetmytopaihyperscalerbetfor2027nasd",
+   "title": "Alphabet: My Top AI Hyperscaler Bet For 2027 (NASDAQ:GOOG)",
+   "source": "Seeking Alpha",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQktlVmdRWmRhSUo5TVFDeWRMTGp4a2w4QmRGM0RvQzFSWEhzeEVuTm1UTTVEWmF6S3pYRGlFUDdqclVVclJ5YjB3YWlRajRDaWFuUmM1VE9ueEJxVzk2Y1IxOWd4T3RTVF95RkRha0h0OVA0UDJaUFJDNDRSRS1Qa2lzU3M2NHBORm9HUg?oc=5",
+   "published": "2026-12-28T14:22:42+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "hyperscaler capex AI",
+   "tags": []
   },
   {
    "id": "fluidstacksmessyracetobuildaidatacenters",
@@ -951,6 +1423,20 @@
    "tags": []
   },
   {
+   "id": "usstocksrodeanearningsboomin2026whatsnex",
+   "title": "US Stocks Rode an Earnings Boom in 2026. What’s Next?",
+   "source": "Morningstar",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdDI1OGtUSzlvbC12cE5fVEtmLXpHaU02cHN2WEhfeXZuMjQ5eTBCQUktLVdLSXQ2NDJyX0k0RTlSNHJycWlOOFNjMC1DV0tvbUszVkxBTnhQaWwxTU5RN3lCb1NQdS1iWDJ3MEZEbGxhRTJpSHZfaEtRcDVIWTluWmoydlFCdWFvT2NObFBIc1dXQQ?oc=5",
+   "published": "2026-12-28T11:00:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "hyperscaler capex AI",
+   "tags": [
+    "財報/營收",
+    "股市/法人"
+   ]
+  },
+  {
    "id": "安聯投信看2027年ai行情延續但選股更關鍵債券著重信用品質",
    "title": "安聯投信看2027年：AI行情延續但選股更關鍵 債券著重信用品質",
    "source": "TradingView",
@@ -1000,6 +1486,17 @@
     "財報/營收",
     "股市/法人"
    ]
+  },
+  {
+   "id": "verarubin與客製化晶片帶動台灣ai伺服器大廠2027年成長",
+   "title": "Vera Rubin與客製化晶片 帶動台灣AI伺服器大廠2027年成長",
+   "source": "TVBS新聞",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1DQkdqYktkRTlQWE1mdWt1ZGttRVNSSS1xd2ZmMzR3MGVUejJCeHREUm9lSUF4TVNqcVladUg5dl9ua3hfNWZSSWRNVlpEQQ?oc=5",
+   "published": "2026-12-28T09:26:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "廣達 AI伺服器",
+   "tags": []
   },
   {
    "id": "美股主題週報散熱至關重要vrtsmcihpe",
@@ -1163,6 +1660,17 @@
     "財報/營收",
     "股市/法人"
    ]
+  },
+  {
+   "id": "輝達ai晶片要只租不賣黃仁勳說明誰還能買彭博揭每小時租金怎麼分",
+   "title": "輝達AI晶片要「只租不賣」？黃仁勳說明誰還能買，彭博揭每小時租金怎麼分",
+   "source": "蕃新聞",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9neF96S0xBZEJOMlIyUmRhc05MMTFKaW9tTE11Y29mOVlMQ3A0STJnTUlGMW5SNjhyMHl0RTJEOXg2OEtzUkhSSXBoV3p1R0dLU0E?oc=5",
+   "published": "2026-12-28T04:12:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "輝達 Rubin",
+   "tags": []
   },
   {
    "id": "1203即時新聞奇鋐3017盤中走強ai液冷散熱題材續成盤面焦點",
@@ -1885,6 +2393,17 @@
    "tags": []
   },
   {
+   "id": "800v架構ai座艙重新定義豪華電動休旅賓士純電glc葡萄牙試駕",
+   "title": "800V 架構、AI 座艙重新定義豪華電動休旅！賓士純電 GLC 葡萄牙試駕",
+   "source": "自由電子報汽車頻道",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nSEJxOF9hcGVMcm1VMkNOUHlJT01FU3p4b0R4eFVfVFhZSW1ycWdDY0Fra3BwckNRajlWR194cnlwczFiVTM2QjlRLTQxUGc?oc=5",
+   "published": "2026-12-27T04:11:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "tech",
+   "query": "800VDC OR 伺服器電源 AI",
+   "tags": []
+  },
+  {
    "id": "每週五分鐘看懂一個產業固態變壓器sst直供800vdc為何取代傳統變壓器",
    "title": "每週五分鐘看懂一個產業｜固態變壓器SST直供800VDC，為何取代傳統變壓器？",
    "source": "vocus.cc",
@@ -1943,6 +2462,19 @@
    "category": "competitors",
    "query": "雙鴻 液冷",
    "tags": []
+  },
+  {
+   "id": "ai算力版圖洗牌小摩輝達合作占比僅28asic方案合計逾5成",
+   "title": "AI算力版圖洗牌！小摩：輝達合作占比僅28%、ASIC方案合計逾5成",
+   "source": "鉅亨網",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5ZQm1iVTgyN1JxbVBjM2RDdG9ia29MTDlhTVIwSzhOaHZfckMzNE1pX2Z5ZmYyUXNLdno5U2ltYlB0a2ZkeGlyU0VTOXBKWkU?oc=5",
+   "published": "2026-12-26T23:11:41+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "ASIC AI 晶片",
+   "tags": [
+    "訂單/合作"
+   ]
   },
   {
    "id": "datacentersanddebtthefinancialcostthreat",
@@ -2184,6 +2716,19 @@
    "query": "資料中心 台灣 用電",
    "tags": [
     "訂單/合作"
+   ]
+  },
+  {
+   "id": "從賣鏟子變包租公黃仁勳宣布verarubin只租不賣會改寫ai財報規則嗎",
+   "title": "從賣鏟子變包租公！黃仁勳宣布Vera Rubin只租不賣，會改寫AI財報規則嗎？",
+   "source": "vocus.cc",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhVU9iQlpxYnllRlRPN053WVJhMVlDYWE0eVNmYThvRERzRjVTVTVjajBXYkU2YlBqUUt5X1Vidko5SU44cUZheEJzTk5YMXFWTGVnNjRHR1Y5WXQ4eWfSAWNBVV95cUxQZFU1TEJIcHJGcV9fQ0R6Y1cyRmtkUy1JMlNBTkk5bUlJeUF2eENTZzBLakFUZHRndlFnd2xLbE5tZ3Q3dzJKbzhWU1BsVmNpOGJ0VmVlNWZlcVYyZnFmaTROUUE?oc=5",
+   "published": "2026-12-26T04:02:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "輝達 Rubin",
+   "tags": [
+    "財報/營收"
    ]
   },
   {
@@ -2950,6 +3495,19 @@
    "first_seen": "2026-12-29T04:21:18.769004+00:00",
    "category": "datacenter",
    "query": "hyperscaler capex AI",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
+   "id": "ai伺服器全球擴產腳步加快電子代工大廠建廠與擴產資本支出逾211億元八大公股砸約",
+   "title": "AI伺服器全球擴產腳步加快！「電子代工大廠」建廠與擴產資本支出逾211億元八大公股砸約2.1億元大買",
+   "source": "Yahoo股市",
+   "link": "https://news.google.com/rss/articles/CBMivgRBVV95cUxPT3AyandDWHlvQ3A4ME5JUjZNd0poZnM1eERvTnBqYWVhRE9aX0lZMUNvQXRYNENNbldFaVoyTFMwYkJKV0lOR0pfbGc5Q2NGQVc2WmwwQUxpUjQzdEF4MFhNcU5ZTXNBSDk1Y0piel9iQXFwVlhtMXV2QmpWVU1tMDZGV0dQYjdvbzIwa1Jvdm9VeVJCUGpFcEozTndkcGc5OEN5OXNOMFpRYmY1QTJsanVURG1ZMXUzX2hYUnFCVjU0VDFhVWtrMHdwcVdlZzd1QkhZWWFHZGRfcTgtU0JwenRzb1ItMU9BXzQ0ZFNHLXVRSTZKbVlOOTlpTzFzMmtZaFZxV1VNYjlIM3VuaVg1cHFoRi1hdmxnQnVoTkZsNUtpRmd6cjRfbnE3S0RYUlRnWnVBdUlnc1lkN2VxLTdKcXlVd1d1QnktUnpLTHExWWU5Q0swa2I3cmp3TDRxR19Hanppem5MdTdOTHB2aWM0RUJTYjlNLURsT3ZhelBsME81OVRWeWFVR3F1TTZROHBWUlIwTXNzTG9KWDM2bjNScnFKRnhrUlNFWTc1VkczQUxYYUE5R0JNTlhvRWxNeUpYU2huMzRNYm5ZMktnX19JVnlxM3ZQWWxiX05pZ2I4X3Rud3BhQmUxbjFEd2xmeXFjYktpVER5SmVvbThkMnhNNGd0cDUxZVRQNDd2NWJ3OFpVWEx4eks2UkJWU0wyTm5MU0xIN0xfbkh2QWJraGRxMXo4WFZfYnB3bi05eU9B?oc=5",
+   "published": "2026-12-24T14:30:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "緯創 AI伺服器",
    "tags": [
     "擴產/投資"
    ]
@@ -3844,6 +4402,19 @@
    ]
   },
   {
+   "id": "analysishyperscalerearningstakeawaysq120",
+   "title": "Analysis: Hyperscaler Earnings Takeaways Q1 2026 – The $700 Billion AI Arms Race",
+   "source": "TechInsights",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNWhXVjgtenhkNHhkNTZxUDB0VVBObHhvTEFjeDRQRm9IUkI3VVdVb0p1dVZMcE12YnZqWTZpaDVqQjdkem9OYUdVbGV1dDB6cjRCWWYyMEZFRDQ2TXFHd0pnLXlDb0daZTBFQ0lhMjlsbEFYUlJtMmQ4N2lRbEU5WV9qZE52OG0xZlZNVjM2emRYcmR3N1F4R1lVWGwwMTFMOXIyNjdJQlB3QQ?oc=5",
+   "published": "2026-12-23T17:55:12+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "hyperscaler capex AI",
+   "tags": [
+    "財報/營收"
+   ]
+  },
+  {
    "id": "coldplatessdbringsliquidcoolingdirectlyt",
    "title": "Cold-Plate SSD Brings Liquid-Cooling Directly to Storage",
    "source": "Electronic Design",
@@ -4405,6 +4976,17 @@
    ]
   },
   {
+   "id": "橋頭10公頃地3月沒人標緯創租70年擬砸百億蓋ai基地",
+   "title": "橋頭10公頃地3月沒人標！ 緯創租70年擬砸百億蓋AI基地",
+   "source": "自由時報",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjQnRXaTBTRWs4Q29aREQxQmg0eFFXMUFoVFYxOHFWeFBZT240NlhHVVh1SWdCa1JuclF6LU4ya0pMaGF6UERvOUphWHlaMG85?oc=5",
+   "published": "2026-12-23T05:18:32+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "緯創 AI伺服器",
+   "tags": []
+  },
+  {
    "id": "跌勢美股特報mpwrbenxpiklac等10檔",
    "title": "《跌勢美股特報》MPWR,BE,NXPI,KLAC等10檔",
    "source": "台視全球資訊網",
@@ -4477,6 +5059,17 @@
    ]
   },
   {
+   "id": "亞馬遜google新一代asic主板將導入hdi台系中系板廠往厚板多階發展",
+   "title": "亞馬遜、Google新一代ASIC主板將導入HDI 台系、中系板廠往厚板多階發展",
+   "source": "DIGITIMES",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9GTFJ6Z2hvejJ2TGxzZUthNld0ZXNFZHJlcWpkckFNT3VwZ0pyczVEejB5QWhOOTUwU2lhRThKNm9fd1ZPUDRoYkZoSWdRM3htS0QxWnJMNmxnaFlDbkptZDRrZUE0LWRObThqYjlOak5sSzBQcnBVckg2MjM?oc=5",
+   "published": "2026-12-23T03:04:36+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "chips",
+   "query": "ASIC AI 晶片",
+   "tags": []
+  },
+  {
    "id": "美國ai晶片出口管制法案送簽台積電2330要加裝gps嗎",
    "title": "美國 AI 晶片出口管制法案送簽，台積電（2330）要加裝 GPS 嗎？",
    "source": "口袋證券",
@@ -4544,6 +5137,17 @@
    "first_seen": "2026-12-23T02:45:38.216572+00:00",
    "category": "datacenter",
    "query": "資料中心 台灣 用電",
+   "tags": []
+  },
+  {
+   "id": "緯創4646億標下高雄317萬坪地上權百億ai伺服器基地2030年啟動",
+   "title": "緯創46.46億標下高雄3.17萬坪地上權 百億AI伺服器基地2030年啟動",
+   "source": "BigGo 財經",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9RY1FqY180dk5EWFBxN1F5amN0X3ZUX2w4M296MFVEdTBYZ3RENUdVaWx6eTJLVXdTQUF0Uk9Jcmw1cUtEVVR0ejY1OFNid1k0RHB4RmFfM0thbF9oOWdoX0t2R290VnYzQkd6ekNvMzUwVFNHR05WR1FB?oc=5",
+   "published": "2026-12-23T01:05:00+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "customers",
+   "query": "緯創 AI伺服器",
    "tags": []
   },
   {
@@ -4642,6 +5246,19 @@
    ]
   },
   {
+   "id": "雲端大廠資本支出強勢走揚川湖獲美系csp強勁拉貨擴廠時程提前",
+   "title": "雲端大廠資本支出強勢走揚 川湖獲美系CSP強勁拉貨擴廠時程提前",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9lS215aHdaN3J6NU43Rkg5N3RZSFNqV0lSQnNYSnBBVnFHSnllYWcwOVQyZWtfeFBwckhtVWhVRllyRjIwOE80RFBpYXlQa3hBM2hkdlNKdWMzVlBPSDNyNlJJaW0?oc=5",
+   "published": "2026-12-22T23:01:15+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "datacenter",
+   "query": "CSP 資本支出",
+   "tags": [
+    "擴產/投資"
+   ]
+  },
+  {
    "id": "調查指近四成三投資者料ai資本支出兩年內將見頂",
    "title": "調查指近四成三投資者料AI資本支出兩年內將見頂",
    "source": "TVB",
@@ -4698,6 +5315,17 @@
    "first_seen": "2026-12-23T02:45:38.216572+00:00",
    "category": "cooling_tech",
    "query": "浸沒式 液冷",
+   "tags": []
+  },
+  {
+   "id": "dcdstudioengineeringtheliquidcooledaifac",
+   "title": "DCD Studio: Engineering the liquid-cooled AI factory, with Ali Heydari, NVIDIA",
+   "source": "Data Center Dynamics",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNHJranF4cFpxNFE5X25nbkNPQlFEcFo1N0dUc0VTRGxBNnZiRFktRXlTc1hXUGdNaENYMTRfeEVBeUZIRnQtSDNjclczQjVERDJCZWNRNFBBVFZUQ1FqMGhHZWNwUGFFc3M1cnNnUkFqZXhCcEFEWmVTZVlER0NLdmI4WG01MEx4Y0FWYU5CdUt2cWNRZjNUSVppQ0FvWGdNVndYYkw3RmFaUHlxLXptY3J0S0FTMDBVT2ZBQ1RBUk0ya0V1OGd6Uk1HNV84emxmdHBFbg?oc=5",
+   "published": "2026-12-22T18:41:42+00:00",
+   "first_seen": "2026-12-29T14:54:20.859678+00:00",
+   "category": "cooling_tech",
+   "query": "\"liquid cooling\" data center",
    "tags": []
   },
   {
@@ -23745,566 +24373,573 @@
  "editorial": {
   "publisher": "ChatGPT",
   "status": "reviewed",
-  "source_generated_at": "2026-12-29T04:21:18.769004+00:00",
-  "analyzed_at": "2026-12-29T05:43:07.539895+00:00",
-  "module_analyzed_at": "2026-12-29T05:43:07.539895+00:00",
-  "summary": "美國託管業者一次採購三類冷卻設備，值得追的是誰負責整套系統驗收。泰國核准的是電源與電路板擴產，還不能算成 CDU 需求。浸沒液測試則提醒採購，合格範圍要落到實際材料與設備組合。",
+  "source_generated_at": "2026-12-29T14:54:20.859678+00:00",
+  "analyzed_at": "2026-12-29T15:43:31.565235+00:00",
+  "module_analyzed_at": "2026-12-29T15:43:31.565235+00:00",
+  "summary": "午後新增 53 則。領益智造公布 2 MW 級樣機，採購比較仍缺單泵退出後的流量與壓差。Frore 與 Broadcom 的冷板合作凸顯局部熱點驗證需求。聖育回顧五月浸沒式訂單，應追蹤後續工程分包，避免重複計入商機。",
   "insights": [
-   {
-    "role": "sales",
-    "confidence": "high",
-    "title": "美國託管業者合併採購三類冷卻設備，先確認誰簽系統驗收",
-    "fact": "Munters 12 月 28 日公布約 47 億瑞典克朗訂單，包含冰水空調箱、CDU 與氣冷式冰水主機，預計 2028 年第一季至 2029 年第二季分送美國多個機房。",
-    "analysis": "同一供應商橫跨風冷與液冷，採購方可能更重視兩者共用冰水時的調節能力。整包金額無法換算 CDU 台數。",
-    "action": "業務向業主與 EPC 確認各站招標邊界。SI 分別記錄風冷高載、液冷高載及同時升載時的供水溫度偏差與最遠端壓差，交由雙方約定驗收限值。",
-    "uncertainty": "原廠未揭露各品項占比或機型。若各站分開驗收，整包採購未必代表單一性能保證。",
-    "sources": [
-     {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
-     },
-     {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
-      "date": "2026-12-29",
-      "type": "原廠型錄（查閱日）"
-     }
-    ]
-   },
    {
     "role": "ceo",
     "confidence": "medium",
-    "title": "泰國核准泰達電擴廠，電源投資與液冷採購要分開追蹤",
-    "fact": "中央社與經濟日報 12 月 28 日均據路透報導，泰國核准 136 億泰銖投資，生產電路板及資料中心與 AI 伺服器電力系統設備，預計 2027 年 10 月投產。",
-    "analysis": "供電設備產能可能改變區域交期，但工廠投產時間無法代表終端機房送電日。兩篇報導來自同一消息。",
-    "action": "採購按季核對產線啟用與供應商交期。業務另列終端案名、EPC、送電日與冷卻招標文件，缺少採購依據的案子不計入確定需求。",
-    "uncertainty": "尚無 CDU 採購清單、直流輸入規格或出貨證據。若產能全數外銷，當地機房需求推估也須下修。",
+    "title": "領益智造完成 2 MW 級行間式 CDU 樣機，滿載備援仍待實測",
+    "fact": "第一財經 12 月 29 日引述領益智造消息，蘇州廠已完成兆瓦級產品平台、自研控制平台與行間式樣機。",
+    "analysis": "客戶選型時，控制器在單泵故障後能維持多少末端壓差，比單看型號容量更有判別力。",
+    "action": "RD 與 QA 應在約定熱載、一次側進水溫度與末端阻抗下，以測試台模擬單泵退出，記錄最低流量、可用壓差及恢復秒數，逐項比對客戶限值。",
+    "uncertainty": "報導未提供完整 PQ 曲線、客戶驗收或量產紀錄。其他品牌的泵模式不能套用到這台樣機。",
     "sources": [
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
-      "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "經濟日報｜泰達電擴廠範圍",
-      "url": "https://money.udn.com/money/story/5599/9966326",
-      "date": "2026-12-28",
-      "type": "媒體報導（與中央社同源）"
+      "name": "Vertiv｜XDU 1350 規格表",
+      "url": "https://www.vertiv.com/4a220e/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=4",
+      "date": "2026-12-29",
+      "type": "原廠型錄（查閱日）"
      }
     ]
    },
    {
     "role": "engineering",
     "confidence": "high",
-    "title": "MIDAS 列入浸沒冷卻液，材料相容性須按實際組合驗證",
-    "fact": "Evonik 12 月 2 日公告 VISCOBASE 11-263 通過 MIDAS 相關材料與熱性能測試，使用 Hypertec 伺服器。開杯閃點為 260°C。12 月 7 日的報導於本批收錄。",
-    "analysis": "這是特定浸沒系統的選液依據。閃點不能代表允許工作溫度，測試範圍也不能外推至冷板水路或其他密封材料。",
-    "action": "RD 列出實際接液材質與溫度範圍。QA 以未浸泡同批試片作對照，按約定時數追蹤質量、體積與硬度變化，再依圖面限值複驗密封性。",
-    "uncertainty": "原廠說明符合 OCP 要求，公告未列完整試驗矩陣、版本與長期漂移數據，不能據此宣稱其他整機取得認證。",
+    "title": "Broadcom 與 Frore 客製冷板，驗證須重現晶片熱點",
+    "fact": "Frore 12 月 28 日公布 LiquidJet 合作，稱目標 XPU 功耗逾 3 kW，運算晶粒局部熱通量逾 400 W/cm²。",
+    "analysis": "均勻加熱即使總功率相同，也可能低估局部最高溫。冷板和歧管須一起確認最小支路流量。",
+    "action": "製造固定裝配扭矩與介面材料，QA 在相同入口液溫及流量下比較均勻與分區熱載，量測峰值溫度、板側壓降與重裝差異。",
+    "uncertainty": "數字來自原廠公告，未取得獨立重測與完整水力曲線，不能據此推算整櫃節能率。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
+     }
+    ]
+   },
+   {
+    "role": "sales",
+    "confidence": "high",
+    "title": "聖育回顧浸沒式訂單，採購機會須拆清設備與工程範圍",
+    "fact": "聖育 12 月 29 日說明算力中心布局，旗下鼎原負責基礎架構建置。約新台幣 10.2 億元含稅的浸沒式伺服器訂單已於 5 月 18 日公告。",
+    "analysis": "這是既有訂單的進度線索，金額不能列為本日新增 CDU 需求。可追蹤設施側換熱與維運由誰發包。",
+    "action": "業務與 SI 應向整合商確認冷卻介質、換熱邊界、採購清單及驗收簽核人，取得書面分包項次後再估商機。",
+    "uncertainty": "未見獨立 CDU 招標、冷板式設備數量或後續採購日期。",
+    "sources": [
+     {
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
+     },
+     {
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    }
   ],
   "modules": {
    "company": {
-    "summary": "本批無新增官網消息。12 月 17 日官網專訪提及案場與外部工班協作、教育訓練及考核。客戶討論可從誰負責施工、誰見證測試開始。",
-    "sources": [
-     {
-      "name": "元鈦官網｜液冷案場與工班協作",
-      "url": "https://mg-cooling.com/%E5%BE%9E%E8%A2%AB%E7%BD%B5%E7%98%8B%E5%AD%90%E5%88%B0%E6%94%B6%E7%B7%A8%E7%A9%BA%E8%AA%BF%E5%B7%A5%E7%8F%AD%EF%BC%81%E5%85%83%E9%88%A6%E5%A6%82%E4%BD%95%E6%90%B6%E5%8D%A0-ai-%E6%B6%B2%E5%86%B7/",
-      "date": "2026-12-17",
-      "type": "官網刊載專訪"
-     }
-    ]
+    "summary": "本批未新增元鈦官網消息。既有報導沿用原刊日期，沒有新增認證或出貨資訊可更新。",
+    "sources": []
    },
    "radar": {
-    "summary": "先看已接單的美國冷卻系統，再看泰國核准的電源產線。前者可追交貨與驗收範圍，後者仍缺終端採購文件。浸沒液消息則屬延遲收錄。",
+    "summary": "先追蹤領益行間式 CDU 樣機的實測曲線，再看客製冷板對末端流量的需求。聖育發表會與五月訂單分開記錄。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
+      "type": "原廠合作公告"
      },
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      }
     ]
    },
    "watchlist": {
-    "summary": "追蹤 Munters 後續是否拆出 CDU 台數與分站交期、泰達電是否公告試產，以及 MIDAS 是否公開材料試驗條件。分別以訂單、投產紀錄與測試報告更新判斷。",
+    "summary": "領益看何時公開滿載備援測試，Frore 看冷板壓降與流量，鼎原看換熱設備分包。三者分別代表競品、系統需求及工程機會。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "經濟日報｜泰達電擴廠範圍",
-      "url": "https://money.udn.com/money/story/5599/9966326",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "媒體報導（與中央社同源）"
+      "type": "原廠合作公告"
      },
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      }
     ]
    },
    "benchmark": {
-    "summary": "12 月 29 日核對，Munters 新訂單未指明型號，未確認規格變更。LCX-1500 型錄列 460 V 三相 60 Hz 供電，技術側流量 1.5 L/min/kW 時外部可用壓差 45 psi，依工況而變。10°C 是技術側溫差，ATD 仍須另取。LCX 以共用迴路整機備援，Vertiv CoolChip CDU 600 採雙泵，列 400／480 V 供電。比較前要補同液種、同 ATD 的失泵曲線。展示、可訂購與量產出貨分列，不能由整包訂單認定任一機型交付。",
+    "summary": "12 月 29 日，領益新增 2 MW 級行間式樣機消息。實機展示、可訂購及量產出貨均待確認，尚缺同工況數據。既有 Vertiv XDU 1350 型錄列 ATD 4°C 額定 1,368 kW、8°C 最大 2,912 kW。雙泵 N+1 備援模式流量 1,200 L/min、外部可用壓差 2.44 bar，三泵 N 模式為 1,800 L/min、1.98 bar。供電依區域為三相 400 或 480 V，雙路 ATS 選配。上述穩態點無法證明切泵瞬間的最低壓差，亦未確認 Vertiv 規格有變。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
+      "name": "Vertiv｜XDU 1350 規格表",
+      "url": "https://www.vertiv.com/4a220e/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=4",
       "date": "2026-12-29",
       "type": "原廠型錄（查閱日）"
-     },
-     {
-      "name": "Vertiv｜CoolChip CDU 600 應用指南",
-      "url": "https://www.vertiv.com/490714/globalassets/products/thermal-management/high-density-solutions/vertiv-coolchip-cdu/vertiv-coolchip-cdu-600-application-guide-sl-07624.pdf#page=25",
-      "date": "2026-12-29",
-      "type": "原廠手冊（查閱日）"
      }
     ]
    },
    "sources": {
-    "summary": "訂單範圍以 Munters 公告為準。泰國擴廠兩篇報導均引路透，按同一消息處理。浸沒液測試採原廠公告，未取得第三方完整報告。",
+    "summary": "樣機進度依第一財經所述公司消息，冷板數據來自 Frore。聖育訂單以五月公告核對十二月報導，兩者指向同一筆交易。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
+      "type": "原廠合作公告"
      },
      {
-      "name": "經濟日報｜泰達電擴廠範圍",
-      "url": "https://money.udn.com/money/story/5599/9966326",
-      "date": "2026-12-28",
-      "type": "媒體報導（與中央社同源）"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      },
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    },
    "archive": {
-    "summary": "本批新增 56 則，按首次收錄計數。回查浸沒液時應保留 12 月 2 日公告、7 日媒體刊登與 29 日入庫三個日期，避免重複計作新品。",
+    "summary": "新增 53 則按首次收錄時間統計。冷板合作於 12 月 28 日發布，聖育訂單發生於 5 月 18 日，回查時宜分開記錄事件日與收錄日。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
+     },
+     {
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    }
   },
   "topics": {
    "ceo": {
-    "summary": "美國多站訂單已有交期，泰國製造案剛獲核准。前者可評估服務人力需求，後者待試產與客戶提貨計畫再調整資源。",
+    "summary": "樣機完成與採購成立代表不同進度。競品追蹤看客戶試用及驗收日期，商機預估僅計已明列設備範圍的案子。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
-      "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    },
    "sales": {
-    "summary": "向託管客戶確認空調箱、冰水主機和 CDU 是同標或分標。報價時列出各站水溫、供水流量和現場見證人，缺資料的項目先列條件。",
+    "summary": "聖育說明鼎原承接基礎架構建置。可先了解整合商與業主各自採買哪些設備，再確認換熱、供電及維運的報價邊界。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      }
     ]
    },
    "competitor": {
-    "summary": "Munters 已能以三類設備共同接單。競爭比較宜把水側控制責任、交貨區域與維護界面列在額定容量旁，避免以總額估算市占。",
+    "summary": "領益將行間式樣機與控制平台同步公布。建議索取失效模式測試曲線，分列可用壓差、備援投入時間與告警紀錄。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
-     },
-     {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
       "date": "2026-12-29",
-      "type": "原廠型錄（查閱日）"
+      "type": "媒體快訊（據公司發布）"
      }
     ]
    },
    "tech": {
-    "summary": "LCX 型錄的外部可用壓差有指定流量。向供應商索取同一冷卻液濃度及入口溫度下的曲線，疊合分歧管、快接和冷板的實測阻抗。",
+    "summary": "高熱通量集中在晶粒局部。冷板試驗應保留熱源分區圖，在固定入口溫度下掃描流量，並列最高溫與流阻。",
     "sources": [
      {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
-      "date": "2026-12-29",
-      "type": "原廠型錄（查閱日）"
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
      }
     ]
    },
    "factory": {
-    "summary": "混合冷卻案要先排除試驗設備帶入污染。可參照 CDU 600 指南，在接入負載箱前記錄清潔狀態，於固定流量比較接入前後濾芯壓差。",
+    "summary": "客製冷板讓裝配一致性更重要。製造可固定熱源圖及鎖付順序，分批記錄重裝前後的峰溫及流阻離散程度。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "原廠公告"
-     },
-     {
-      "name": "Vertiv｜CoolChip CDU 600 應用指南",
-      "url": "https://www.vertiv.com/490714/globalassets/products/thermal-management/high-density-solutions/vertiv-coolchip-cdu/vertiv-coolchip-cdu-600-application-guide-sl-07624.pdf#page=25",
-      "date": "2026-12-29",
-      "type": "原廠手冊（查閱日）"
+      "type": "原廠合作公告"
      }
     ]
    },
    "quality": {
-    "summary": "浸沒液換配方或密封材換料時，保留同批對照樣。比較浸泡前後尺寸與硬度，若有偏移，再做組件滲漏及熱循環測試。",
+    "summary": "控制平台的液位告警要能分辨排氣與持續失液。建議同步記錄液溫、壓力與累計補液量，另以模擬訊號核對機架告警。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "陝西聲科電子｜膨脹罐液位量測",
+      "url": "https://www.gongkong.com/article/202612/120612.html",
+      "date": "2026-12-28",
+      "type": "供應商技術文章"
+     },
+     {
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
+      "date": "2026-12-29",
+      "type": "原廠管理指南（查閱日）"
      }
     ]
    },
    "si": {
-    "summary": "混合冷卻案可用「告警後，誰確認閥已關？」作驗收題目。以 NVIDIA Infra Controller 架構為例，BMS 控制隔離閥，MQTT 傳事件。模擬單區告警並分別記錄訊息、閥位回授和鄰區流量。未確認本案採用此架構。",
+    "summary": "算力中心分包應明訂誰接收漏液訊號。採用 Mission Control 時，逐點比對 BMC 與 BMS 的設備識別、時間戳及隔離回授。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      },
      {
-      "name": "NVIDIA｜Infra Controller 漏液處理",
-      "url": "https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling",
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
       "date": "2026-12-29",
-      "type": "原廠技術文件（查閱日）"
+      "type": "原廠管理指南（查閱日）"
      }
     ]
    },
    "standards": {
-    "summary": "Evonik 提及 OCP 要求，公告未完整列出版本與條款。供應商應提供試驗方法、樣品組合、判定限值與報告頁碼，再核對專案適用性。",
+    "summary": "本批未核實新強制規範。NVIDIA 管理指南限對應架構，導入前逐項核對版本、監控點表和客戶驗收條款。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
+      "date": "2026-12-29",
+      "type": "原廠管理指南（查閱日）"
      }
     ]
    }
   },
   "categories": {
    "company": {
-    "summary": "本批無新增公司新聞。官網既有專訪可供說明工班培訓與分工，個別案場仍以合約為準。",
-    "sources": [
-     {
-      "name": "元鈦官網｜液冷案場與工班協作",
-      "url": "https://mg-cooling.com/%E5%BE%9E%E8%A2%AB%E7%BD%B5%E7%98%8B%E5%AD%90%E5%88%B0%E6%94%B6%E7%B7%A8%E7%A9%BA%E8%AA%BF%E5%B7%A5%E7%8F%AD%EF%BC%81%E5%85%83%E9%88%A6%E5%A6%82%E4%BD%95%E6%90%B6%E5%8D%A0-ai-%E6%B6%B2%E5%86%B7/",
-      "date": "2026-12-17",
-      "type": "官網刊載專訪"
-     }
-    ]
+    "summary": "官方專區未見本批新增公告，既有媒體收錄不作新增產品資格依據。",
+    "sources": []
    },
    "competitors": {
-    "summary": "新增 4 則以市場評價為主，未核得新的產品性能。跨類可追 Munters 的組合供貨能力，分項價格仍缺。",
+    "summary": "聖育將機櫃供電及散熱納入整合商機。評估競爭關係時先辨認其角色是總包、採購方或設備商。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
      }
     ]
    },
    "customers": {
-    "summary": "新增 6 則多涉及股價或財務表現，未見可確認的 CDU 採購量。可先查各客戶指定供應商名單是否更新。",
-    "sources": []
-   },
-   "cooling_tech": {
-    "summary": "新增 6 則中，Munters 已確認接到風冷及液冷設備訂單。對共用冰水的機房，優先索取分時熱負載和流量需求。",
+    "summary": "本批未核實客戶新增 CDU 採購數量。可先沿鼎原的基礎架構業務確認業主、機房位置與供水責任。",
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
+     }
+    ]
+   },
+   "cooling_tech": {
+    "summary": "行間式樣機和晶片冷板分屬系統兩端。要判斷能否搭配，仍缺冷板流阻、並聯數及最遠支路壓差。",
+    "sources": [
+     {
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
+     },
+     {
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "原廠公告"
+      "type": "原廠合作公告"
      }
     ]
    },
    "chips": {
-    "summary": "新增 5 則含客製晶片出貨預測，未取得機櫃配置和冷板熱負荷。暫不換算成每櫃液冷需求。",
-    "sources": []
-   },
-   "datacenter": {
-    "summary": "新增 10 則涉及電力、場址及資金。未核實各案併網日與許可條件，建議以送電核准文件判斷能否進場。",
-    "sources": []
-   },
-   "quality": {
-    "summary": "本類無新增。跨類的浸沒液案例可用於審查材質清單與測試邊界，缺長期數據時保留壽命限制。",
+    "summary": "Broadcom 加速器的局部熱通量需對應晶粒位置。詢價時應取得分區功耗與允許溫度，避免僅按晶片總瓦數配置。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
+     }
+    ]
+   },
+   "datacenter": {
+    "summary": "機房投資消息未直接揭露換熱設備數量。建置案宜按設施水、機架迴路及監控系統拆分驗收。",
+    "sources": [
+     {
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
+     },
+     {
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
+      "date": "2026-12-29",
+      "type": "原廠管理指南（查閱日）"
+     }
+    ]
+   },
+   "quality": {
+    "summary": "本類未新增新聞。液位下降可由排氣造成，建議將補液量與壓力曲線一併留存，避免單點誤判。",
+    "sources": [
+     {
+      "name": "陝西聲科電子｜膨脹罐液位量測",
+      "url": "https://www.gongkong.com/article/202612/120612.html",
+      "date": "2026-12-28",
+      "type": "供應商技術文章"
      }
     ]
    },
    "si": {
-    "summary": "本類無新增。可依現場控制架構設計模擬漏液測項，將 MQTT 事件與實體閥位回授分開驗收。",
+    "summary": "本類無新聞。跨類參考可從機架告警著手，逐一驗證設備端與樓控端的事件來源和位置。",
     "sources": [
      {
-      "name": "NVIDIA｜Infra Controller 漏液處理",
-      "url": "https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling",
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
       "date": "2026-12-29",
-      "type": "原廠技術文件（查閱日）"
+      "type": "原廠管理指南（查閱日）"
      }
     ]
    },
    "standards": {
-    "summary": "唯一新增為舊公告的延遲收錄。指定浸沒液列入 MIDAS 適用清單，未確認 OCP 規範改版。",
+    "summary": "未見本批新增標準。型錄標示的 ATD 與雙泵模式是該機型條件，不能直接列成全案通用門檻。",
     "sources": [
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
+      "name": "Vertiv｜XDU 1350 規格表",
+      "url": "https://www.vertiv.com/4a220e/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=4",
+      "date": "2026-12-29",
+      "type": "原廠型錄（查閱日）"
      }
     ]
    },
    "factory": {
-    "summary": "本類無新增。泰國電源案可作區域供應背景，待試產良率與交期可核再更新產能估計。",
+    "summary": "本類未新增製程報導。可由客製冷板案例延伸，將裝配批號與熱測試治具版本配對保存。",
     "sources": [
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
+      "type": "原廠合作公告"
      }
     ]
    },
    "ai": {
-    "summary": "新增 15 則包含資本支出與融資討論，未取得終端採購明細。建議將年度預算、已簽合約與已交貨分欄。",
-    "sources": []
-   },
-   "tech": {
-    "summary": "新增 9 則中，泰達電擴廠已有核准報導。追蹤電源設備規格及首批供貨日，避免由零組件推定整機電壓。",
+    "summary": "本批未取得可獨立核對的整機能效改善數據。評估 AI 加速器冷卻效益時應一併量測泵耗與運算負載。",
     "sources": [
      {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
       "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
-     },
+      "type": "原廠合作公告"
+     }
+    ]
+   },
+   "tech": {
+    "summary": "供電架構需核到設備端子。例行比較可先核對區域電壓、頻率及雙電源選配，未確認的直流輸入留白。",
+    "sources": [
      {
-      "name": "經濟日報｜泰達電擴廠範圍",
-      "url": "https://money.udn.com/money/story/5599/9966326",
-      "date": "2026-12-28",
-      "type": "媒體報導（與中央社同源）"
+      "name": "Vertiv｜XDU 1350 規格表",
+      "url": "https://www.vertiv.com/4a220e/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=4",
+      "date": "2026-12-29",
+      "type": "原廠型錄（查閱日）"
      }
     ]
    }
   },
   "roles": {
    "all": {
-    "headline": "先分清已接單、已核准與已測試，再決定下一步。",
-    "summary": "美國冷卻設備訂單有交付區間，泰國電源工廠有預定投產日，浸沒液有指定設備的測試結果。三者可分別支持投標準備、供應追蹤與選材評估。",
+    "headline": "液冷選型要把晶片熱點、末端壓差與採購範圍連起來",
+    "summary": "領益公布樣機，Frore 說明客製熱源設計，聖育則回顧已公告訂單。三項訊號分別影響設備比較、測試條件與商機認列。",
     "actions": [
-     "專案窗口把三案按事件日與首次收錄日建檔，合併同源報導。",
-     "召集業務、工程與現場團隊，為供水、供電、隔離各指定一位驗收負責人。",
-     "對外簡報逐項標示設備範圍和原始證據，刪除無機型依據的出貨推估。"
+     "專案窗口為三案分列公告日、事件日與下一個可查證里程碑。",
+     "跨部門評審將晶片、機架及設施水三層需求對到同一張介面表。",
+     "技術行銷製作切泵前後壓差圖例，僅採用具工況與量測紀錄的案例。"
     ],
     "insight_titles": [
-     "美國託管業者合併採購三類冷卻設備，先確認誰簽系統驗收",
-     "泰國核准泰達電擴廠，電源投資與液冷採購要分開追蹤",
-     "MIDAS 列入浸沒冷卻液，材料相容性須按實際組合驗證"
+     "領益智造完成 2 MW 級行間式 CDU 樣機，滿載備援仍待實測",
+     "Broadcom 與 Frore 客製冷板，驗證須重現晶片熱點",
+     "聖育回顧浸沒式訂單，採購機會須拆清設備與工程範圍"
     ],
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
-     },
-     {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
-      "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
-     },
-     {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
-     },
-     {
-      "name": "NVIDIA｜Infra Controller 漏液處理",
-      "url": "https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling",
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
       "date": "2026-12-29",
-      "type": "原廠技術文件（查閱日）"
+      "type": "媒體快訊（據公司發布）"
+     },
+     {
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
+     },
+     {
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
+     },
+     {
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    },
    "ceo": {
-    "headline": "資源優先支援有分站交期的案子。",
-    "summary": "Munters 的訂單顯示同一供應商可跨風冷與液冷競標。泰國核准投資仍在上游，評估當地服務布局時，應先確認終端站點是否落地。",
+    "headline": "優先投入可驗證的備援能力，追蹤整合商實際發包",
+    "summary": "樣機進度顯示同級平台競爭增加，尚缺交付證據。既有浸沒式訂單可協助辨識整合商，不能拿全案金額估算設備市場。",
     "actions": [
-     "策略團隊比較單機投標與聯合投標各自承擔的保固成本。",
-     "依美國分站交付期試算服務人力峰值與跨區支援成本。",
-     "把泰國新增資源的決策條件設為取得客戶時程及明確採購範圍。"
+     "為競品建立樣機、客戶試用、交貨三階段進度表，每月核對一次。",
+     "配置測試資源前先比較可覆蓋的客戶工況數與所需台架時數。",
+     "審查商機預算時將未拆分的整包金額排除於設備營收預估。"
     ],
     "insight_titles": [
-     "美國託管業者合併採購三類冷卻設備，先確認誰簽系統驗收",
-     "泰國核准泰達電擴廠，電源投資與液冷採購要分開追蹤"
+     "領益智造完成 2 MW 級行間式 CDU 樣機，滿載備援仍待實測",
+     "聖育回顧浸沒式訂單，採購機會須拆清設備與工程範圍"
     ],
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "經濟日報｜泰達電擴廠範圍",
-      "url": "https://money.udn.com/money/story/5599/9966326",
-      "date": "2026-12-28",
-      "type": "媒體報導（與中央社同源）"
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
+      "date": "2026-12-29",
+      "type": "媒體現場報導"
+     },
+     {
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    },
    "sales": {
-    "headline": "第一個問題是業主買單機，還是買整站冷卻能力？",
-    "summary": "美國託管案已有得標供應商，適合作為下輪標案的訪談範例。泰國擴廠仍缺終端買方，先向電源供應鏈確認交付市場。",
+    "headline": "先確認整合商的換熱分包，再談設備報價",
+    "summary": "聖育披露的是浸沒式伺服器案。追蹤鼎原或 EPC 的詢價時，要分清槽體循環與設施側換熱，並確認後續維運責任。",
     "actions": [
-     "向 EPC 索取標包清單，標明冰水主機、空調箱和 CDU 的採購人。",
-     "請客戶提供最高一次側進水溫度、可用流量與末端最低壓差後再選型。",
-     "向泰國通路核對出口目的地及首批出貨窗口，沒有案名就保留在追蹤名單。"
+     "建立業主、整合商與 EPC 三方清單，標出規格制定者及下單方。",
+     "向詢價方索取介質、進出水溫、可用流量與允許壓降四項條件。",
+     "為每個設備分項記錄招標日期、交期及保固起算點，未公告者標為待確認。"
     ],
     "insight_titles": [
-     "美國託管業者合併採購三類冷卻設備，先確認誰簽系統驗收",
-     "泰國核准泰達電擴廠，電源投資與液冷採購要分開追蹤"
+     "聖育回顧浸沒式訂單，採購機會須拆清設備與工程範圍"
     ],
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
-     },
-     {
-      "name": "中央社｜泰國核准台達電投資",
-      "url": "https://www.cna.com.tw/news/afe/202612283003.aspx",
-      "date": "2026-12-28",
-      "type": "媒體報導（路透社）"
-     },
-     {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
+      "name": "自由財經｜聖育業績發表會",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5687123",
       "date": "2026-12-29",
-      "type": "原廠型錄（查閱日）"
+      "type": "媒體現場報導"
+     },
+     {
+      "name": "聖育｜浸沒式伺服器重大訊息",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ea046507-e5fb-4339-bfc1-5a871b3aba14",
+      "date": "2026-05-18",
+      "type": "公司公告（MoneyDJ 刊載）"
      }
     ]
    },
    "engineering": {
-    "headline": "先量最遠端還有多少壓差，再判斷備援是否足夠。",
-    "summary": "共用迴路的整機備援與機內雙泵要分開測。浸沒液的相容性也須回到實際材料。現場可用模擬訊號確認告警、隔離與回授是否一致。",
+    "headline": "在冷板最熱點與最遠支路同步量測，確認切泵裕度",
+    "summary": "晶片局部熱載決定冷板測點，泵模式與過濾配置影響末端壓差。建議把穩態性能與故障切換分開驗收，另核對樓控訊號。",
     "actions": [
-     "RD 固定液種、ATD 與負載，模擬失去一泵，量測末端最低壓差及恢復秒數。",
-     "製造與 QA 核對接液件批號，保留浸泡前後硬度及尺寸差異紀錄。",
-     "SI 同步記錄模擬漏液、BMS 訊息、閥位和鄰區流量，依專案時限判定。"
+     "RD 以相同入口條件比較兩種熱源分布，輸出峰溫對流量曲線。",
+     "QA 固定濾芯狀態與末端阻抗，以同步量測取得單泵退出後的壓差谷值及超限秒數。",
+     "SI 在隔離測試環境模擬機架漏液訊號，核對 BMC、BMS 與介面三端的事件順序及遺漏數。"
     ],
     "insight_titles": [
-     "美國託管業者合併採購三類冷卻設備，先確認誰簽系統驗收",
-     "MIDAS 列入浸沒冷卻液，材料相容性須按實際組合驗證"
+     "領益智造完成 2 MW 級行間式 CDU 樣機，滿載備援仍待實測",
+     "Broadcom 與 Frore 客製冷板，驗證須重現晶片熱點"
     ],
     "sources": [
      {
-      "name": "Munters｜美國託管機房冷卻設備訂單",
-      "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
-      "date": "2026-12-28",
-      "type": "原廠公告"
+      "name": "第一財經｜領益智造行間式 CDU",
+      "url": "https://www.yicai.com/brief/103511851.html",
+      "date": "2026-12-29",
+      "type": "媒體快訊（據公司發布）"
      },
      {
-      "name": "Munters｜LCX 選型資料第 1、5 頁",
-      "url": "https://datacenter.munters.com/wp-content/uploads/2026/04/LCX-PS-EN-202504.pdf",
+      "name": "Vertiv｜XDU 1350 規格表",
+      "url": "https://www.vertiv.com/4a220e/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=4",
       "date": "2026-12-29",
       "type": "原廠型錄（查閱日）"
      },
      {
-      "name": "Vertiv｜CoolChip CDU 600 應用指南",
-      "url": "https://www.vertiv.com/490714/globalassets/products/thermal-management/high-density-solutions/vertiv-coolchip-cdu/vertiv-coolchip-cdu-600-application-guide-sl-07624.pdf#page=25",
-      "date": "2026-12-29",
-      "type": "原廠手冊（查閱日）"
+      "name": "Frore Systems｜Broadcom XPU 冷板",
+      "url": "https://www.froresystems.com/cn/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "date": "2026-12-28",
+      "type": "原廠合作公告"
      },
      {
-      "name": "Evonik｜MIDAS 浸沒系統相容性測試",
-      "url": "https://www.evonik.com/en/news/press-releases/2026/12/evonik-and-midas-partner-to-enhance-safety-and-reliability-in-im.html",
-      "date": "2026-12-02",
-      "type": "原廠公告（延遲收錄）"
-     },
-     {
-      "name": "NVIDIA｜Infra Controller 漏液處理",
-      "url": "https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling",
+      "name": "NVIDIA｜Mission Control 漏液偵測",
+      "url": "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection",
       "date": "2026-12-29",
-      "type": "原廠技術文件（查閱日）"
+      "type": "原廠管理指南（查閱日）"
      }
     ]
    }
