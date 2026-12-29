@@ -6,6 +6,54 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>MGCooling ｜ 液冷戰情室</title>
 <link rel="stylesheet" href="assets/dashboard.css?v=53f0b3ccee58">
+<style>
+/* Dated feature, kept apart from the daily feed and its item counts. */
+#hvdc-report{display:none}
+#report-layout:has(> #app > .ticker){display:grid;grid-template-columns:minmax(0,1fr);reading-flow:grid-rows}
+#report-layout #app:has(> .ticker){display:contents}
+#report-layout #app>.ticker{order:-2}
+#app:has(> .ticker)+#hvdc-report{display:block;order:-1;min-width:0;margin-top:12px;border:1px solid #b9d9dd;border-radius:13px;background:white;box-shadow:0 2px 4px #10324906}
+#hvdc-report summary{display:flex;align-items:center;gap:18px;list-style:none;padding:14px 18px;border-radius:12px;background:linear-gradient(102deg,#0d2a43 7%,#0b4354 100%);color:white}
+#hvdc-report summary::-webkit-details-marker{display:none}
+#hvdc-report[open] summary{border-radius:12px 12px 0 0}
+#hvdc-report .hv-label{display:grid;gap:4px;padding-right:18px;border-right:1px solid #ffffff42;flex:none}
+#hvdc-report .hv-label b,#hvdc-report .hv-cta{display:flex;align-items:center;gap:6px;font-size:14px;color:#78f2dc;font-weight:700}
+#hvdc-report time{font-size:12px;color:#ccdee8;letter-spacing:.4px}
+#hvdc-report .hv-brief{display:grid;gap:3px}
+#hvdc-report strong{line-height:1.46;font-size:18px;letter-spacing:.2px}
+#hvdc-report .hv-brief small{font-size:14px;color:#d8ebf2}
+#hvdc-report .hv-cta{margin-left:auto;padding:7px 12px;border:1px solid #8fd4d18c;border-radius:8px;flex:none;color:white;font-size:13px}
+#hvdc-report summary:hover .hv-cta{background:#ffffff1f}
+#hvdc-report .hv-cta:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+#hvdc-report[open] .hv-cta:after{transform:translateY(2px) rotate(225deg)}
+#hvdc-report[open] .hv-more,#hvdc-report:not([open]) .hv-less{display:none}
+#hvdc-body{padding:0 20px 16px;line-height:1.65;font-size:14px;scroll-margin-top:100px}
+#hvdc-body article{padding:16px 0;display:grid;grid-template-columns:180px minmax(0,1fr) 190px;align-items:start;gap:18px}
+#hvdc-body article+article{border-top:1px solid var(--line)}
+#hvdc-body h3{font-size:16px}#hvdc-body h3 span{display:block;color:var(--teal);font-weight:600;font-size:13px;margin-top:2px}
+#hvdc-body p{color:#2e475e}
+#hvdc-body p b{color:var(--ink)}
+#hvdc-body a{font-weight:600;font-size:13px;display:inline-block;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8cbfbb;margin-right:10px}
+#hvdc-body a:hover{color:#075064}
+#hvdc-body .hv-check{background:#eef7f7;border-radius:9px;padding:13px 16px;color:#204657}
+#hvdc-body .hv-check b{color:#07635f}
+@media(max-width:900px){
+ #hvdc-report summary{gap:12px;padding:12px 14px}#hvdc-report .hv-label{padding-right:12px}
+ #hvdc-body article{grid-template-columns:150px minmax(0,1fr);gap:5px 14px}
+ #hvdc-body .hv-sources{grid-column:2}}
+@media(max-width:680px){
+ #hvdc-report summary{display:grid;grid-template-columns:1fr auto;gap:8px}
+ #hvdc-report .hv-label{display:flex;align-items:center;gap:10px;padding:0;border:0}
+ #hvdc-report .hv-label b{font-size:13px}#hvdc-report time{font-size:11px}
+ #hvdc-report .hv-cta{padding:0;border:none;font-size:12px}
+ #hvdc-report .hv-brief{grid-column:1/-1;grid-row:2}
+ #hvdc-report strong{font-size:16px}#hvdc-report .hv-brief small{font-size:13px}
+ #hvdc-body{padding:0 14px 14px}
+ #hvdc-body article{display:block;padding:13px 0}
+ #hvdc-body h3 span{display:inline-block;margin:0 0 0 10px}#hvdc-body p{margin:5px 0}
+ #hvdc-body a{padding:4px 0}
+ #hvdc-body .hv-check{padding:11px;margin:0}}
+</style>
 </head>
 <body>
 <header id="top"><div class="wrap bar">
@@ -14,7 +62,31 @@
 <div class="utilities"><button id="openSearch" data-do="search" aria-label="搜尋所有新聞"></button><button id="saved" data-do="saved" aria-label="我的收藏"></button></div>
 </div></header>
 <div class="wrap"><div id="stale" role="status" hidden></div></div>
-<main id="app" class="wrap"><section class="card loading" role="status">正在載入最新戰情…<noscript>請開啟 JavaScript 以顯示互動戰情。</noscript></section></main>
+<main class="wrap" id="report-layout">
+<div id="app"><section class="card loading" role="status">正在載入最新戰情…<noscript>請開啟 JavaScript 以顯示互動戰情。</noscript></section></div>
+<details id="hvdc-report">
+<summary>
+<span class="hv-label"><b><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 20" fill="currentColor"><path d="M9 0 1 11h6l-1 9 9-12H9z"/></svg>競品專題</b><time datetime="2026-12-29">2026.12.29</time></span>
+<span class="hv-brief"><strong>800 VDC CDU 已進入整機測試，量產出貨待確認</strong><small>台達公布泵組規格，泰碩進廠測試，Nidec 完成樣機，光寶提出備援設計。</small></span>
+<span class="hv-cta"><span class="hv-more">展開比較</span><span class="hv-less">收合比較</span></span>
+</summary>
+<div id="hvdc-body">
+<article><h3>台達 Delta<span>整機展示</span></h3>
+<p>台達在 SC26 公布 <b>2.5 MW</b> 液對液列間 CDU，整機採 800 VDC 供電。三台 25 kW 泵浦採 3+0 配置，支援熱插拔，泵組工作點最高 3,850 L/min、60 psi（約 414 kPa）。另有 <b>2.4 MW</b> 的 N+1 設計及 <b>3.6 MW</b> 展示資料。各版本工況未確認相同，泵組壓力也不能直接視為整機可用壓差。</p>
+<div class="hv-sources"><a href="https://www.deltaww.com/us/press/62313" target="_blank" rel="noopener noreferrer">台達 SC26 ↗</a> <a href="https://www.deltaww.com/zh-TW/press/41236" target="_blank" rel="noopener noreferrer">2.4 MW 技術說明 ↗</a> <a href="https://brandnews.deltaww.com/Home/BrandCircleDetail/12845" target="_blank" rel="noopener noreferrer">台達 12 月展會回顧 ↗</a></div></article>
+<article><h3>泰碩 TaiSol<span>廠內測試</span></h3>
+<p>技嘉在 2026 年 OCP 峰會展出泰碩的 800 VDC CDU。據 10 月報導，該設備已在技鋼廠區測試與調校。<b>2.6 MW</b> 為媒體報導的解熱等級，仍待原廠公布接近溫差（ATD）、流量及驗收結果。</p>
+<div class="hv-sources"><a href="https://www.gigabyte.com/tw/press/news/2459" target="_blank" rel="noopener noreferrer">技嘉展訊 ↗</a> <a href="https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=0009&amp;SN=2431851002" target="_blank" rel="noopener noreferrer">財訊快報 ↗</a> <a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=2f9ca32e-0e91-46e1-8453-6cd17578ec64&amp;c=MB06" target="_blank" rel="noopener noreferrer">MoneyDJ ↗</a></div></article>
+<article><h3>Nidec 尼得科<span>樣機完成</span></h3>
+<p><b>NIR3.0</b> 平台標示 3.2 MW、接近溫差 3°C。原廠於 10 月宣布完成樣機，規格頁仍將 800 VDC 輸入列為評估中的選配。2027 年上半年是原廠量產目標，直流版交期尚待確認。</p>
+<div class="hv-sources"><a href="https://www.nidec-group.cn/technology/productnews/detail/20261019" target="_blank" rel="noopener noreferrer">Nidec 樣機公告 ↗</a> <a href="https://www.nidec.com/en/products/liquid-cooling-line-up/products/in-row/spec-nir3.0.html" target="_blank" rel="noopener noreferrer">NIR3.0 規格與註解 ↗</a></div></article>
+<article><h3>光寶 LITEON<span>架構概念</span></h3>
+<p>光寶提出以 800 VDC 供電、整合電池備援的列間 CDU 設計。OCP 展訊中的 800 VDC 指機架式電源，尚無法據此確認同場展示的 <b>DCX 2.6 MW</b> CDU 可直接接入 800 VDC。</p>
+<div class="hv-sources"><a href="https://www.liteon.com/zh-tw/news/press-center/content/evolution-integrated-cooling-infrastructure" target="_blank" rel="noopener noreferrer">光寶技術文章 ↗</a> <a href="https://www.liteon.com/zh-tw/news/press-center/content/liteon-ocp-2026" target="_blank" rel="noopener noreferrer">光寶 OCP 展訊 ↗</a></div></article>
+<p class="hv-check"><b>選型先問兩件事</b>　整機允許的直流輸入範圍是多少？單泵停機後，還能維持多少流量與外部可用壓差？比較解熱能力時，應固定冷卻液、接近溫差與泵浦運轉條件。熱插拔只說明維護方式，不能單憑此判定滿載備援能力。</p>
+</div>
+</details>
+</main>
 <footer class="wrap"><span>MGCooling　·　公開產業情報研究用途</span><span id="edition">V3.0　·　台北時間</span></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button data-do="close" aria-label="關閉"></button></div><div id="modalBody"></div></dialog>
 <div id="notice" role="status"></div>
