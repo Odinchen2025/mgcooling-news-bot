@@ -1,4 +1,4 @@
-/* MGCooling V3.0. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.1. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -38,6 +38,12 @@ if (!E || !window.mountComparison || ED?.status !== 'reviewed' || ED.publisher !
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=$('#app'), modal=$('#modal'), body=$('#modalBody');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const linePaths={
+ compare:'M4 4h6v16H4zM14 4h6v16h-6zM5 9h4M15 14h4',
+ company:'M3 21h18M5 21V4l10-2v19M15 9h4v12M8.5 7h.5m2.5 0h.5M8.5 11h.5m2.5 0h.5M8.5 15h.5m2.5 0h.5',
+ radar:'M21.5 12a9.5 9.5 0 1 1-9.5-9.5M17.5 12a5.5 5.5 0 1 1-5.5-5.5M12 12l8-8M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2',
+ checklist:'M8 5h12v16H4V5h4m0-2h8v4H8zM8 14l2.5 2.5L16 11',
+ wave:'M2 12h4l3-8 5.5 16 3.5-8h4',
+ 
  home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  grid:'M12 2A10 10 0 1 0 22 12M12 6a6 6 0 1 0 6 6M12 12l8-8M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',
  star:'M12 2q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10M20 2v5m-2.5-2.5h5',
@@ -69,7 +75,12 @@ const total=n=>n.toLocaleString('en-US');
 const pages={home:'戰情總覽',radar:'新聞雷達',compare:'CDU 比較',archive:'情報庫',company:'元鈦專區'};
 const roles={all:['總覽','home'],ceo:['經營','trend'],sales:['業務','brief'],engineering:['工程與品質','chip']};
 const cats=Object.fromEntries(D.categories.map(x=>[x.id,x.name])),topics=Object.fromEntries(E.topics.map(t=>[t[0],t[1]]));
-const raw=D.items.map((x,i)=>({...x,idx:i})), grouped=E.group(raw,t0).filter(x=>x.score>=40);
+const raw=D.items.map((x,i)=>({...x,idx:i}));
+let grouped;
+function ensureGroups(){return grouped??=E.group(raw,t0).filter(x=>x.score>=40)}
+const arrivals=new Map();
+for(const x of raw){const key=ymd(x.first_seen);arrivals.set(key,(arrivals.get(key)||0)+1)}
+
 const storageKey='mgc-dashboard-'+D.generated_at;
 const mem=(()=>{try{return JSON.parse(localStorage.getItem(storageKey))||{}}catch{return {}}})();
 let page='home',role='all',days=7,topic='all',query='',period='all',cat='all',tag='all',limit=12,ordering='rank',expanded=new Set();
@@ -97,32 +108,54 @@ function show(title,html){$('#modalTitle').textContent=title;body.innerHTML=html
 modal.addEventListener('click',e=>{if(e.target!==modal)return;let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()});
 modal.addEventListener('close',()=>body.replaceChildren());
 function nav(){
- $('#nav').innerHTML=Object.entries(pages).map(([id,label])=>'<button data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'>'+label+'</button>').join('');
+ $('#nav').innerHTML=Object.entries(pages).map(([id,label])=>'<button data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'>'+ico(({home:'home',radar:'radar',compare:'compare',archive:'db',company:'company'})[id],17)+label+'</button>').join('');
  $('#openSearch').innerHTML=ico('find')+'<span>搜尋情報</span><kbd>/</kbd>';
  $('#saved').innerHTML=ico('mark',20)+(bookmarks.size?'<b>'+bookmarks.size+'</b>':'');
  $('.modalHead button').innerHTML=ico('close',22)
 }
-function roleBox(){return '<div class="role" aria-label="角色視角">'+Object.entries(roles).map(([k,[n,ic]])=>'<button aria-pressed="'+(k===role)+'" data-role="'+k+'">'+ico(ic,16)+n+'</button>').join('')+'</div>'}
+function roleBox(){return '<div role="group" class="role" aria-label="角色視角">'+Object.entries(roles).map(([k,[n,ic]])=>'<button aria-pressed="'+(k===role)+'" data-role="'+k+'">'+ico(ic,16)+n+'</button>').join('')+'</div>'}
 function titleMain(title,sub='',switcher=false){return '<div class="title"><div class="hd"><h1>'+title+'</h1><span>'+sub+'</span></div>'+(switcher?roleBox():'')+'</div>'}
 function companyTicker(){
  const news=D.official_news[0];
  if(!news)return '<button class="ticker" data-page="company"><span>'+ico('meg',16)+'元鈦動態</span><b>查看元鈦公司資訊與公開認證</b>'+ico('right',14)+'</button>';
- return '<button class="ticker" data-page="company"><span>'+ico('meg',16)+'元鈦動態</span><time>'+md(news.published)+'</time><b>'+esc(news.title)+'</b><em>全部動態 '+ico('right',14)+'</em></button>'
+ return '<button class="ticker" data-page="company"><span>'+ico('meg',16)+'元鈦動態</span><time>'+ymd(news.published).replaceAll('-','.')+'</time><b>'+esc(news.title)+'</b><em>全部動態 '+ico('right',14)+'</em></button>'
 }
+function actionText(s){
+ const cut='，';
+ const parts=s.split(cut),first=parts[0].length;
+ return parts.length===2 && first>=10 && first<=20 && parts[1].length>=6
+  ? esc(parts[0])+cut+'<br class="phrase">'+esc(parts[1]) : esc(s);
+}
+function headlineText(headline) {
+ const text=headline.replace(/。$/,'');
+ const clauses=text.split('，');
+ if(clauses.length===2) clauses[0]+='，';
+ const wide=s=>Array.from(s).reduce((n,ch)=>n+(ch.charCodeAt(0)<128 ? 0.55 : 1),0);
+ if (clauses.length===2 && clauses.every(s=>wide(s)>=5 && wide(s)<=12.5)) {
+  return clauses.map(s=>'<span class="clause">'+esc(s)+'</span>').join('');
+ }
+ return text.split('，').map(esc).join('，<wbr>');
+}
+
 function home(){
  const brief=ED.roles[role], actions=brief.actions;
  const sel=ED.insights.map((x,i)=>({...x,i})).filter(x=>brief.insight_titles.includes(x.title));
- const title=brief.headline.replace(/。$/,'').split('，').map(esc).join('，<wbr>');
- const rows=sel.map(x=>'<article class="insrow"><button class="ins" data-insight="'+x.i+'"><span class="pill '+x.role+'">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'</span><b>'+esc(x.title)+'</b><small>'+x.sources.length+' 來源</small>'+ico('right',16)+'</button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
- return companyTicker()+titleMain('每日戰情','<span class="dateLabel">'+ico('cal',16)+today.replaceAll('-','.')+' '+dayName+'</span><span class="timestamp">'+hm(t0)+' 更新</span>',true)+
- '<div class="board"><section class="lead"><div class="art">'+$('#art').innerHTML+'</div><div class="leadText"><div class="kicker">'+ico('star',19)+'AI 決策摘要</div><h2>'+title+'</h2><p>'+esc(brief.summary)+'</p></div>'+
- '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',16)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',15)+'複製摘要</button></div></section>'+
- '<section class="card actions"><div class="sectionHd">'+heading('優先行動','list')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+esc(x)+'</p></label>').join('')+'</div></section>'+
+ const title=headlineText(brief.headline);
+ const rows=sel.map(x=>'<article class="insrow"><button class="ins" data-insight="'+x.i+'"><span class="pill '+x.role+'">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'</span><b>'+esc(x.title)+'</b><small>'+ico('source',13)+x.sources.length+' 來源</small>'+ico('right',16)+'</button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
+ return companyTicker()+titleMain('每日戰情','<span class="dateLabel">'+ico('cal',16)+today.replaceAll('-','.')+' '+dayName+'</span><span class="timestamp">'+hm(t0)+' 更新<span class="zone">（台北）</span></span>',true)+
+ '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+ico('star',20)+'AI 決策摘要</div><h2>'+title+'</h2><p>'+esc(brief.summary)+'</p></div>'+
+ '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',15)+'複製摘要</button></div></section>'+
+ '<section class="card actions"><div class="sectionHd">'+heading('優先行動','checklist')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+actionText(x)+'</p></label>').join('')+'</div></section>'+
  '<section class="card insight"><div class="sectionHd">'+heading('關鍵情報','layers')+'<span class="count">'+sel.length+'</span><button class="txtbtn push" data-do="allInsights">閱讀全部 '+ico('arrow',16)+'</button></div><div class="rows">'+rows+'</div></section>'+
  '<section class="card trend" id="trend">'+trend()+'</section></div>'+
- '<section class="card latest"><div class="sectionHd">'+heading('新聞雷達','grid')+'<span class="muted">近 72 小時</span><button class="txtbtn push" data-page="radar">查看全部 '+ico('arrow',16)+'</button></div><div class="newsRows">'+ (scope().filter(x=>x.score>=60&&t0-Date.parse(x.published)<=72*3600000).slice(0,3).map(x=>newsRow(x,true)).join('')||empty('近 72 小時沒有符合此角色的高關聯新聞')) +'</div></section>'
+ '<section class="card latest"><div class="sectionHd">'+heading('新聞雷達','radar')+'<span class="muted">近 72 小時<span class="method"> · 標題關聯排序</span></span><button class="txtbtn push" data-page="radar">查看全部 '+ico('arrow',16)+'</button></div><div class="newsRows">'+ (scope().filter(x=>x.score>=60&&t0-Date.parse(x.published)<=72*3600000).slice(0,3).map(x=>newsRow(x,true)).join('')||empty('近 72 小時沒有符合此角色的高關聯新聞')) +'</div></section>'
 }
-function taskCount(){if($('#taskCount'))$('#taskCount').textContent=$$('.tick:checked').length+' / 3 已完成'}
+function taskCount(){
+ const n=$('#taskCount');if(!n)return;
+ const done=$$('.tick:checked').length;
+ n.innerHTML='<span class="progressRing" aria-hidden="true" style="--done:'+done*120+'deg"></span>'+done+' / 3 已完成';
+ n.setAttribute('aria-live','polite');
+}
 function saveBtn(key,title){return '<button class="save" data-save="'+key+'" aria-pressed="'+bookmarks.has(key)+'" aria-label="收藏 '+esc(title)+'" title="收藏">'+ico('mark',17)+'</button>'}
 function toggleSave(key){
  bookmarks.has(key)?bookmarks.delete(key):bookmarks.add(key);persist();
@@ -131,19 +164,37 @@ function toggleSave(key){
  toast((bookmarks.has(key)?'已加入收藏':'已取消收藏')+(temp?' · 僅在本次瀏覽有效':' · 只儲存在此瀏覽器'))
 }
 function trend(){
- let hist=Array.from({length:days},(_,j)=>{let d=t0-(days-j-1)*864e5;return {date:ymd(d),label:md(d),n:raw.filter(x=>ymd(x.first_seen)===ymd(d)).length}});
- const max=Math.max(1,...hist.map(x=>x.n)), now=hist.at(-1).n;
- return '<div class="sectionHd">'+heading('收錄趨勢','chart')+'<div class="seg push">'+[7,14].map(d=>'<button data-days="'+d+'" aria-pressed="'+(days===d)+'">'+d+' 日</button>').join('')+'</div></div>'+
- '<div class="trendTop"><button class="todayNum" data-day="'+today+'"><b>'+now+'</b>則<span>'+(ymd(Date.now())===today?'今日收錄':md(t0)+' 收錄')+'</span></button><button class="latestNum" data-day="batch">本批 +'+D.new_count+ico('right',13)+'</button></div>'+
- '<div class="bars n'+days+'">'+hist.map(({date,label,n},i)=>'<button data-day="'+date+'" aria-label="'+label+' 首次收錄 '+n+' 則" title="查看 '+label+' 首次收錄的 '+n+' 則" class="barCol '+(date===today?'current':'')+'"><span style="height:'+Math.max(1,n*78/max)+'%"><b>'+n+'</b></span><small>'+(days===7?label:label.slice(3))+'</small></button>').join('')+'</div>'+
- '<div class="trendFoot">依首次收錄日統計<span>截至 '+hm(t0)+'</span></div>'
+ const hist=Array.from({length:days},(_,j)=>{
+   const t=t0-(days-j-1)*864e5,date=ymd(t);
+   return {date,label:md(t),n:arrivals.get(date)||0}
+ });
+ const max=Math.max(1,...hist.map(x=>x.n)),now=hist.at(-1).n;
+ const pts=hist.map(({n},i)=>[i*600/(days-1),150-116*n/max]);
+ // Cubic joins stay between the two actual sample values.
+ let line='M'+pts[0].join(' ');
+ for(let i=1;i<pts.length;i++){
+   const [x,y]=pts[i], [px,py]=pts[i-1], d=(x-px)*.4;
+   const slope=k=>{
+     if(!k||k===pts.length-1)return 0;
+     const a=pts[k][1]-pts[k-1][1],b=pts[k+1][1]-pts[k][1];
+     return a*b>0 ? .4*Math.sign(a)*Math.min(Math.abs(a),Math.abs(b)):0
+   };
+   line+=' C'+[px+d,py+slope(i-1),x-d,y-slope(i),x,y].join(' ');
+ }
+ const area='<svg aria-hidden="true" viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="series" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#317dff" stop-opacity=".24"/><stop offset="1" stop-color="#317dff" stop-opacity=".015"/></linearGradient></defs>'+
+ '<path fill="url(#series)" d="'+line+' L600 150H0Z"/><path fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke" d="'+line+'"/></svg>';
+ return '<div class="sectionHd">'+heading('收錄趨勢','wave')+'<div class="seg push">'+[7,14].map(d=>'<button data-days="'+d+'" aria-pressed="'+(days===d)+'">'+d+' 日</button>').join('')+'</div></div>'+
+ '<div class="trendTop"><button class="todayNum" data-day="'+today+'"><b>'+now+'</b>則<span>'+(ymd(Date.now())===today?'今日收錄':md(t0)+' 收錄')+'</span></button><button class="latestNum" data-day="batch">本批 +'+D.new_count+ico('right',14)+'</button></div>'+
+ '<div class="plot n'+days+'" style="--step:'+100/(days-1)+'%">'+area+
+ hist.map(({date,label,n},i)=>'<button data-day="'+date+'" aria-label="'+label+' 首次收錄 '+n+' 則" title="查看 '+label+' 首次收錄的 '+n+' 則" class="dot barCol '+(date===today?'current':'')+'" style="left:'+pts[i][0]/6+'%;--y:'+pts[i][1]*2/3+'%"><span><b>'+n+'</b></span><small>'+(days===7?label:label.slice(3))+'</small></button>').join('')+'</div>'+
+ '<div class="trendFoot">依首次收錄日統計<span>截至 '+hm(t0)+'（台北）</span></div>'
 }
 function insightDetail(i){
  const x=ED.insights[i];
  return '<article class="detail"><div class="detailMeta">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'　·　可信度'+({high:'高',medium:'中',low:'低'}[x.confidence]||'待核')+saveBtn('i'+i,x.title)+'</div><h3>'+esc(x.title)+'</h3>'+[['fact','已知事實'],['analysis','AI 判讀'],['action','建議行動'],['uncertainty','待確認事項']].map(([k,label])=>'<section class="'+k+'"><b>'+label+'</b><p>'+esc(x[k])+'</p></section>').join('')+'<h4>查證來源</h4>'+citations(x.sources)+'</article>'
 }
 function scope(){
- const filtered=grouped.filter(x=>role==='all'||x.topics.some(t=>E.roles[role].includes(t)));
+ const filtered=ensureGroups().filter(x=>role==='all'||x.topics.some(t=>E.roles[role].includes(t)));
  if(role==='all')return filtered;
  const w={ceo:{ceo:8,competitor:4,sales:2},sales:{sales:8,ceo:2,competitor:3},engineering:{tech:5,factory:4,quality:8,si:8,standards:6}}[role];
  const score=x=>x.score+Math.max(0,...x.topics.map(t=>w[t]||0));return filtered.sort((a,b)=>score(b)-score(a))
@@ -198,8 +249,9 @@ function company(){
 function updateResults(){if(page==='archive')archiveList();else if(page==='radar')radarList()}
 function render(){
  nav();
+ document.documentElement.dataset.page=page;
  if(page==='compare'){
- root.innerHTML=titleMain('CDU 比較','規格表查閱日 2026.12.08　／　AI 分析 '+today.replaceAll('-','.')+'　／　不同工況不作效能排名')+'<div id="comparison"></div>';
+ root.innerHTML=titleMain('CDU 比較','<span class="specDates"><span>規格查閱 2026.12.08</span><span>AI 分析 '+today.replaceAll('-','.')+'</span><span>不同工況不作效能排名</span></span>')+'<div id="comparison"></div>';
  mountComparison($('#comparison'), note, esc)
  }else{
  root.innerHTML=page==='home'?home():page==='company'?company():page==='radar'?radar():archive();
@@ -228,23 +280,23 @@ function savedView(){
  show('我的收藏','<div id="savedList">'+(content||empty('點情報旁的書籤，即可加入收藏。'))+'</div><p class="muted">收藏與行動勾選僅存於此瀏覽器，依發布批次分開記錄。</p>')
 }
 async function copyRole(){
- const r=ED.roles[role];const t=['MGCooling 每日戰情　'+today+' '+hm(t0),'【'+roles[role][0]+'】'+r.headline,r.summary,'',...r.actions.map((s,i)=>(i+1)+'. '+s),'','公開資料分析，非公司正式聲明。'].join('\n');
+ const r=ED.roles[role];const t=['MGCooling 每日戰情　'+today+' '+hm(t0)+'（台北）','【'+roles[role][0]+'】'+r.headline,r.summary,'',...r.actions.map((s,i)=>(i+1)+'. '+s),'','公開資料分析，非公司正式聲明。'].join('\n');
  try{await navigator.clipboard.writeText(t);toast('已複製目前角色摘要與優先行動')}catch{show('選取後複製摘要','<textarea readonly rows="12">'+esc(t)+'</textarea>');$('#modal textarea').select()}
 }
 function routeClick(e){
  let el=e.target.closest('button');if(!el)return;let a=el.dataset;
- if(a.page)return go(a.page);
- if(a.role){role=a.role;topic='all';query='';limit=12;render();return}
+ if(a.page){go(a.page);$('#nav [aria-current]').focus({preventScroll:true});return}
+ if(a.role){role=a.role;topic='all';query='';limit=12;render();$('[data-role="'+role+'"]').focus({preventScroll:true});return}
  if(a.insight!=null){show('關鍵情報',insightDetail(Number(a.insight)));return}
  if(a.save)return toggleSave(a.save);
- if(a.days){days=Number(a.days);$('#trend').innerHTML=trend();return}
+ if(a.days){days=Number(a.days);$('#trend').innerHTML=trend();$('[data-days="'+days+'"]').focus({preventScroll:true});return}
  if(a.day)return go('archive',{day:a.day});
- if(a.topic){topic=a.topic;if(topic!=='all'&&!E.roles[role].includes(topic))role='all';query='';limit=12;render();return}
+ if(a.topic){topic=a.topic;if(topic!=='all'&&!E.roles[role].includes(topic))role='all';query='';limit=12;render();$('[data-topic="'+topic+'"]').focus({preventScroll:true});return}
  if(a.catnote)return show(cats[a.catnote],aiNote(ED.categories[a.catnote]));
  if(a.expand){const key=a.expand;const was=expanded.has(key);was?expanded.delete(key):expanded.add(key);archiveList();$('#group-'+key).scrollIntoView({block:'start'});return}
  if(a.watch){role='all';return go('radar',{q:a.watch})}
  switch(a.do){
- case 'roleRefs':show(roles[role][0]+' · 引用來源','<p class="muted">ChatGPT 分析於 '+hm(ED.analyzed_at)+'　／　資料收集於 '+hm(t0)+'</p>'+citations(ED.roles[role].sources));break;
+ case 'roleRefs':show(roles[role][0]+' · 引用來源','<p class="muted">ChatGPT 分析於 '+ymd(ED.analyzed_at)+' '+hm(ED.analyzed_at)+'　／　收錄於 '+today+' '+hm(t0)+'（台北）</p>'+citations(ED.roles[role].sources));break;
  case 'allInsights':show('關鍵情報 · '+roles[role][0],ED.insights.map((x,i)=>ED.roles[role].insight_titles.includes(x.title)?insightDetail(i):'').join(''));break;
  case 'close':modal.close();break;
  case 'watch':show('企業追蹤',note('watchlist')+'<p class="muted">以下為公開研究對象，並未確認與元鈦有客戶關係。</p>'+Object.entries(watchlists).map(([k,v])=>'<h4>'+esc(k)+'</h4><div class="topics">'+v.map(n=>'<button data-watch="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>').join(''));break;
@@ -269,14 +321,16 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!modal.open&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select')){e.preventDefault();searchView()}
  if(e.key==='Enter'&&e.target.id==='globalQuery'&&!e.isComposing){e.preventDefault();go('archive',{q:e.target.value})}
 });
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();$('#report-layout').focus()});
 window.addEventListener('popstate',e=>{
  if(modal.open)modal.close();
  const v=e.state;
  page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
  if(v&&v.page===page){({role,days,topic,query,period,cat,tag,limit,ordering}=v);expanded=new Set(v.expanded)}
- render();if(v)window.scrollTo(0,v.pos)
+ render();window.scrollTo(0,v?.pos||0)
 });
 
+if ('scrollRestoration' in history)history.scrollRestoration='manual';
 const previousPage = {
   'decision':'home', 'role-navigation':'home','spot':'company','source-directory':'company',
   'news-radar':'radar','topic-centers':'radar','topic-feed':'radar','company-watch':'radar',
@@ -294,11 +348,11 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.1　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
-  warning.textContent='目前顯示 '+today+' '+hm(t0)+' 的最近一期戰情，資料已超過 30 小時未更新。';
+  warning.textContent='資料已超過 30 小時未更新，最後收錄於 '+today+' '+hm(t0)+'（台北）。';
 }
 render();
 }
