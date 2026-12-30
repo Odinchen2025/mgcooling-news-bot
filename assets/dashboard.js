@@ -1,4 +1,4 @@
-/* MGCooling V3.0.2. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.7. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -38,6 +38,9 @@ if (!E || !window.mountComparison || ED?.status !== 'reviewed' || ED.publisher !
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=$('#app'), modal=$('#modal'), body=$('#modalBody');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const linePaths={
+ pauseWire:'M8 5v14M16 5v14',playWire:'M6 4l13 8-13 8Z',
+ sun:'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ moon:'M20 15A9.3 9.3 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z',
  compare:'M4 4h6v16H4zM14 4h6v16h-6zM5 9h4M15 14h4',
  company:'M3 21h18M5 21V4l10-2v19M15 9h4v12M8.5 7h.5m2.5 0h.5M8.5 11h.5m2.5 0h.5M8.5 15h.5m2.5 0h.5',
  radar:'M21.5 12a9.5 9.5 0 1 1-9.5-9.5M17.5 12a5.5 5.5 0 1 1-5.5-5.5M12 12l8-8M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2',
@@ -104,55 +107,589 @@ function note(k){
 function heading(text,icon){return '<h2>'+ico(icon,21)+esc(text)+'</h2>'}
 let toastTimer;
 function toast(s){const n=$('#notice');n.textContent=s;n.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('on'),2200)}
-function show(title,html){$('#modalTitle').textContent=title;body.innerHTML=html;if(!modal.open)modal.showModal();body.scrollTop=0}
+function show(title,html){clearPreview();$('#modalTitle').textContent=title;body.innerHTML=html;if(!modal.open)modal.showModal();body.scrollTop=0}
 modal.addEventListener('click',e=>{if(e.target!==modal)return;let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()});
 modal.addEventListener('close',()=>body.replaceChildren());
+function themeLabel(){
+ const light=document.documentElement.dataset.theme==='light';
+ const control=$('#theme');
+ control.setAttribute('aria-label',light?'切換深色模式':'切換淺色模式');
+ control.title=control.getAttribute('aria-label');
+ control.innerHTML=ico(light?'moon':'sun',20)+'<span>'+(light?'深色模式':'淺色模式')+'</span>';
+}
+
+try{if(localStorage.getItem('mgc-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
 function nav(){
+ themeLabel();
  $('#nav').innerHTML=Object.entries(pages).map(([id,label])=>'<button data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'>'+ico(({home:'home',radar:'radar',compare:'compare',archive:'db',company:'company'})[id],17)+label+'</button>').join('');
  $('#openSearch').innerHTML=ico('find')+'<span>搜尋情報</span><kbd>/</kbd>';
- $('#saved').innerHTML=ico('mark',20)+(bookmarks.size?'<b>'+bookmarks.size+'</b>':'');
+ $('#saved').innerHTML=ico('mark',20)+'<span>我的收藏</span>'+(bookmarks.size?'<b>'+bookmarks.size+'</b>':'');
  $('.modalHead button').innerHTML=ico('close',22)
 }
-function roleBox(){return '<div role="group" class="role" aria-label="角色視角">'+Object.entries(roles).map(([k,[n,ic]])=>'<button aria-pressed="'+(k===role)+'" data-role="'+k+'">'+ico(ic,16)+n+'</button>').join('')+'</div>'}
+const order=Object.keys(roles);
+const indexOfRole=k=>order.indexOf(k);
+const easeOut='cubic-bezier(.18,.76,.22,1)';
+const slides=new Set();
+let plateMove,inkMove;
+const moving=()=>!paused&&!reducedMotion?.matches&&typeof Element.prototype.animate==='function';
+function tabsMarkup(){
+ const ink=order.map(k=>'<span class="roleInk">'+ico(roles[k][1],21)+'<span>'+esc(roles[k][0])+'</span></span>').join('');
+ return '<div class="role" role="tablist" aria-label="戰情視角"><span class="rolePlate" aria-hidden="true"><span class="plateText">'+ink+'</span></span>'+order.map(k=>{
+   const [name,icon]=roles[k];
+   return '<button type="button" role="tab" id="tab-'+k+'" aria-controls="panel-'+k+'" aria-pressed="'+(k===role)+'" aria-selected="'+(k===role)+'" tabindex="'+(k===role?0:-1)+'" data-role="'+k+'">'+ico(icon,21)+'<span>'+esc(name)+'</span></button>';
+ }).join('')+'</div>';
+}
+function movePlate(key,animate){
+ const tabs=$('.role'),plate=$('.rolePlate'),tab=$('#tab-'+key);
+ if(!tabs||!plate||!tab)return;
+ const from=plate.getBoundingClientRect(),prev=getComputedStyle(plate).backgroundColor;
+ const target=tab.getBoundingClientRect(),box=tabs.getBoundingClientRect();
+ const overlay=plate.firstElementChild;
+ const pad=tabs.querySelector('button').getBoundingClientRect().left;
+ const last=tabs.lastElementChild.getBoundingClientRect().right;
+ const fromInk='translateX('+(pad-from.left)+'px)';
+ const toInk='translateX('+(pad-target.left)+'px)';
+ plateMove?.cancel();inkMove?.cancel();
+ overlay.style.width=(last-pad)+'px';
+ overlay.style.transform=toInk;
+ tabs.dataset.active=key;
+ root.dataset.view=key;
+ plate.style.width=target.width+'px';
+ plate.style.transform='translateX('+(target.left-box.left-tabs.clientLeft)+'px)';
+ if(!animate||!moving()||!from.width)return;
+ const slideOptions={duration:315,easing:'cubic-bezier(.23,.8,.24,1)'};
+ inkMove=overlay.animate([{transform:fromInk},{transform:toInk}],slideOptions);
+ plateMove=plate.animate([
+  {transform:'translateX('+(from.left-box.left-tabs.clientLeft)+'px)',width:from.width+'px',backgroundColor:prev},
+  {transform:plate.style.transform,width:plate.style.width,backgroundColor:getComputedStyle(plate).backgroundColor}
+ ],slideOptions);
+}
+function finishSlides(){
+ for(const a of slides)a.cancel();
+ slides.clear();
+ for(const n of root.querySelectorAll('[data-old-view]'))n.remove();
+ root.removeAttribute('data-crossing');
+}
+function animatePart(el,frames,options,after){
+ const a=el.animate(frames,options);
+ slides.add(a);
+ a.onfinish=()=>{
+    if(!slides.delete(a))return;
+    after?.();
+    a.cancel();
+    if(!slides.size)root.removeAttribute('data-crossing');
+ };
+}
+function briefMarkup(k){
+ const r=ED.roles[k];
+ return '<h2>'+headlineText(r.headline)+'</h2><p>'+esc(r.summary)+'</p>';
+}
+// Reserve only the tallest copy for the current width so the image and plot stay fixed.
+function measureCopy(){
+ const live=$('.leadCopy');
+ if(!live||!live.clientWidth)return;
+ const probe=document.createElement('div');
+ probe.inert=true;probe.setAttribute('aria-hidden','true');
+ probe.className='probeCopy';
+ probe.style.width=live.clientWidth+'px';
+ probe.innerHTML=order.map(k=>'<div>'+briefMarkup(k)+'</div>').join('');
+ live.parentElement.append(probe);
+ const height=Math.ceil(Math.max(...[...probe.children].map(c=>c.getBoundingClientRect().height)));
+ probe.remove();
+ live.style.minHeight=height+'px';
+}
+function activateTab(k,focus=true,offset=0){
+ if(!order.includes(k))return;
+ const btn=$('#tab-'+k);
+ if(!btn||page!=="home")return;
+ if(focus)btn.focus({preventScroll:true});
+ clearPreview();
+ if(k===role)return;
+ const interrupted=slides.size>0;
+ const dir=indexOfRole(k)>indexOfRole(role)?1:-1;
+ finishSlides();
+ const board=$('.board'),old=role;
+ const motion=moving();
+ const panels=['.leadCopy','.rows','.steps'];
+ const parts=panels.map(s=>board.querySelector(s));
+ const before=parts.map(n=>n.getBoundingClientRect());
+ const oldNodes=motion&&!interrupted?parts.map(n=>n.cloneNode(true)):[];
+ const prevHeader=$('.leadText').offsetHeight;
+ role=k;
+ const template=document.createElement('template');
+ template.innerHTML=home();
+ const pick=s=>template.content.querySelector(s);
+ const blank=$('#panel-'+role);
+ blank.id='panel-'+old;
+ blank.setAttribute('aria-labelledby','tab-'+old);
+ board.id='panel-'+role;
+ board.setAttribute('aria-labelledby','tab-'+role);
+ movePlate(k,true);
+ for(const t of $$('.role button')){
+    const on=t.dataset.role===role;
+    t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;
+ }
+ for(const s of ['.leadCopy','.roleLabel','.leadfoot','.rows','.steps','.insight .count']){
+    board.querySelector(s).replaceChildren(...pick(s).childNodes);
+ }
+ $('.latest .newsRows').replaceChildren(...pick('.latest .newsRows').childNodes);
+ taskCount();
+ wireSizer?.disconnect();wireVisibility?.disconnect();
+ $('.wire').replaceWith(pick('.wire'));
+ mountWire(false);
+ if(!motion)return;
+ root.dataset.crossing=dir===1?'next':'prev';
+ const duration=310,travel=innerWidth<741?65:116;
+ const stagger=dir>0?[0,27,52]:[0,52,27];
+ const after=parts.map(n=>n.getBoundingClientRect());
+ for(let i=0;i<parts.length;i++){
+    const el=parts[i],ghost=oldNodes[i],d=stagger[i],dist=Math.min(travel,after[i].width*.26);
+    if(ghost){
+    const container=el.parentElement;
+    const rect=container.getBoundingClientRect();
+    ghost.setAttribute('data-old-view','');ghost.inert=true;ghost.setAttribute('aria-hidden','true');
+    for(const node of [ghost,...ghost.querySelectorAll('*')]){
+       for(const attr of [...node.attributes])if(attr.name==='id'||attr.name.startsWith('data-')&&attr.name!=='data-old-view')node.removeAttribute(attr.name);
+    }
+    Object.assign(ghost.style,{position:'absolute',top:before[i].top-rect.top-container.clientTop+'px',left:before[i].left-rect.left-container.clientLeft+'px',width:before[i].width+'px',height:before[i].height+'px',margin:'0',pointerEvents:'none'});
+    container.append(ghost);
+    animatePart(ghost,[{opacity:1,transform:'translateX('+(i===0?offset:0)+'px)'},{opacity:0,transform:'translateX('+(-dir*dist*.61)+'px)'}],{duration:112,delay:d,easing:'cubic-bezier(.45,0,.8,.6)',fill:'both'},()=>ghost.remove());
+    }
+    animatePart(el,[{opacity:0,transform:'translateX('+(dir*dist*(interrupted ? .58 : 1))+'px)'},{opacity:1,transform:'translateX(0px)'}],{delay:interrupted?0:112+d,duration,easing:easeOut,fill:'both'});
+    if(i>0&&Math.abs(before[i].height-after[i].height)>1){
+      animatePart(el,[{height:before[i].height+'px'},{height:after[i].height+'px'}],{duration:365,easing:easeOut});
+    }
+ }
+ const foot=$('.leadfoot');
+ animatePart(foot,[{opacity:.3,transform:'translate('+dir*18+'px,'+(prevHeader-$('.leadText').offsetHeight)+'px)'},{opacity:1,transform:'none'}],{duration:330,easing:easeOut});
+ animatePart($('.wireView'),[{opacity:.2},{opacity:1}],{duration:310,easing:easeOut});
+}
+let panelSizer;
+function unmountHome(){
+ clearPreview();finishSlides();
+ plateMove?.cancel();inkMove?.cancel();
+ wireSizer?.disconnect();wireVisibility?.disconnect();panelSizer?.disconnect();
+ wireSizer=wireVisibility=panelSizer=plateMove=inkMove=null;
+ delete root.dataset.view;
+}
+function initRolePanel(){
+ const board=$('.board');
+ board.id='panel-'+role;board.setAttribute('role','tabpanel');board.setAttribute('aria-labelledby','tab-'+role);
+ root.dataset.view=role;
+ for(const k of order.filter(x=>x!==role)){
+    const panel=document.createElement('div');
+    panel.id='panel-'+k;panel.hidden=true;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+k);
+    root.append(panel);
+ }
+ const tabs=$('.role');
+ tabs.addEventListener('keydown',e=>{
+    const current=e.target.closest('[role="tab"]')?.dataset.role;
+    if(!current||e.ctrlKey||e.metaKey||e.altKey)return;
+    const i=indexOfRole(current),n=order.length;
+    const idx={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+    if(idx==null)return;
+    e.preventDefault();activateTab(order[idx]);
+ });
+ const refresh=()=>{
+   if(!board.isConnected)return;
+   finishSlides();movePlate(role,false);measureCopy();
+ };
+ refresh();
+ if(window.ResizeObserver){
+   const widths=new WeakMap();
+   panelSizer=new ResizeObserver(entries=>{
+     let resized=false;
+     for(const e of entries){
+       if(widths.get(e.target)!==e.contentRect.width)resized=true;
+       widths.set(e.target,e.contentRect.width);
+     }
+     if(resized)refresh();
+   });
+   panelSizer.observe(tabs);panelSizer.observe($('.leadCopy'));
+ }
+ document.fonts?.ready.then(refresh);
+ initSwipe();
+}
+// A swipe starts only on non-interactive copy. Let the browser own vertical pan and zoom.
+function initSwipe(){
+ const copy=$('.leadCopy');
+ let drag=null,restore;
+ function release(e,commit){
+   if(!drag||e.pointerId!==drag.id)return;
+   const state=drag;
+   drag=null;
+   const delta=e.clientX-state.x,vertical=e.clientY-state.y;
+   const next=indexOfRole(role)+(delta<0?1:-1);
+   const ok=commit&&state.locked&&Math.abs(delta)>Math.max(44,Math.min(86,copy.clientWidth*.15))&&Math.abs(delta)>Math.abs(vertical)*1.65&&order[next];
+   copy.style.transform='';
+   if(ok){
+     activateTab(order[next],false,state.offset);
+     if(document.activeElement?.matches('.role button'))$('#tab-'+role).focus({preventScroll:true});
+   }else if(state.offset&&moving()){
+     restore=copy.animate([{transform:'translateX('+state.offset+'px)'},{transform:'none'}],{duration:170,easing:easeOut});
+   }
+ }
+ copy.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='touch'||!e.isPrimary||e.target.closest('a,button,input'))return;
+   restore?.cancel();finishSlides();
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,offset:0,locked:false};
+ });
+ copy.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const x=e.clientX-drag.x,y=e.clientY-drag.y;
+   if(!drag.locked){
+      if(Math.max(Math.abs(x),Math.abs(y))<9)return;
+      if(Math.abs(x)<Math.abs(y)*1.65){drag=null;return}
+      drag.locked=true;
+      copy.setPointerCapture(e.pointerId);
+   }
+   if(moving()){
+      const hasNext=order[indexOfRole(role)+(x<0?1:-1)];
+      drag.offset=Math.sign(x)*Math.min(35,Math.abs(x)*(hasNext ? .36 : .1));
+      copy.style.transform='translateX('+drag.offset+'px)';
+   }
+ });
+ copy.addEventListener('pointerup',e=>release(e,true));
+ copy.addEventListener('pointercancel',e=>release(e,false));
+ copy.addEventListener('lostpointercapture',e=>{if(e.target===copy)release(e,false)});
+}
+function roleBox(){if(page==="home")return tabsMarkup();return '<div role="group" class="role" aria-label="角色視角">'+Object.entries(roles).map(([k,[n,ic]])=>'<button aria-pressed="'+(k===role)+'" data-role="'+k+'">'+ico(ic,16)+n+'</button>').join('')+'</div>'}
 function titleMain(title,sub='',switcher=false){return '<div class="title"><div class="hd"><h1>'+title+'</h1><span>'+sub+'</span></div>'+(switcher?roleBox():'')+'</div>'}
 function companyTicker(){
  const news=D.official_news[0];
  if(!news)return '<button class="ticker" data-page="company"><span>'+ico('meg',16)+'元鈦動態</span><b>查看元鈦公司資訊與公開認證</b>'+ico('right',14)+'</button>';
  return '<button class="ticker" data-page="company"><span>'+ico('meg',16)+'元鈦動態</span><time>'+ymd(news.published).replaceAll('-','.')+'</time><b>'+esc(news.title)+'</b><em>全部動態 '+ico('right',14)+'</em></button>'
 }
-function actionText(s){
- const cut='，';
- const parts=s.split(cut),first=parts[0].length;
- return parts.length===2 && first>=10 && first<=20 && parts[1].length>=6
-  ? esc(parts[0])+cut+'<br class="phrase">'+esc(parts[1]) : esc(s);
-}
 function headlineText(headline) {
  const text=headline.replace(/。$/,'');
- const clauses=text.split('，');
- if(clauses.length===2) clauses[0]+='，';
+ const separator=text.includes('，')?'，':'、';
+ const clauses=text.split(separator);
+ if(clauses.length===2) clauses[0]+=separator;
  const wide=s=>Array.from(s).reduce((n,ch)=>n+(ch.charCodeAt(0)<128 ? 0.55 : 1),0);
- if (clauses.length===2 && clauses.every(s=>wide(s)>=5 && wide(s)<=12.5)) {
+ if (clauses.length===2 && clauses.every(s=>wide(s)>=5 && wide(s)<=15.5)) {
   return clauses.map(s=>'<span class="clause">'+esc(s)+'</span>').join('');
  }
  return text.split('，').map(esc).join('，<wbr>');
 }
 
+function insightHeading(title){
+ const clauses=title.split('，');
+ if(clauses.length!==2 || clauses.some(s=>s.length<5 || s.length>19))return esc(title);
+ return '<span>'+esc(clauses[0])+'，</span><span>'+esc(clauses[1])+'</span>';
+}
+function briefTime(){
+ const analyzed=Date.parse(ED.analyzed_at);
+ const date=today.replaceAll('-','.')+' '+dayName;
+ const ai=Number.isFinite(analyzed)?'<span class="reviewClock">AI 分析 '+(ymd(analyzed)===today?'':md(analyzed)+' ')+hm(analyzed)+'</span>':'';
+ return '<span class="dateLabel">'+ico('cal',16)+date+'</span><span class="timestamp">資料收錄 '+hm(t0)+'</span>'+ai+'<span class="timeZone">台北時間</span>';
+}
+// Keep the moving headlines secondary to the stationary, fully readable list.
+const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let paused=!!reducedMotion?.matches;
+let wireSizer,wireVisibility;
+function setMotion(hold){
+ paused=hold;
+ if(hold){finishSlides();plateMove?.cancel();inkMove?.cancel()}
+ if(hold) $('.board[data-spread]')?.removeAttribute('data-spread');
+ document.documentElement.dataset.motion=hold?'paused':'running';
+ const btn=$('.wireControl');
+ if(!btn)return;
+ btn.title=hold?'播放跑馬燈與動態':'暫停跑馬燈與動態';
+ btn.setAttribute('aria-label',btn.title);
+ btn.innerHTML=ico(hold?'playWire':'pauseWire',17);
+}
+reducedMotion?.addEventListener?.('change',e=>{if(e.matches)setMotion(true)});
+document.addEventListener('visibilitychange',()=>{
+ document.documentElement.toggleAttribute('data-background',document.hidden)
+});
+function wireBar(rows){
+ if(!rows.length)return '';
+ const lines=rows.map(x=>'<span class="wireItem" data-story="'+x.i+'"><b class="wireDept '+x.role+'">'+
+  ({sales:'業務',ceo:'經營',engineering:'工程'}[x.role]||'綜合')+'</b>'+esc(x.title)+'</span>').join('');
+ return '<div class="wire" role="group" aria-label="本批焦點">'+
+ '<button class="wireName" data-do="wireList" title="展開本批焦點" aria-label="展開本批焦點"><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i>本批焦點</button>'+
+ '<button class="wireView" data-do="wireRead" aria-label="查看此角色的完整焦點和查證來源"><span class="wireTrack" aria-hidden="true"><span class="wireCycle">'+lines+'</span></span></button>'+
+ '<button type="button" class="wireControl" data-do="wireToggle" aria-label="暫停跑馬燈與動態"></button></div>';
+}
+function mountWire(first=true){
+ if(first)mountPanels();
+ setMotion(paused);
+ const view=$('.wireView');
+ if(!view)return;
+ const track=view.firstElementChild, cycle=track.firstElementChild;
+ // Complete copies provide gapless wrap even on wide screens or with short titles.
+ const fit=()=>{
+   const width=cycle.getBoundingClientRect().width, lane=view.clientWidth;
+   if(!(width>0&&lane>0))return;
+   const copies=Math.min(30,Math.ceil(lane/width)+1);
+   while(track.childElementCount<copies)track.append(cycle.cloneNode(true));
+   while(track.childElementCount>copies)track.lastElementChild.remove();
+   track.style.setProperty('--travel',-width+'px');
+   track.style.setProperty('--cycle',width/(lane<500?30:42)+'s');
+ };
+ if(window.ResizeObserver){
+   wireSizer=new ResizeObserver(fit);
+   wireSizer.observe(view);wireSizer.observe(cycle)
+ }else fit();
+ if(window.IntersectionObserver){
+   wireVisibility=new IntersectionObserver(entries=>{
+     for(const entry of entries)entry.target.toggleAttribute('data-away',!entry.isIntersecting);
+   });
+   wireVisibility.observe(view.closest('.lead'));
+ }
+}
+function coolingMark(){
+ return '<button class="loopInfo" type="button" data-do="circuit" aria-label="查看 CDU 二次側循環圖例"><svg class="coolMark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none">'+
+  '<g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">'+
+  '<path stroke="#ff958a" d="M3.4 9a9.1 9.1 0 0 1 16.95-.72M20.6 4.2l-.12 4.52-4.3-1.19"/>'+
+  '<path stroke="#66ceff" d="M20.6 15a9.1 9.1 0 0 1-16.95.72M3.4 19.8l.12-4.52 4.3 1.19"/></g>'+
+  '<path fill="#bcefff" d="M12 7.35C11.15 8.8 8.92 11.48 8.92 13.1a3.08 3.08 0 1 0 6.16 0C15.08 11.48 12.85 8.8 12 7.35Z"/></svg></button>';
+}
+function flowKey(){
+ return '<div class="flowKey"><div><b>供液</b>CDU <span>→</span> 冷板</div><div><b>回液</b>冷板 <span>→</span> CDU</div></div>';
+}
+// Suggestions remain separate from the reviewed report and add no completion records.
+function stepGuide(i){
+ const action=ED.roles[role].actions[i]||'';
+ const hints=[
+  [/同源|首次收錄|轉載/,'整理事件時間線','分欄記錄發生日、首發日與收錄日。','以原始公告合併轉載，保留來源連結。'],
+  [/驗收負責|責任界面|權責/,'釐清驗收分工','逐項列出系統邊界、量測位置與判定依據。','核對每個界面的執行人、簽核人和待確認事項。'],
+  [/對外簡報|原始證據|對外主張/,'核對對外說法','逐條比對原廠資料、適用機型和發表日期。','將測試、訂單和出貨分開標示，移除無法追溯的數字。'],
+  [/保固|聯合投標/,'比較保固責任','分列單機與整站的設備範圍、維護期間和除外條款。','用相同服務年限試算備品、交通與人力成本。'],
+  [/服務人力|跨區支援/,'估算服務負荷','依站點列交期、進場週數及所需工種。','標記同時進場的尖峰週次，列出缺口和跨區支援費用。'],
+  [/新增資源|決策條件/,'確認資源投入時點','確認客戶計畫、採購範圍與預定決策日。','列出尚缺的書面依據和下次檢視日期。'],
+  [/標包|採購人/,'拆分採購範圍','按標包記錄設備、發包方及採購窗口。','逐項確認由誰負責整合測試、簽收與保固。'],
+  [/選型|進水溫度/,'備齊選型條件','確認一次側進水溫度範圍、可用流量及二次側末端壓差。','核對冷卻液和滿載工況，列出尚缺的選型資料。'],
+  [/通路|出口目的地/,'追蹤通路進度','分開記錄生產地、出貨目的地與最終案場。','核對案名和首批交付窗口，未確認的需求另列追蹤。'],
+  [/失去一泵|停泵|備援切換/,'比對切換前後的壓差','固定液種、熱載與量測位置，記下切換前穩態值。','對齊泵浦狀態和壓差時間軸，標出最低值與恢復時間。'],
+  [/接液件|浸泡|硬度/,'建立材料對照紀錄','配對試片批號與未浸泡對照組，註明液種、溫度和時數。','並列試驗前後硬度、尺寸與變化量，依適用圖面判讀。'],
+  [/漏液|閥位|BMS/,'核對告警和隔離時序','對齊偵測、控制器及 BMS 的時間戳記。','比對告警時間、實際閥位回授與鄰區流量變化。']
+ ];
+ const match=hints.find(h=>h[0].test(action));
+ const [name,a,b]=match?match.slice(1):['追蹤行動進度','記下責任窗口、所需資料和預定完成日。','確認交付內容，保留佐證與尚待釐清的問題。'];
+ return '<h3>'+esc(name)+'</h3><ol class="stepList"><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><small class="muted">依行動文字提供的通用提示，請按實際條件確認。</small>';
+}
+function showStep(i){
+ if(!ED.roles[role].actions[i])return;
+ show('行動建議 · '+roles[role][0]+' '+(i+1),'<section class="stepSheet"><p>'+esc(ED.roles[role].actions[i])+'</p>'+stepGuide(i)+'</section>');
+}
+const fly=document.createElement('aside');
+fly.id='previewFly';fly.hidden=true;
+fly.setAttribute('role','region');fly.setAttribute('aria-label','快速預覽');
+document.body.append(fly);
+const pickSelector='.loopInfo,.role button,.ins[data-insight],.stepRow,.wireItem,.barCol,.todayNum,.latestNum,.board:not(.companyBoard)>.card,[data-do="roleRefs"]';
+let activePeek=null,openWait,closeWait,pendingPeek=null,peekFocus=null;
+const leadIn=(title,side='')=>'<div class="peekTop"><strong>'+esc(title)+'</strong><small>'+esc(side)+'</small></div>';
+const peekLine=(s,k='')=>s?'<p>'+(k?'<b>'+esc(k)+'</b>':'')+esc(s)+'</p>':'';
+const peekAction=(s,which='open',v='')=>'<button type="button" class="peekLink" data-peek="'+esc(which)+'" data-value="'+esc(v)+'">'+esc(s)+ico('right',15)+'</button>';
+const peekRows=(entries,which)=>'<div class="peekRows">'+entries.map(([id,name])=>peekAction(name,which,id)).join('')+'</div>';
+const peekNames=arr=>Array.from(new Set((arr||[]).map(s=>s.name.split(/[｜|]/)[0]))).slice(0,3).join('、');
+function peekInsight(i){
+ const x=ED.insights[i];
+ if(!x)return '';
+ const names=peekNames(x.sources);
+ return leadIn(({sales:'業務',ceo:'經營',engineering:'工程'}[x.role]||'綜合')+'情報',x.sources.length+' 個來源')+
+   peekLine(x.fact,'事實')+peekLine(x.action,'下一步')+'<div class="peekFoot"><small>'+esc(names)+'</small>'+peekAction('看完整情報','insight',i)+'</div>';
+}
+function previewCounts(key){
+ const counts=new Map();
+ for(const x of raw){
+   if(key==='batch'?Date.parse(x.first_seen)!==t0:ymd(x.first_seen)!==key)continue;
+   const name=cats[x.category];
+   counts.set(name,(counts.get(name)||0)+1);
+ }
+ return [...counts].sort((a,b)=>b[1]-a[1]);
+}
+function previewContent(el){
+ const a=el.dataset;
+ if(a.do==='circuit')return leadIn('CDU 二次側循環','流向示意')+flowKey();
+ if(a.insight!=null||a.story!=null)return peekInsight(Number(a.insight??a.story));
+ if(a.stepRow!=null){
+   const i=Number(a.stepRow);
+   return leadIn('執行建議 · '+roles[role][0],(tasks.has(role+i)?'已完成':'待辦')+'　0'+(i+1))+
+    stepGuide(i)+peekAction('查看行動','step',i);
+ }
+ if(a.day||el.id==='trend'){
+   const key=a.day||today, groups=previewCounts(key),n=groups.reduce((s,x)=>s+x[1],0);
+   return leadIn(key==='batch'?'本批新增':key.slice(5).replace('-','/')+' 首次收錄',total(n)+' 則')+
+    (n?'<div class="peekBars">'+groups.slice(0,4).map(([c,num])=>'<div><span>'+esc(c)+'</span><i><s style="width:'+num/groups[0][1]*100+'%"></s></i><b>'+total(num)+'</b></div>').join('')+'</div>':peekLine('當日沒有首次收錄的新聞。'))+
+    peekAction('查看收錄明細',a.day?'open':'day',key);
+ }
+ if(a.role){
+   const r=ED.roles[a.role];
+   return leadIn(roles[a.role][0]+'視角',r.insight_titles.length+' 則情報')+'<h3>'+esc(r.headline)+'</h3>'+peekLine(r.actions[0],'優先行動')+peekAction('查看'+roles[a.role][0]+'摘要');
+ }
+ if(a.do==='roleRefs')return leadIn(roles[role][0]+' · 引用來源',ED.roles[role].sources.length+' 個')+'<ul>'+ED.roles[role].sources.slice(0,3).map(s=>'<li>'+esc(s.name)+'</li>').join('')+'</ul>'+peekAction('查看來源');
+ if(el.matches('.insight')){
+   return leadIn('情報快覽','查證重點')+peekRows(ED.insights.map((x,i)=>[i,x]).filter(([,x])=>ED.roles[role].insight_titles.includes(x.title)).map(([i,x])=>[i,x.fact.split('。')[0]]),'insight');
+ }
+ if(el.matches('.actions')){
+   const todo=ED.roles[role].actions.map((s,i)=>[i,s]).filter(([i])=>!tasks.has(role+i));
+   return leadIn('待辦清單',todo.length+' 項未完成')+(todo.length?peekRows(todo,'step'):peekLine('此角色的三項行動均已勾選。'));
+ }
+ return '';
+}
+function placePreview(el){
+ const box=el.getBoundingClientRect(), w=fly.offsetWidth,h=fly.offsetHeight;
+ const border=12, gap=7, clamp=(v,cap)=>Math.max(border,Math.min(v,cap-border));
+ const side=el.matches('.loopInfo,.ins,.stepRow,.mgp-card,#nav button,[data-batch-cat],.newsTitle');
+ const rect=el.matches('.board>.card')?(el.querySelector('.sectionHd')||el).getBoundingClientRect():box;
+ const line=el.closest('.board>.card,.mgp-card')?.getBoundingClientRect()||rect;
+ let x,y;
+ if(side&&(line.right+w+gap<=innerWidth-border||line.left-w-gap>=border)){
+    x=line.right+w+gap<=innerWidth-border?line.right+gap:line.left-w-gap;
+    y=(rect.top+rect.bottom-h)/2;
+ }else{
+    x=(rect.left+rect.right-w)/2;
+    const above=rect.top-gap,below=innerHeight-rect.bottom-gap;
+    y=(below>=h+border||below>above)?rect.bottom+gap:above-h;
+ }
+ fly.style.left=Math.round(clamp(x,innerWidth-w))+'px';
+ fly.style.top=Math.round(clamp(y,innerHeight-h))+'px';
+}
+function clearPreview(){
+ clearTimeout(openWait);clearTimeout(closeWait);pendingPeek=null;
+ activePeek?.removeAttribute('data-peeking');
+ if(peekFocus?.getAttribute('aria-describedby')==='previewFly')peekFocus.removeAttribute('aria-describedby');
+ activePeek=peekFocus=null;
+ fly.hidden=true;fly.replaceChildren();
+}
+function queuePeek(el,keyboard=false){
+ clearTimeout(closeWait);
+ if(activePeek===el||fly.contains(el)){clearTimeout(openWait);pendingPeek=null;return}
+ if(pendingPeek===el)return;
+ clearTimeout(openWait);pendingPeek=null;
+ if(!el||modal.open||innerWidth<741){clearPreview();return}
+ pendingPeek=el;
+ openWait=setTimeout(()=>{
+   clearPreview();
+   if(!el.isConnected||modal.open||(!keyboard&&!el.matches(':hover'))||(keyboard&&!el.contains(document.activeElement)))return;
+   const content=previewContent(el);
+   if(!content)return;
+   activePeek=el;
+   el.setAttribute('data-peeking','');
+   if(keyboard){
+     peekFocus=document.activeElement;
+     if(!peekFocus.hasAttribute('aria-describedby'))peekFocus.setAttribute('aria-describedby','previewFly')
+   }
+   fly.innerHTML=content;fly.hidden=false;fly.scrollTop=0;placePreview(el);
+ },keyboard?340:activePeek?300:260)
+}
+function dropSoon(){
+ clearTimeout(openWait);pendingPeek=null;clearTimeout(closeWait);
+ closeWait=setTimeout(()=>{if(!fly.matches(':hover')&&!fly.contains(document.activeElement))clearPreview()},220);
+}
+function peekTarget(el){
+ if(page!=='home')return null;
+ if(!el?.closest||el.closest('.save,.wireControl,.mgp-pick,.mgp-detail[open],.seg,.txtbtn:not([data-catnote]),#taskCount,dialog'))return null;
+ return el.closest(pickSelector);
+}
+// Dismissing a keyboard or pointer preview must not reveal the item underneath it.
+let lastMouse, dismissedAt;
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return;
+ lastMouse={x:e.clientX,y:e.clientY};
+ if(dismissedAt&&(e.clientX!==dismissedAt.x||e.clientY!==dismissedAt.y))dismissedAt=null;
+},{passive:true});
+modal.addEventListener('close',()=>{dismissedAt=lastMouse;clearPreview()});
+document.addEventListener('pointerover',e=>{
+ if(dismissedAt&&e.clientX===dismissedAt.x&&e.clientY===dismissedAt.y)return;
+ if(e.pointerType!=='mouse'||!window.matchMedia?.('(hover:hover) and (pointer:fine)').matches)return;
+ if(fly.contains(e.target)){clearTimeout(openWait);pendingPeek=null;clearTimeout(closeWait);return}
+ const node=peekTarget(e.target);
+ if(node)queuePeek(node);else dropSoon();
+});
+document.addEventListener('pointerout',e=>{
+ if(e.pointerType!=='mouse')return;
+ const next=e.relatedTarget;
+ if(next&&(fly.contains(next)||activePeek?.contains(next)||pendingPeek?.contains(next)))return;
+ if(activePeek||pendingPeek)dropSoon();
+});
+document.addEventListener('focusin',e=>{
+ if(fly.contains(e.target)){clearTimeout(openWait);pendingPeek=null;clearTimeout(closeWait);return}
+ if(e.target.matches(':focus-visible'))queuePeek(peekTarget(e.target),true);
+});
+document.addEventListener('focusout',e=>{
+ if(e.relatedTarget&&fly.contains(e.relatedTarget))return;
+ if(fly.contains(e.target)||activePeek?.contains(e.target)||pendingPeek?.contains(e.target))dropSoon()
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')dismissedAt=lastMouse;
+ if(e.key==='Escape'&&(activePeek||pendingPeek)){
+    const back=fly.contains(document.activeElement)?peekFocus:null;
+    if(back)back.focus({preventScroll:true});clearPreview();
+ }else if(e.key==='ArrowDown'&&activePeek&&peekFocus===document.activeElement){
+    const first=fly.querySelector('button');
+    if(first){e.preventDefault();first.focus({preventScroll:true})}
+ }
+});
+document.addEventListener('click',e=>{dismissedAt=lastMouse;if(!fly.contains(e.target))clearPreview()},true);
+window.addEventListener('resize',clearPreview);
+window.addEventListener('blur',clearPreview);
+document.addEventListener('scroll',e=>{
+ if(!fly.contains(e.target))clearPreview();
+},true);
+fly.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-peek]'),el=activePeek;
+ if(!btn||!el)return;
+ const {peek,value}=btn.dataset,context=peekFocus||el.closest('button')||el.querySelector('button');
+ if(context?.isConnected)context.focus({preventScroll:true});
+ clearPreview();
+ if(peek==='insight')show('關鍵情報',insightDetail(Number(value)));
+ else if(peek==='step')showStep(Number(value));
+ else if(peek==='day')$('.todayNum').click();
+ else el.click();
+});
+// Use a short dwell time to ignore pointer travel between cards. Never move a day,
+// toggle or bookmark away from a pointer that landed directly on that control.
+function mountPanels(){
+ const grid=$('.board:not(.companyBoard)');
+ if(!grid||!window.matchMedia)return;
+ const fine=window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:741px) and (prefers-reduced-motion:no-preference)');
+ const parts=['insight','actions','trend'];
+ let timer,waiting;
+ const clear=()=>{clearTimeout(timer);waiting=null};
+ const reset=()=>{clear();grid.removeAttribute('data-spread')};
+ grid.addEventListener('pointerleave',reset);
+ grid.addEventListener('pointercancel',reset);
+ grid.addEventListener('pointerdown',clear);
+ grid.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))reset()});
+ grid.addEventListener('pointerover',e=>{
+   if(e.pointerType!=='mouse'||paused||!fine.matches){reset();return}
+   const card=e.target.closest('.card'), key=card&&parts.find(k=>card.classList.contains(k));
+   if(!key){
+     if(e.target===grid){clear();timer=setTimeout(reset,135)}
+     else reset();
+     return
+   }
+   if(e.target.closest('.save,.txtbtn,.seg,.plot,.latestNum,.todayNum,.steps span,input')){clear();return}
+   if(waiting===key||grid.dataset.spread===key){if(grid.dataset.spread===key)clear();return}
+   clear();waiting=key;
+   timer=setTimeout(()=>{
+     if(grid.isConnected&&!paused&&fine.matches&&card.matches(':hover')&&!modal.open)grid.dataset.spread=key;
+     waiting=null;
+   },85)
+ });
+}
 function home(){
  const brief=ED.roles[role], actions=brief.actions;
  const sel=ED.insights.map((x,i)=>({...x,i})).filter(x=>brief.insight_titles.includes(x.title));
- const title=headlineText(brief.headline);
- const rows=sel.map(x=>'<article class="insrow"><button class="ins" data-insight="'+x.i+'"><span class="pill '+x.role+'">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'</span><b>'+esc(x.title)+'</b><small>'+ico('source',13)+x.sources.length+' 來源</small>'+ico('right',16)+'</button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
- return companyTicker()+titleMain('每日戰情','<span class="dateLabel">'+ico('cal',16)+today.replaceAll('-','.')+' '+dayName+'</span><span class="timestamp">'+hm(t0)+' 更新<span class="zone">（台北）</span></span>',true)+
- '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+ico('star',20)+'AI 決策摘要<span class="roleLabel">'+roles[role][0]+'</span></div><h2>'+title+'</h2><p>'+esc(brief.summary)+'</p></div>'+
- '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',15)+'複製摘要</button></div></section>'+
- '<section class="card actions"><div class="sectionHd">'+heading('優先行動','checklist')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+actionText(x)+'</p></label>').join('')+'</div></section>'+
+
+ const rows=sel.map((x,index)=>'<article class="insrow"><button class="ins" data-insight="'+x.i+'">'+
+  '<span class="insNo" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span>'+
+  '<span class="insMeta"><span class="pill '+x.role+'">'+({ceo:'經營',sales:'業務',engineering:'工程'}[x.role]||'綜合')+'</span><small>'+ico('source',13)+x.sources.length+' 來源</small></span>'+
+  '<b>'+insightHeading(x.title)+'</b></button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
+ return companyTicker()+titleMain('每日戰情',briefTime(),true)+
+ '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+coolingMark()+'AI 決策摘要<span class="roleLabel">'+roles[role][0]+'</span></div><div class="leadCopy">'+briefMarkup(role)+'</div></div>'+
+ '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',16)+'複製摘要</button></div><span class="photoCaption">液冷快接示意圖</span>'+wireBar(sel)+'</section>'+
  '<section class="card insight"><div class="sectionHd">'+heading('關鍵情報','layers')+'<span class="count">'+sel.length+'</span><button class="txtbtn push" data-do="allInsights">閱讀全部 '+ico('arrow',16)+'</button></div><div class="rows">'+rows+'</div></section>'+
+ '<section class="card actions"><div class="sectionHd">'+heading('優先行動','checklist')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<div class="stepRow" data-step-row="'+i+'"><label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+esc(x)+'</p></label><button class="stepInfo" data-step="'+i+'" aria-label="查看第 '+(i+1)+' 項行動建議">'+ico('right',15)+'</button></div>').join('')+'</div></section>'+
  '<section class="card trend" id="trend">'+trend()+'</section></div>'+
  '<section class="card latest"><div class="sectionHd">'+heading('新聞雷達','radar')+'<span class="muted">近 72 小時<span class="method"> · 標題關聯排序</span></span><button class="txtbtn push" data-page="radar">查看全部 '+ico('arrow',16)+'</button></div><div class="newsRows">'+ (scope().filter(x=>x.score>=60&&t0-Date.parse(x.published)<=72*3600000).slice(0,3).map(x=>newsRow(x,true)).join('')||empty('近 72 小時沒有符合此角色的高關聯新聞')) +'</div></section>'
 }
 function taskCount(){
  const n=$('#taskCount');if(!n)return;
- const done=$$('.tick:checked').length;
+ const done=$$('.steps:not([data-old-view]) .tick:checked').length;
  n.innerHTML='<span class="progressSteps" aria-hidden="true">'+[0,1,2].map(i=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')+'</span>'+done+' / 3 已完成';
  n.setAttribute('aria-live','polite');
 }
@@ -183,7 +720,7 @@ function trend(){
  }
  // At two weeks, pair the full trend with a keyboard-accessible two-row date index.
  const area='<svg aria-hidden="true" viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="series" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#317dff" stop-opacity=".24"/><stop offset="1" stop-color="#317dff" stop-opacity=".015"/></linearGradient></defs>'+
- '<path fill="url(#series)" d="'+line+' L600 150H0Z"/><path fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke" d="'+line+'"/></svg>';
+ '<path fill="url(#series)" d="'+line+' L600 150H0Z"/><path class="trendLine" pathLength="1" fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke" d="'+line+'"/></svg>';
  return '<div class="sectionHd">'+heading('收錄趨勢','wave')+'<div class="seg push">'+[7,14].map(d=>'<button data-days="'+d+'" aria-pressed="'+(days===d)+'">'+d+' 日</button>').join('')+'</div></div>'+
  '<div class="trendTop"><button class="todayNum" data-day="'+today+'"><b>'+now+'</b>則<span>'+(ymd(Date.now())===today?'今日收錄':md(t0)+' 收錄')+'</span></button><button class="latestNum" data-day="batch">本批 +'+D.new_count+ico('right',14)+'</button></div>'+
  '<div class="plot n'+days+'" style="--step:'+100/(days-1)+'%">'+area+
@@ -251,14 +788,15 @@ function company(){
 }
 function updateResults(){if(page==='archive')archiveList();else if(page==='radar')radarList()}
 function render(){
- nav();
+ unmountHome();nav();
  document.documentElement.dataset.page=page;
  if(page==='compare'){
  root.innerHTML=titleMain('CDU 比較','<span class="specDates"><span>規格查閱 2026.12.08</span><span>AI 分析 '+today.replaceAll('-','.')+'</span><span>不同工況不作效能排名</span></span>')+'<div id="comparison"></div>';
  mountComparison($('#comparison'), note, esc)
  }else{
  root.innerHTML=page==='home'?home():page==='company'?company():page==='radar'?radar():archive();
- updateResults();taskCount()
+ updateResults();taskCount();
+ if(page==="home"){mountWire();initRolePanel()}
  }
 }
 function remember(){
@@ -289,6 +827,22 @@ async function copyRole(){
 function routeClick(e){
  let el=e.target.closest('button');if(!el)return;let a=el.dataset;
  if(a.page){go(a.page);$('#nav [aria-current]').focus({preventScroll:true});return}
+ if(a.do==='circuit'){show('CDU 二次側循環 · 流向示意',flowKey());return}
+ if(a.step!=null){showStep(Number(a.step));return}
+ if(a.do==='wireToggle'){setMotion(!paused);return}
+ if(a.do==='wireRead'||a.do==='wireList'){
+   const id=e.detail?e.target.closest('[data-story]')?.dataset.story:null;
+   if(id!=null && ED.insights[Number(id)])show('關鍵情報',insightDetail(Number(id)));
+   else show('本批焦點 · '+roles[role][0],ED.insights.map((x,i)=>ED.roles[role].insight_titles.includes(x.title)?insightDetail(i):'').join(''));
+   return
+ }
+ if(a.do==='theme'){
+   const html=document.documentElement;
+   html.dataset.theme=html.dataset.theme==='light'?'dark':'light';
+   try{localStorage.setItem('mgc-theme',html.dataset.theme)}catch{}
+   themeLabel();return
+ }
+ if(a.role&&page==='home'){activateTab(a.role);return}
  if(a.role){role=a.role;topic='all';query='';limit=12;render();$('[data-role="'+role+'"]').focus({preventScroll:true});return}
  if(a.insight!=null){show('關鍵情報',insightDetail(Number(a.insight)));return}
  if(a.save)return toggleSave(a.save);
@@ -351,7 +905,7 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0.2　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.7　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
