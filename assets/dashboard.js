@@ -1,4 +1,4 @@
-/* MGCooling V3.0.10. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.11. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -267,6 +267,7 @@ function activateTab(k,focus=true,offset=0){
 }
 let panelSizer;
 function unmountHome(){
+ distribution?.close();distribution=null;
  clearPreview();finishSlides();
  plateMove?.cancel();inkMove?.cancel();
  wireSizer?.disconnect();wireVisibility?.disconnect();panelSizer?.disconnect();
@@ -391,6 +392,7 @@ let wireSizer,wireVisibility;
 let stopScrollMotion=()=>{};
 function setMotion(hold){
  paused=hold;
+ distribution?.measure();
  if(hold)stopScrollMotion();
  if(hold){finishSlides();plateMove?.cancel();inkMove?.cancel()}
  if(hold) $('.board[data-spread]')?.removeAttribute('data-spread');
@@ -798,6 +800,208 @@ function mountPanels(){
    },85)
  });
 }
+// One point is one record, with the same identity in all three views.
+// Daily totals are based on first_seen in Taipei, not the publication date.
+let distribution;
+function mountDistribution(){
+ if(!window.CanvasRenderingContext2D)return;
+ const day=raw.filter(x=>ymd(x.first_seen)===today);
+ const batch=day.filter(x=>Date.parse(x.first_seen)===t0);
+ if(!batch.length||batch.length!==D.new_count||day.length>720)return;
+ const groups=D.categories.map(c=>({...c,items:batch.filter(x=>x.category===c.id)}))
+   .filter(c=>c.items.length).sort((a,b)=>b.items.length-a.items.length);
+ if(groups.reduce((s,c)=>s+c.items.length,0)!==batch.length)return;
+ const rank=new Map();
+ groups.forEach(({items},i)=>items.forEach((x,j)=>rank.set(x,[i,j])));
+ const prior=day.filter(x=>!rank.has(x));
+ const points=[...batch,...prior].map((x,i)=>({row:rank.get(x),i,lag:(i*37%101)/101}));
+ const pct=Number((100*batch.length/day.length).toFixed(1));
+ const text=[
+   ['全日收錄','每點是一則報導。這一批占全日多少？'],
+   ['本批新增','本批占全日 '+pct+'%。'+(prior.length?'外圈 '+prior.length+' 則較早收錄。':'這批涵蓋當天所有收錄。')],
+   ['分類分布','本批 '+batch.length+' 則分布在 '+groups.length+' 個分類。點選分類查看報導。']
+ ];
+ const el=document.createElement('section');
+ el.id='distribution';el.setAttribute('aria-label','全站收錄分布');
+ el.innerHTML='<div class="distPin">'+
+   '<div class="distHead"><h2>'+ico('chart',20)+'收錄分布</h2><time>'+md(t0)+' · '+hm(t0)+'</time>'+
+   '<button class="distSkip">跳至新聞 '+ico('down',15)+'</button></div>'+
+   '<div class="distSteps" role="group" aria-label="選擇收錄範圍">'+
+   text.map(([label],k)=>'<button data-stage="'+k+'">'+label+'</button>').join('')+'</div>'+
+   '<div class="distVisual"><canvas aria-hidden="true"></canvas>'+
+   '<div class="distValue" aria-hidden="true"><b></b><span></span></div>'+
+   '<div class="distBreakdown">'+groups.map(c=>
+     '<button data-breakdown="'+c.id+'"><span>'+esc(c.name)+'</span><i></i><b>'+c.items.length+'</b>'+ico('right',14)+'</button>').join('')+'</div></div>'+
+   '<div class="distFoot"><p></p><button class="distOpen"></button></div>'+
+   '<div class="distTrack" aria-hidden="true"><i></i></div></div>';
+ const canvas=el.querySelector('canvas'), ctx=canvas.getContext?.('2d');
+ if(!ctx)return;
+ const one=s=>el.querySelector(s), pin=one('.distPin'),readout=one('.distValue');
+ const buttons=[...el.querySelectorAll('[data-stage]')],list=one('.distBreakdown');
+ const steps=one('.distTrack i'), latest=$('.latest');
+ latest.before(el);
+ el.style.setProperty('--dist-rows',groups.length);
+ const clamp=t=>Math.min(1,Math.max(0,t));
+ const ease=t=>(t=clamp(t),t*t*(3-2*t));
+ const tau=2*Math.PI, max=groups[0].items.length;
+ let width,height,ratio,start,travel,lanes=[],state=-1,frame=0,last=0,manual=0;
+ let light=false, goal=0, touched=0, tick=0;
+ function measure(){
+   const r=canvas.getBoundingClientRect();
+   width=r.width;height=r.height;
+   if(!width||!height)return;
+   ratio=Math.min(2,window.devicePixelRatio||1);
+   canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+   ctx.setTransform(ratio,0,0,ratio,0,0);
+   lanes=[...list.querySelectorAll('i')].map(n=>{
+     const box=n.getBoundingClientRect();
+     return {x:box.left-r.left,y:box.top-r.top+box.height/2,w:box.width};
+   });
+   light=document.documentElement.dataset.theme==='light';
+   const mobile=innerWidth<=870;
+   const head=mobile?$('#top').offsetHeight:0,dock=mobile?$('#nav').offsetHeight:0;
+   const free=innerHeight-head-dock-pin.offsetHeight;
+   // The browser toolbar may collapse during a drag. Do not rescale the story
+   // in response to each transient change of the phone's visual viewport.
+   const rolling=!paused&&!reducedMotion?.matches&&free>=12&&groups.length<=9;
+   if(rolling)el.setAttribute('data-roll','');else el.removeAttribute('data-roll');
+   start=head+Math.max(6,Math.floor(free/2));
+   pin.style.top=start+'px';
+   travel=rolling?Math.max(0,el.offsetHeight-pin.offsetHeight):0;
+   if(!mobile&&travel){
+     const available=document.documentElement.scrollHeight-innerHeight;
+     const origin=scrollY+el.getBoundingClientRect().top-start;
+     // A tall desktop may reach the page footer before the nominal last step.
+     travel=Math.max(0,Math.min(travel,available-origin));
+   }
+   cancelAnimationFrame(frame);frame=0;
+   goal=position();last=Math.round(goal);draw(last);
+ }
+ function describe(k){
+   if(state===k)return;
+   state=k;manual=k;
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
+   one('.distFoot p').replaceChildren(...text[k][1].split(/(?<=[。])/).map(sentence=>{
+     const span=document.createElement('span');span.textContent=sentence;return span;
+   }));
+   one('.distOpen').textContent=k?'查看本批 →':'查看全日 →';
+   readout.querySelector('b').innerHTML=(k?batch.length:day.length)+'<small>則</small>';
+   readout.querySelector('span').textContent=text[k?1:0][0];
+   list.inert=k!==2;
+   list.setAttribute('aria-hidden',String(k!==2));
+ }
+ function draw(t){
+   const a=ease((t-.13)/.70), b=ease((t-1.13)/.72);
+   const k=t<.5?0:t<1.65?1:2;
+   describe(k);
+   const fade=Math.abs(2*a-1)*(1-ease((t-1.13)/.29));
+   readout.style.opacity=fade;
+   readout.style.transform='scale('+(1-.11*(1-fade))+')';
+   list.style.opacity=ease((t-1.60)/.21);
+   list.style.visibility=t>1.6?'visible':'hidden';
+   steps.style.transform='scaleX('+((1+t)/3)+')';
+   ctx.clearRect(0,0,width,height);
+   const cx=width/2,cy=height/2,r=Math.min(cx,cy)-15;
+   const teal=light?'#008178':'#4ef0d6',blue=light?'#2763cc':'#77baff';
+   const colors=[teal,blue,light?'#985304':'#ffbd6a',light?'#6d4bc6':'#bca7ff'];
+   const guides=light?'#26718a':'#81d5f0';
+   ctx.globalAlpha=.22*(1-b);ctx.strokeStyle=guides;ctx.lineWidth=.75;
+   for(const mult of [.6,.81,1.05]){
+     ctx.beginPath();ctx.arc(cx,cy,r*mult,0,tau);ctx.stroke();
+   }
+   for(let i=0;i<60;i++){
+     const angle=tau*i/60;
+     const x=Math.cos(angle),y=Math.sin(angle);
+     ctx.beginPath();ctx.moveTo(cx+x*r*1.05,cy+y*r*1.05);
+     ctx.lineTo(cx+x*(r*1.05+(i%5?3:7)),cy+y*(r*1.05+(i%5?3:7)));ctx.stroke();
+   }
+   // Keep point order stable. Delay the outer points slightly during sorting.
+   for(const {row,i,lag} of points){
+     const split=ease((t-.1-.15*lag)/.62);
+     const sort=ease((t-1.08-.18*lag)/.59);
+     const n=row?batch.length:prior.length, j=row?i:i-batch.length;
+     const angle=tau*((i%2 ? .5 : 0)+Math.floor(i/2))/Math.ceil(day.length/2)-Math.PI/2;
+     const target=tau*j/n-Math.PI/2+(row ? .7 : -.45);
+     const turn=Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
+     const theta=angle+turn*split+.34*Math.sin(Math.PI*split);
+     const radius=r*((i%2 ? .74 : .89)*(1-split)+(row ? .69 : .965)*split);
+     let x=cx+Math.cos(theta)*radius,y=cy+Math.sin(theta)*radius;
+     const size=Math.min(4,r*1.62/Math.max(1,Math.ceil(day.length/2))*(1-split)+r*(row?1.72:2.3)/n*split);
+     let color=teal,alpha=1,dot=size;
+     if(row){
+       const lane=lanes[row[0]],dx=Math.min(width>375?36:19,lane.w/max);
+       x+=(lane.x+(row[1]+.5)*dx-x)*sort;
+       y+=(lane.y-y)*sort-15*Math.sin(sort*Math.PI)*lag;
+       dot+=(Math.min(width>375?6.5:5,dx*.38)-size)*sort;
+       if(sort>.25)color=colors[row[0]%colors.length];
+     }else{
+       if(split>.22)color=blue;
+       alpha=(1-.48*split)*(1-sort);
+     }
+     if(alpha<=0)continue;
+     ctx.fillStyle=color;ctx.globalAlpha=alpha*.12;
+     ctx.beginPath();ctx.arc(x,y,dot*1.88,0,tau);ctx.fill();
+     ctx.globalAlpha=alpha;
+     ctx.beginPath();ctx.arc(x,y,dot,0,tau);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+ }
+ function position(){
+   return travel?2*clamp((start-el.getBoundingClientRect().top)/travel):manual;
+ }
+ // Scrub while moving, then finish the nearest step without moving the page.
+ // A partially faded number must never be the resting view.
+ function animate(now){
+   frame=0;
+   const resting=now-touched>105;
+   const target=resting?Math.round(goal):goal;
+   const dt=Math.max(1,Math.min(50,now-tick));tick=now;
+   const next=Math.abs(target-last)<.003?target:last+(target-last)*(1-Math.exp(-dt/(resting?42:55)));
+   if(next!==last){draw(next);last=next}
+   if(last!==target||(!resting&&goal!==Math.round(goal)))frame=requestAnimationFrame(animate);
+ }
+ function onScroll(){
+   if(!travel)return;
+   const value=position();
+   if(Math.abs(value-goal)<.0001)return;
+   goal=value;touched=performance.now();
+   if(!frame){tick=touched-16;frame=requestAnimationFrame(animate)}
+ }
+ function seek(k,fromTop=false){
+   manual=k;
+   if(travel){
+     window.scrollTo({top:scrollY+el.getBoundingClientRect().top-start+travel*k/2,behavior:'instant'});
+     onScroll();
+   }else{
+     if(fromTop)el.scrollIntoView({block:'center'});
+     last=goal=k;draw(k);
+   }
+   if(fromTop)buttons[k].focus({preventScroll:true});
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
+ one('.distSkip').onclick=()=>{
+   latest.scrollIntoView({block:'start'});
+   latest.querySelector('button').focus({preventScroll:true});
+ };
+ one('.distOpen').onclick=()=>go('archive',{day:state?'batch':today});
+ for(const btn of list.querySelectorAll('button')){
+   btn.onclick=()=>go('archive',{day:'batch',cat:btn.dataset.breakdown});
+ }
+ const size=window.ResizeObserver?new ResizeObserver(measure):null;
+ size?.observe(pin);
+ const fitWindow=()=>{if(innerWidth>870)measure()};
+ addEventListener('resize',fitWindow);
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('orientationchange',measure);
+ measure();
+ return {measure,seek,close(){
+   size?.disconnect();cancelAnimationFrame(frame);
+   removeEventListener('resize',fitWindow);
+   removeEventListener('scroll',onScroll);
+   removeEventListener('orientationchange',measure);
+ }};
+}
+
 function home(){
  const brief=ED.roles[role], actions=brief.actions;
  const sel=ED.insights.map((x,i)=>({...x,i})).filter(x=>brief.insight_titles.includes(x.title));
@@ -808,7 +1012,7 @@ function home(){
   '<b>'+insightHeading(x.title)+'</b></button>'+saveBtn('i'+x.i,x.title)+'</article>').join('');
  return companyTicker()+titleMain('每日戰情',briefTime(),true)+
  '<div class="board"><section class="lead"><div class="rackPhoto" aria-hidden="true"></div><div class="leadText"><div class="kicker">'+coolingMark()+'AI 決策摘要<span class="roleLabel">'+roles[role][0]+'</span></div><div class="leadCopy">'+briefMarkup(role)+'</div></div>'+
- '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',16)+'複製摘要</button></div><span class="photoCaption">液冷快接示意圖</span>'+wireBar(sel)+'</section>'+
+ '<div class="leadfoot"><button data-do="roleRefs">'+ico('source',17)+'查閱 '+brief.sources.length+' 個來源</button><button data-do="copy" title="複製目前角色的摘要和行動">'+ico('copy',16)+'複製摘要</button><button class="distLink" data-do="distribution">'+ico('chart',16)+'收錄圖</button></div><span class="photoCaption">液冷快接示意圖</span>'+wireBar(sel)+'</section>'+
  '<section class="card insight"><div class="sectionHd">'+heading('關鍵情報','layers')+'<span class="count">'+sel.length+'</span><button class="txtbtn push" data-do="allInsights">閱讀全部 '+ico('arrow',16)+'</button></div><div class="rows">'+rows+'</div></section>'+
  '<section class="card actions"><div class="sectionHd">'+heading('優先行動','checklist')+'<span id="taskCount" title="僅限這個瀏覽器的個人標記"></span></div><div class="steps">'+actions.map((x,i)=>'<div class="stepRow" data-step-row="'+i+'"><label><input type="checkbox" class="tick" data-index="'+i+'" '+(tasks.has(role+i)?'checked':'')+'><span>'+ico('check',14)+'</span><p>'+esc(x)+'</p></label><button class="stepInfo" data-step="'+i+'" aria-label="查看第 '+(i+1)+' 項行動建議">'+ico('right',15)+'</button></div>').join('')+'</div></section>'+
  '<section class="card trend" id="trend">'+trend()+'</section></div>'+
@@ -924,7 +1128,7 @@ function render(){
  }else{
  root.innerHTML=page==='home'?home():page==='company'?company():page==='radar'?radar():archive();
  updateResults();taskCount();
- if(page==="home"){mountWire();initRolePanel()}
+ if(page==="home"){mountWire();initRolePanel();distribution=mountDistribution()}
  }
 }
 function remember(){
@@ -932,7 +1136,7 @@ function remember(){
 }
 function go(dest,params={}){
  remember();
- if(modal.open)modal.close();page=dest;topic='all';cat='all';query=params.q||'';tag='all';period=params.day||'all';limit=12;expanded.clear();
+ if(modal.open)modal.close();page=dest;topic='all';cat=Object.hasOwn(cats,params.cat)?params.cat:'all';query=params.q||'';tag='all';period=params.day||'all';limit=12;expanded.clear();
  try{history.pushState(null,'','#'+dest)}catch{}
  render();window.scrollTo(0,0);stopScrollMotion()
 }
@@ -954,6 +1158,7 @@ async function copyRole(){
 }
 function routeClick(e){
  let el=e.target.closest('button');if(!el)return;let a=el.dataset;
+ if(a.do==='distribution'){distribution?.seek(0,true);return}
  if(a.page){go(a.page);$('#nav [aria-current]').focus({preventScroll:true});return}
  if(a.do==='circuit'){show('CDU 二次側循環 · 流向示意',flowKey());return}
  if(a.step!=null){showStep(Number(a.step));return}
@@ -968,7 +1173,7 @@ function routeClick(e){
    const html=document.documentElement;
    html.dataset.theme=html.dataset.theme==='light'?'dark':'light';
    try{localStorage.setItem('mgc-theme',html.dataset.theme)}catch{}
-   themeLabel();return
+   themeLabel();distribution?.measure();return
  }
  if(a.role&&page==='home'){activateTab(a.role);return}
  if(a.role){role=a.role;topic='all';query='';limit=12;render();$('[data-role="'+role+'"]').focus({preventScroll:true});return}
@@ -1033,7 +1238,7 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0.10　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.11　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
@@ -1041,6 +1246,7 @@ if (Date.now()-t0>30*3600e3) {
 }
 render();
 mountScrollMotion();
+if(route==='distribution')requestAnimationFrame(()=>distribution?.seek(0,true));
 }
 
 Promise.all([readFeed('data/news.json'), readFeed('config.json').catch(()=>null)])

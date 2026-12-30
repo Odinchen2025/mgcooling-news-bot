@@ -1715,3 +1715,119 @@ html[data-page=radar] .title .role button{padding:0 2px;min-width:0;gap:5px}
      radial-gradient(ellipse 17% 82% at var(--flow-draw) center,#2ff5ea40,transparent)
  }
 }
+
+/* A short, skippable scroll story. Small or motion-reduced screens have direct tabs. */
+#distribution{
+ --dist-inset:clamp(13px,4vw,20px);--dist-step:42px;
+ margin-top:var(--dashGap);min-width:0;grid-column:1/-1;position:relative;
+}
+#distribution[data-roll]::after{content:"";display:block;height:clamp(512px,96svh,780px)}
+#distribution[data-roll] .distPin{position:sticky}
+.distPin{
+ overflow:clip;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);
+ color:var(--ink);padding:0 var(--dist-inset);font-variant-numeric:tabular-nums;
+}
+.distHead,.distFoot,.distHead h2,.distHead button,.distSteps,.distBreakdown button{display:flex;align-items:center}
+.distHead{gap:9px;padding:5px 0 1px}
+.distHead h2{font-size:18px;gap:7px}
+.distHead time{font-size:12px;color:var(--sub)}
+.distHead button{min-height:44px;margin-left:auto;color:var(--teal);font-weight:650;font-size:13px;gap:3px}
+.distSteps{gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px}
+.distSteps button{
+ min-height:40px;flex:1;color:var(--sub);text-align:center;font-weight:650;font-size:14px;border-radius:8px;
+}
+.distSteps button[aria-pressed=true]{color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px #17cab636}
+.distVisual{
+ position:relative;isolation:isolate;
+ height:max(246px,calc(var(--dist-rows)*var(--dist-step)));
+ margin:7px 0 4px;
+}
+.distVisual::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#25e2d916,transparent 92%),
+ radial-gradient(circle at center,#7388a02b .9px,transparent 1px) 50% 50% / 16px 16px;
+ mask-image:radial-gradient(ellipse 73% 78%,black 14%,transparent 100%)
+}
+.distVisual canvas,.distValue,.distBreakdown{position:absolute;inset:0;width:100%;height:100%}
+.distValue{
+ pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:var(--teal);gap:5px
+}
+.distValue b{color:var(--ink);font-size:clamp(40px,13vw,58px);font-weight:730;line-height:1;letter-spacing:-.035em}
+.distValue span{font-size:13px;font-weight:600;letter-spacing:.04em}
+.distBreakdown{display:flex;flex-direction:column;justify-content:center}
+.distBreakdown button{
+ flex:1;max-height:52px;min-height:var(--dist-step);gap:6px;width:100%;
+ font-size:13px;color:var(--body);border-radius:6px;
+}
+.distBreakdown button span{width:40%;line-height:1.18;text-wrap:balance}
+.distBreakdown button i{flex:1;height:12px;pointer-events:none}
+.distBreakdown button b{font-size:15px;min-width:1.35em;text-align:right;color:var(--ink)}
+.distBreakdown button svg{color:var(--teal)}
+.distBreakdown button:is(:hover,:focus-visible){background:#59d7cb14}
+.distFoot{gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;min-height:86px}
+.distFoot p{color:var(--body);font-size:14px;line-height:1.58;margin:0;text-wrap:pretty}
+.distFoot button{flex:none;min-height:44px;font-size:13px;color:var(--teal);font-weight:650}
+.distTrack{height:3px;margin:0 calc(-1 * var(--dist-inset));background:var(--light)}
+.distTrack i{display:block;width:100%;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#687bff,#37b4eb,#36dbc0)}
+#app>.latest{scroll-margin-top:calc(var(--navH) + 8px)}
+@media(max-width:360px){
+ .distHead{gap:6px}.distHead h2{font-size:16px}.distHead time,.distHead button{font-size:12px}
+ .distHead button svg{display:none}.distBreakdown button{gap:3px}
+ .distFoot{min-height:88px}.distFoot p{font-size:13px}
+}
+@media(max-width:341px){.distHead h2 svg{display:none}}
+@media(max-height:650px){#distribution{--dist-step:38px}.distFoot{min-height:82px}}
+
+.distValue small{font-size:.36em;letter-spacing:0;font-weight:550;margin-left:3px}
+#app .board .leadfoot .distLink{display:none}
+#app:has(>#distribution) .board .leadfoot .distLink{
+ display:inline-flex;align-items:center;gap:5px;color:var(--tone);font-weight:650;
+ padding-inline:5px;min-height:44px;white-space:nowrap;border-color:transparent;
+}
+@media(max-width:365px){
+ #app:has(>#distribution) .board .leadfoot{gap:5px}
+ #app:has(>#distribution) .board .leadfoot button{padding-inline:6px;font-size:12px;gap:4px}
+}
+@media(max-width:335px){
+ #app:has(>#distribution) .board .leadfoot .distLink .ico{display:none}
+}
+@media(max-height:600px) and (max-width:870px){
+ #distribution{--dist-step:34px}.distHead{padding:0}.distVisual{height:max(209px,calc(var(--dist-rows)*var(--dist-step)))}
+ .distFoot{min-height:68px;padding:4px 0}.distFoot p{font-size:13px}
+}
+@media(min-width:871px){
+ #distribution{--dist-inset:clamp(20px,2.3vw,38px);--dist-step:48px}
+ #distribution[data-roll]::after{height:clamp(560px,80svh,820px)}
+ .distPin{
+   display:grid;grid-template-columns:minmax(295px,41%) minmax(0,1fr);
+   grid-template-areas:"head chart" "steps chart" "text chart" "track track";
+   grid-template-rows:auto auto 1fr auto;
+   column-gap:clamp(20px,3vw,56px);
+ }
+ .distHead{grid-area:head;padding:clamp(12px,2.2vw,28px) 0 14px}
+ .distHead h2{font-size:clamp(18px,1.6vw,23px)}
+ .distHead time,.distHead button{font-size:14px}
+ .distSteps{grid-area:steps}
+ .distSteps button{min-height:44px;font-size:15px}
+ .distFoot{grid-area:text;flex-direction:column;align-items:start;justify-content:center;gap:20px;border:0;min-height:228px;padding:22px 0}
+ .distFoot p{font-size:clamp(20px,1.85vw,30px);font-weight:660;letter-spacing:.015em;line-height:1.54;color:var(--ink);text-wrap:balance}
+ .distFoot button{font-size:15px;border-bottom:1px solid var(--teal)}
+ .distVisual{
+   grid-area:chart;margin:24px 0;align-self:center;justify-self:center;width:min(100%,690px);
+   height:max(336px,calc(var(--dist-step)*var(--dist-rows)))
+ }
+ .distBreakdown button{font-size:clamp(14px,1.1vw,17px);gap:9px;padding:0 8px}
+ .distBreakdown button span{width:36%}
+ .distBreakdown button b{font-size:18px}
+ .distValue b{font-size:64px}
+ .distValue span{font-size:16px}
+ .distTrack{grid-area:track}
+ .distLink:hover,.distSkip:hover,.distOpen:hover{filter:brightness(1.14)}
+}
+@media(min-width:871px) and (max-width:1050px){
+ .distHead{gap:7px}.distHead time,.distHead button,.distSteps button{font-size:13px}
+ .distBreakdown button span{width:41%}.distBreakdown button{gap:5px}
+}
+
+@media(min-width:871px){.distFoot p span{display:block;text-wrap:balance}}
