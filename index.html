@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>MGCooling ｜ 液冷戰情室</title>
-<link rel="stylesheet" href="assets/dashboard.css?v=a54658ee7b97">
+<link rel="stylesheet" href="assets/dashboard.css?v=bb6853d28c02">
 <link rel="preload" media="(min-width:741px)" as="image" href="assets/cooling.webp?v=b41bbcb18a45" fetchpriority="high">
 
 </head>
@@ -42,12 +42,34 @@
 </div>
 </details>
 </main>
-<footer class="wrap"><span>MGCooling　·　公開產業情報研究用途</span><span id="edition">V3.0.11　·　台北時間</span></footer>
+<footer class="wrap"><span>MGCooling　·　公開產業情報研究用途</span><span id="edition">V3.0.12　·　台北時間</span></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button data-do="close" aria-label="關閉"></button></div><div id="modalBody"></div></dialog>
+<button type="button" id="askLaunch" aria-label="開啟戰情小幫手" aria-haspopup="dialog" aria-controls="askPanel" aria-expanded="false" hidden>
+<span class="askMark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+<path d="M5 18a11 11 0 0 1 16-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+<path d="M9 12h14a5 5 0 0 1 5 5v3a6 6 0 0 1-6 6h-7l-5 3v-3a6 6 0 0 1-6-6v-3a5 5 0 0 1 5-5" fill="currentColor"/>
+<path d="M12 17.6v2.9m8-2.9v2.9" stroke="#72f9e3" stroke-linecap="round" stroke-width="2.8"/>
+<path d="M25.3 1l1.5 4.4 4.3 1.4-4.3 1.5-1.5 4.4-1.4-4.4-4.4-1.5 4.4-1.4Z" fill="#fff"/>
+</svg></span><span>小幫手</span></button>
+<dialog id="askPanel" aria-labelledby="askName">
+ <header class="askHead"><span id="askBadge" aria-hidden="true"></span>
+ <div><h2 id="askName">戰情小幫手</h2><small id="askTime"></small></div>
+ <button type="button" id="askClear" title="清除對話" aria-label="清除對話"></button>
+ <button type="button" id="askClose" title="收合" aria-label="收合小幫手"></button></header>
+ <div class="askBody" tabindex="0" aria-label="問答紀錄"><section id="askStart"></section>
+ <div id="askLog" role="log" aria-live="polite" aria-relevant="additions" aria-label="戰情問答"></div></div>
+ <div class="askTools">
+ <form id="askForm" method="dialog" autocomplete="off">
+ <input id="askInput" aria-label="輸入問題" placeholder="問新聞、廠牌或 CDU 型號…" type="text" maxlength="150" enterkeyhint="send" autocomplete="off" spellcheck="false" autocorrect="off" required>
+ <button type="submit" id="askSend" aria-label="送出問題" disabled></button>
+ </form>
+ <p>僅查本站公開資料 · 問題不外傳，請勿輸入機密</p>
+ </div>
+</dialog>
 <div id="notice" role="status"></div>
 
 <script defer src="assets/intelligence-engine.js?v=a7f107f38851"></script>
 <script defer src="assets/cdu-comparison.js?v=dde26b5267fa"></script>
-<script defer src="assets/dashboard.js?v=597989e10092"></script>
+<script defer src="assets/dashboard.js?v=2815e3209ed6"></script>
 </body>
 </html>

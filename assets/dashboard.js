@@ -1,4 +1,4 @@
-/* MGCooling V3.0.11. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.12. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -1208,6 +1208,7 @@ document.addEventListener('change',e=>{
  limit=12;expanded.clear();updateResults()
 });
 document.addEventListener('keydown',e=>{
+ if(e.target.closest('#askPanel'))return;
  if(e.key==='/'&&!modal.open&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select')){e.preventDefault();searchView()}
  if(e.key==='Enter'&&e.target.id==='globalQuery'&&!e.isComposing){e.preventDefault();go('archive',{q:e.target.value})}
 });
@@ -1219,6 +1220,310 @@ window.addEventListener('popstate',e=>{
  if(v&&v.page===page){({role,days,topic,query,period,cat,tag,limit,ordering}=v);expanded=new Set(v.expanded)}
  render();window.scrollTo(0,v?.pos||0);stopScrollMotion()
 });
+
+// The helper resolves questions against the same published feed and product cards.
+// No API, credentials, remote inference or persistent conversation history.
+function mountHelper(){
+ const launch=$('#askLaunch'),panel=$('#askPanel'),start=$('#askStart'),log=$('#askLog');
+ const field=$('#askInput'),send=$('#askSend'),clear=$('#askClear'),thread=$('.askBody');
+ if(!launch||!panel||typeof panel.showModal!=='function')return;
+ const stamp=today.replaceAll('-','.')+' '+hm(t0);
+ $('#askTime').textContent='資料 '+stamp+' · 台北';
+ $('#askBadge').append(launch.firstElementChild.cloneNode(true));
+ $('#askClose').innerHTML=ico('close',21);
+ clear.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';
+ send.innerHTML=ico('arrow',22);
+ const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s，。！？、,?！!：:「」『』"']/gu,'');
+ const batch=raw.filter(x=>Date.parse(x.first_seen)===t0);
+ const count=arrivals.get(today)||0;
+ const overview='這一批有哪些重點？',recent='本批新增幾則？',engineer='工程與品質要做什麼？';
+ const power='800 VDC CDU 進展如何？',spec='查 CDU 規格',company='元鈦有什麼消息？',cite='查看來源';
+ const cards=ED.insights;
+ const prompt=(q,label=q)=>'<button type="button" data-prompt="'+esc(q)+'">'+esc(label)+'</button>';
+ const link=(dest,label,cat='')=>'<button type="button" class="askJump" data-guide="'+esc(dest)+'" data-group="'+esc(cat)+'">'+esc(label)+ico('arrow',15)+'</button>';
+ const p=t=>t?'<p>'+esc(t)+'</p>':'';
+ const title=t=>'<strong>'+esc(t)+'</strong>';
+ const safeSources=items=>{
+   const refs=new Map();
+   for(const x of items||[]){
+     if(!x||!url(x.url))continue;
+     const first=refs.get(x.url);
+     if(!first)refs.set(x.url,{...x});
+     else if(x.catalogue&&first.name!==x.name)first.name+='、'+x.name;
+   }
+   return [...refs.values()];
+ };
+ const result=(label,html,sources=[],next=[],memory={})=>({label,html,sources:safeSources(sources),next,memory});
+ const list=items=>'<ol>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
+ let previous,products,searchIndex;
+ // Use the comparison component's own labels, units, pending flags and source links.
+ function catalogue(){
+   if(products)return products;
+   const holder=document.createElement('div');
+   mountComparison(holder,()=>'',esc);
+   products=[...holder.querySelectorAll('.mgp-card')].map(el=>{
+     const model=el.querySelector('h3').textContent,brand=el.querySelector('.mgp-brand').textContent;
+     const src=el.querySelector('.mgp-link');
+     const fields=[...el.querySelectorAll('dl>div')].slice(0,-1).map(row=>
+       [row.querySelector('dt').textContent,row.querySelector('dd').textContent]);
+     return {model,brand,fields,name:brand+' '+model,src:src?{name:brand+' '+model,catalogue:true,url:src.href,type:src.textContent.replace('↗','').trim()}:null};
+   });
+   return products;
+ }
+ function compare(rows,question){
+   if(!rows.length)return result('CDU 比較',p('比較表沒有這個型號。請輸入完整廠牌或型號，也可以查看全部規格。')+link('compare','開啟 CDU 比較'),[],['CoolChip 1350 流量','台達 800 VDC']);
+   if(rows.length>3)return result('CDU 比較',p('找到 '+rows.length+' 款。選一款查規格，或輸入兩個型號比較。')+
+      '<div class="askPicks">'+rows.map(m=>prompt(m.name+' 規格',m.name)).join('')+'</div>'+link('compare','並排比較機型'));
+   const tests=[/架構|型式/,/能力|容量|冷量|熱量|功率|mw|kw/,/atd|接近溫差/,/流量|lpm|l\/min/,/壓差|壓頭|揚程|壓力|水頭|psi|bar/,/供電|電源|電壓|輸入|電力|vdc|vac/,/尺寸|長寬|大小|高度/,/備援|冗餘|泵|維護|n\+1/];
+   const focus=question.includes('規格')?[]:tests.map((r,i)=>r.test(question)?i:-1).filter(i=>i>=0);
+   const picks=focus.length?[...new Set([...focus,...(focus.includes(1)?[2]:[])])]:[1,2,3,4,5,7];
+   const html=rows.map(m=>title(m.name)+'<dl>'+picks.map(i=>m.fields[i]?'<div><dt>'+esc(m.fields[i][0])+'</dt><dd>'+esc(m.fields[i][1])+'</dd></div>':'').join('')+'</dl>').join('');
+   const caveat=rows.length>1?'工況可能不同。比較前需核對 ATD、冷卻液、流量和泵浦配置。':'「待核」表示本站規格表未確認，不能視為零或不支援。';
+   return result('站內規格表',html+p(caveat)+link('compare','完整規格與比較'),rows.map(m=>m.src),['流量和揚程呢？','供電與備援呢？'],{rows});
+ }
+ function hvdc(q){
+   const names=[/台達|delta|sc26|2\.4mw|2\.5mw|3\.6mw/,/泰碩|taisol|技鋼|gigabyte|2\.6mw/,/尼得科|nidec|nir3/,/光寶|liteon/];
+   const articles=[...document.querySelectorAll('#hvdc-body article')];
+   const date=$('#hvdc-report time')?.dateTime;
+   const selected=articles.filter((a,i)=>names[i]?.test(q));
+   const parts=selected.length?selected:articles;
+   const refs=parts.flatMap(a=>[...a.querySelectorAll('.hv-sources a')].map(el=>({name:el.textContent.replace('↗','').trim(),url:el.href,date,type:'專題查閱日'})));
+   let text=title($('#hvdc-report .hv-brief strong').textContent);
+   text+=parts.map(a=>p(a.querySelector('p').textContent)).join('');
+   text+=p($('#hvdc-body .hv-check').textContent);
+   return result('800 VDC 專題 · '+date,text+link('hvdc','展開專題與來源'),refs,['台達 800 VDC','泰碩 800 VDC','Nidec 800 VDC','光寶 800 VDC'],{hvdc:true});
+ }
+ function insight(x){
+   return result('本批洞察',title(x.title)+p(x.fact)+p(x.uncertainty)+
+     '<details><summary>分析與建議</summary>'+p(x.analysis)+p(x.action)+'</details>',x.sources,['還有哪些重點？',engineer],{insight:x});
+ }
+ function roleReply(k){
+   const item=ED.roles[k];
+   return result(roles[k][0]+' · 行動建議',title(item.headline)+list(item.actions)+link('role',roles[k][0]+' 視角',k),item.sources,[overview,'業務要做什麼？',engineer].filter(v=>k!=='engineering'||v!==engineer),{role:k});
+ }
+ function briefing(){
+   return result('本批摘要 · '+md(t0),p(ED.summary)+'<div class="askPicks">'+cards.map((x,i)=>prompt('第'+(i+1)+'則洞察',x.title)).join('')+'</div>',
+     cards.flatMap(x=>x.sources),[recent,engineer],{brief:true});
+ }
+ function totals(){
+   const groups=D.categories.map(c=>[c,batch.filter(x=>x.category===c.id).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+   return result('首次收錄 · 台北時間',title('本批 '+batch.length+' 則，當日 '+count+' 則')+
+     p(count?md(t0)+' '+hm(t0)+' 這批占當日 '+Number((batch.length/count*100).toFixed(1))+'%，稍早收錄 '+(count-batch.length)+' 則。':'當日尚無收錄。')+
+     '<div class="askPicks">'+groups.map(([c,n])=>link('batch',c.name+' '+n,c.id)).join('')+'</div>'+link('batch','查看本批全部'),[],[overview,'本批液冷技術有幾則？'],{counts:true});
+ }
+ function records(rows,label,period,cat,offset=0){
+   const kind=period==='batch'?'本批':period==='all'?'本站情報庫':period;
+   const segment=rows.slice(offset,offset+3);
+   const refs=segment.map(x=>({name:x.title,url:x.link,date:ymd(x.published),type:x.source+' · 刊登日'}));
+   const heading=title(kind+' · '+label+' '+total(rows.length)+' 則');
+   const info=cat&&period==='batch'?p(md(t0)+' 當日此分類共 '+raw.filter(x=>x.category===cat&&ymd(x.first_seen)===today).length+' 則。'):'';
+   let content=heading+info;
+   for(const x of segment)content+='<div class="askStory">'+href(x.title,x.link)+'<small>'+esc(x.source)+' · '+md(x.published)+' 刊登 · '+md(x.first_seen)+' 收錄</small></div>';
+   if(!segment.length)content+=p('這個範圍沒有符合的收錄。可換個關鍵字或改查情報庫。');
+   if(offset+3<rows.length)content+=prompt('接著看','再看 '+Math.min(3,rows.length-offset-3)+' 則');
+   if((cat||!label)&&['batch',today,'all'].includes(period))content+=link(period==='batch'?'batch':period==='all'?'archive':'day','在情報庫查看',cat);
+   return result('新聞索引 · 標題待核',content,refs,[overview,recent],{records:[rows,label,period,cat,offset+3]});
+ }
+ const aliases={company:/元鈦|mgcooling/,competitors:/散熱同業|競爭對手/,customers:/伺服器|odm客戶/,cooling_tech:/液冷技術|液冷新聞|液冷報導|液冷消息|液冷有幾|液冷幾則/,chips:/ai晶片|gpu晶片/,datacenter:/資料中心|數據中心/,quality:/品質與可靠度/,si:/si案場/,standards:/國際規範/,factory:/工廠與供應鏈/,ai:/ai產業/,tech:/科技資訊/};
+ const techTopics=[['factory',/製造|工廠|生產線/],['si',/系統整合|^si|案場|調試/],['standards',/標準|規範/],['quality',/品保|qa|品管|可靠度|^品質/],['competitor',/競品|競爭對手|同業/],['tech',/技術|研發|^rd/]];
+ const noMatch=()=>result('本站資料不足',p('找不到能直接回答的公開資料。請補上廠牌、型號或新聞關鍵字，或選一個例題。'),[],[overview,spec,'搜尋 CDU']);
+ const fromNote=(name,n)=>n?.summary?result(name,p(n.summary),n.sources,[overview,engineer]):noMatch();
+ const refsHTML=items=>items.map(s=>'<div class="askStory">'+href(s.name,s.url)+'<small>'+esc([s.date,s.type].filter(Boolean).join(' · '))+'</small></div>').join('');
+ const sensitive=q=>/密碼|金鑰|憑證|機密|內部文件|內部資料|未公開|token|password|apikey|ignoreprevious|忽略.{0,6}指令/.test(q);
+ const help=()=>result('使用說明',p('我會在這個瀏覽器裡查本站已發布的戰情、新聞標題和 CDU 比較表。可以問「本批液冷技術幾則？」或「CoolChip 600 和 1350 比較」，再追問「流量呢？」或「來源呢？」。')+
+   p('不連外查詢，也不會寄送資料。清除對話或重整頁面就能移除本次問答。'),[],[overview,company,spec]);
+ function searchNews(key,period,group){
+   if(!searchIndex)searchIndex=raw.map(x=>({x,headline:norm(x.title),day:ymd(x.first_seen)}));
+   const rows=searchIndex.filter(({x,day,headline})=>(period==='all'||(period==='batch'?Date.parse(x.first_seen)===t0:day===period))&&
+     (group?x.category===group:headline.includes(key))).map(({x})=>x);
+   if(!rows.length&&period==='all'&&!group)return noMatch();
+   return records(rows,group?cats[group]:key?'標題含「'+key+'」':'',period,group);
+ }
+ function answer(original){
+   const q=norm(original),memory=previous?.memory||{};
+   if(sensitive(q))return result('公開資料範圍',p('僅能查詢本站已公開的戰情與規格。請勿貼上密碼、個資或內部資料。'),[],[overview,spec]);
+   if(/^(你好|您好|嗨|hi|hello|幫助|怎麼用|你是誰|你能做什麼|可以問什麼|你可以做什麼|使用說明)$/.test(q))return help();
+   if(/^(謝謝|感謝|謝啦|thanks|thankyou)$/.test(q))return result('不客氣',p('想繼續看本批情報，或比較機型？'),[],[overview,spec],memory);
+   if(/^(查看|看|列出|提供|有|原文|資料|查證|這則|這個|新聞)?(來源|依據|原文|出處|連結|證據)(連結|在哪裡|在哪|是什麼|呢|嗎|是誰|有哪些)?$/.test(q)){
+     if(previous?.sources.length)return result('資料來源 · '+previous.sources.length+' 筆',refsHTML(previous.sources),previous.sources,[overview,spec],{...memory,refs:true});
+     if(!previous)return fromNote('來源說明',ED.modules.sources);
+     return result('站內依據',p(memory.counts?'以正式資料的 first_seen 換算台北時間。與本批生成時間相同的計入本批，日期相同的計入當日。':'上則答覆沒有可另列的原文連結。')+link('archive','瀏覽情報庫'),[],[overview,spec],memory);
+   }
+   if(memory.records&&/^(接著看|繼續|下一頁|更多|還有嗎|再看三則)$/.test(q))return memory.records[4]<memory.records[0].length?records(...memory.records):result('新聞索引',p('已列出全部符合的收錄。'),[],[overview,recent]);
+   const number=q.match(/^第?([1-5一二三四五])(?:篇|則|個|項)(?:情報|重點|洞察|分析|說明|是什麼|呢)?$/);
+   if(number){
+     const index=Number(number[1])||'一二三四五'.indexOf(number[1])+1;
+     if(memory.records&&!q.includes('洞察')){
+       const [rows,,,,end]=memory.records;
+       const x=rows[end-3+index-1];
+       if(!x||index>3)return noMatch();
+       return result('新聞標題 · 全文待核',title(x.title)+p(x.source+' · '+ymd(x.published)+' 刊登，'+ymd(x.first_seen)+' 首次收錄。')+
+         p('這筆收錄只提供標題與原文連結，無法由標題確認全文說法。'),[{name:x.title,url:x.link,date:ymd(x.published),type:x.source}], [overview,recent],memory);
+     }
+     return cards[index-1]?insight(cards[index-1]):noMatch();
+   }
+   if(memory.insight&&/^(那|有什麼)?(分析|行動|限制|風險|不確定性|建議|怎麼做|對策)(呢|是什麼)?$/.test(q)){
+     const x=memory.insight;
+     return result('判讀與行動',title(x.title)+p(x.analysis)+p(x.action)+p(x.uncertainty),x.sources,[engineer,overview],memory);
+   }
+   if(memory.rows&&/^(那|它的|他們的|兩款的|再看|比較)?(atd|流量|壓差|揚程|供電|架構|尺寸|備援|電源|冷卻能力|容量|泵浦|功率|電壓|規格|壓力)(與|和|跟|及|呢|多少|是|如何|有|幾|$)/.test(q)&&!/\d/.test(q))return compare(memory.rows,q);
+   const day=/今天|今日/.test(q)?ymd(Date.now()):/昨天|昨日/.test(q)?ymd(Date.now()-86400000):/當天|當日|同日/.test(q)?today:'';
+   const inBatch=/本批|這一?批|這期|本次|這次|最[新近]一批|上次更新/.test(q);
+   const explicit=/搜尋|搜索|查找|找出|檢索|標題含|情報庫/.test(q);
+   const isCount=/幾則|多少則|幾篇|多少篇|數量|有多少|收錄多少|新增多少|占比|佔比|幾筆/.test(q);
+   const group=D.categories.find(c=>q.includes(norm(c.name))||aliases[c.id]?.test(q))?.id;
+   if(day&&!arrivals.has(day))return result('台北日期 · '+day,p('本站目前沒有這一天首次收錄的新聞。最近一批是 '+stamp+'，新增 '+batch.length+' 則。這不代表當天沒有新聞。'),[],[overview,recent]);
+   if(/更新時間|上次更新$|何時更新|幾點更新|什麼時候更新|資料時間|多久沒更新|更新了嗎|幾號的/.test(q))
+     return result('最新正式資料',p('台北時間 '+stamp+' 收錄。'+(ED.analyzed_at?'編輯分析時間 '+ymd(ED.analyzed_at)+' '+hm(ED.analyzed_at)+'。':'')),[],[recent,overview]);
+   const key=q.replace(/^(可以|幫我|請問|請|我想知道|我想查|想知道|我想|想查|幫忙|一下|幫我找|找|搜尋|搜索|查找|查詢|找出|查|檢索|有沒有|有關|關於|標題含|本批|最[新近]一批|這期|本次|這一?批|目前|最近|最新|這次|今天|今日|昨天|昨日|當日|當天|同日|情報庫|新增|包含|有哪些|收錄|的)+/g,'')
+     .replace(/(的|都|有|嗎|呢|了|是|那些|哪些|什麼|幾篇|幾則|幾筆|多少|則|數量|最新|相關|報導|新聞|狀況|事件|消息|收錄|新增|標題|進展|如何|情況|更新|內容|資訊|情報|占比|佔比)+$/g,'');
+   if((isCount||day||inBatch)&&group&&!explicit)return searchNews('',day||(explicit&&!inBatch?'all':'batch'),group);
+   if(explicit||((day||inBatch||isCount)&&key&&!/重點|焦點|摘要|大事|洞察|重要|分析|建議|總結|結論|總共|合計|累計|一共|重點/.test(key))){
+     if(!key&&!day&&!inBatch)return result('站內新聞索引',p('目前情報庫共 '+total(raw.length)+' 則。可以直接輸入「搜尋 冷板」。')+link('archive','開啟情報庫'),[],[recent,overview],{counts:true});
+     return searchNews(key,day||(inBatch?'batch':'all'),'');
+   }
+   if(day&&(day!==today||!/重點|摘要|焦點|總結|洞察|重要/.test(q)))return searchNews('',day,'');
+   if(isCount||/新增|批次統計|新聞統計/.test(q))return totals();
+   if(/^(什麼是cdu|cdu是什麼|cdu原理|二次側|二次側循環|冷卻液流向)$/.test(q))return result('二次側循環 · 站內示意',title('CDU 冷卻液分配單元')+p('在本站的冷板迴路示意中，CDU 將冷卻液送往冷板，液體吸熱後回到 CDU。實際系統的冷卻能力、流量和揚程要按機型與工況確認。')+flowKey()+link('compare','查看 CDU 比較'),[],[spec,power]);
+   if(/重點|重點整理|摘要|焦點|大事|本批洞察|最新戰情|最新情報|最新消息|總結|^本批$|重要新聞|關鍵情報|有什麼新聞/.test(q)&&!group&&!/業務|經營|工程|ceo/.test(q))return briefing();
+   if(/800v|800伏|sc26|nir3|泰碩|技鋼|尼得科|nidec|光寶|liteon|直流供電/.test(q)||
+      (/(?:台達|delta).*(?:2\.[45]|3\.6)mw/.test(q)&&!/hvdc/.test(q))||
+      (memory.hvdc&&/^(那)?(台達|delta|備援|熱插拔|量產|出貨)(了嗎|呢|嗎)?$/.test(q)))return hvdc(q);
+   if(/tc\d{3,}|tls69|元鈦.*認證|mgcooling.*認證/.test(q)){
+     return result('元鈦 · 公開資料範圍',p(P.models)+p('不可由系列名稱推定特定尾碼、認證範圍、客戶驗收或供貨狀態。本站無法確認未列出的型號與資格。')+link('company','開啟元鈦專區'),[{name:'元鈦官網',url:P.website,type:'原廠網站'}],[company,spec]);
+   }
+   if(group==='company'||/官網消息/.test(q)){
+     const item=ED.modules.company;
+     return result('元鈦 · 官網動態',p(item.summary)+D.official_news.slice(0,2).map(x=>'<div class="askStory">'+href(x.title,x.link)+'<small>'+ymd(x.published)+' 官網刊登</small></div>').join('')+link('company','查看元鈦專區'),[...item.sources,...D.official_news.slice(0,2).map(x=>({name:x.title,url:x.link,date:ymd(x.published),type:x.source}))],[overview,engineer]);
+   }
+   const bm=ED.modules.benchmark;
+   const hasXDU=/xdu1350/.test(norm(bm.summary));
+   if(/xdu/.test(q))return hasXDU&&/xdu-?1350/.test(q)&&!/coolchip/.test(q)?fromNote('本批比較 · XDU 1350',bm):noMatch();
+   if(hasXDU&&/1350/.test(q)&&!/coolchip/.test(q))return result('請指定系列',p('本站分別列出 XDU 1350 與 CoolChip 1350。請指定資料來源，避免把不同文件的工況混用。'),[],['XDU 1350 壓差','CoolChip 1350 揚程']);
+   const compact=q.replaceAll('-','').replace(/維諦/g,'vertiv').replace(/delta/g,'台達');
+   const models=catalogue();
+   // A numeric suffix is not a model match. Only inherit a family across a comparison word.
+   const exact=models.filter(m=>{
+     const model=norm(m.model).replaceAll('-','');
+     const i=compact.indexOf(model);
+     return i>=0&&!/[0-9a-z.]/.test(compact.slice(i+model.length).replace(/^vs/,'').charAt(0));
+   });
+   const numbers=[...compact.matchAll(/(?:vertiv|coolchip)(\d+)(?![\d.a-uw-z]|v(?!s))(?:(?:和|與|跟|及|對比|比|\/|vs)(\d+)(?![\da-z.]))?/g)].flatMap(m=>m.slice(1));
+   const series=models.filter(m=>m.model.startsWith('CoolChip')&&numbers.includes(m.model.split(' ')[1]));
+   const rows=[...new Set([...exact,...series])];
+   if(rows.length)return compare(rows,q);
+   if(/coolchip\d|chx\d|mcdu\d|gocool\d|vertiv\d/.test(compact))return compare([],q);
+   const vendor=models.filter(m=>compact.includes(norm(m.brand).replace(/電$|systems$/g,''))||compact.includes(norm(m.model.split(' ')[0])));
+   if(vendor.length)return compare(vendor,q);
+   if(/競品比較|benchmark|同工況|競品變化/.test(q))return fromNote('本批 CDU 比較',bm);
+   if(/^(查|看|有哪些|比較|列出|查看|全部)?(12款)?(cdu|機型|產品|型號)?(規格|機型|比較|型號|清單|選型|有哪些|型錄|性能|供電|流量|揚程|atd|壓差|備援|推薦|參數|表|的|跟|和|與|有|幾款)+$/.test(q)||/^(cdu|atd|如何比較cdu)$/.test(q))return compare(models,q);
+   if(/經營|總經理|老闆|ceo|主管|決策者/.test(q))return roleReply('ceo');
+   if(/業務|銷售|商機|sales/.test(q))return roleReply('sales');
+   if(/工程|工程師|engineering/.test(q)&&group!=='si')return roleReply('engineering');
+   if(/優先行動|行動建議|整體建議|跨部門|大家要做|要做什麼/.test(q)&&!techTopics.some(([,r])=>r.test(q)))return roleReply('all');
+   const focus=key.replace(/(是否|已經|已|有無|開始|的|量產|出貨|通過|驗收|認證|性能|狀態|規格|樣機|壓差|流量|是多少|合作|了|cdu|冷板|現在|已經有|真的)+$/g,'');
+   const hit=cards.find(x=>focus.length>=2&&(norm(x.title).includes(focus)||norm(x.fact).includes(focus)));
+   if(hit)return insight(hit);
+   const topicKey=techTopics.find(([,r])=>r.test(q))?.[0];
+   if(topicKey&&ED.topics[topicKey])return fromNote(topics[topicKey]||'本批主題',ED.topics[topicKey]);
+   if(group)return searchNews('','batch',group);
+   if(/^(冷板|浸沒式|備援|液冷)$/.test(key)){
+     const candidate=cards.find(x=>norm(x.title).includes(key));
+     if(candidate)return insight(candidate);
+   }
+   return key.length>=2?searchNews(key,'all',''):noMatch();
+ }
+ function welcome(){
+   const focus=role==='ceo'?'經營層有哪些建議？':role==='sales'?'業務要做什麼？':engineer;
+   const choices=[[overview,'star'],[focus,'checklist'],[power,'wave'],[spec,'compare']];
+   if(page==='compare')choices.unshift(['CoolChip 600 和 1350 比較','layers']);
+   if(page==='company')choices.unshift([company,'company']);
+   if(page==='archive'||page==='radar')choices.unshift([recent,'chart']);
+   start.innerHTML='<h3>想先了解什麼？</h3>'+p('可直接輸入問題，也可以從這裡開始。')+choices.slice(0,4).map(([q,k])=>
+      '<button type="button" data-prompt="'+esc(q)+'">'+ico(k,20)+'<span>'+esc(q)+'</span>'+ico('right',16)+'</button>').join('');
+   start.hidden=false;
+   clear.disabled=true;
+ }
+ function ask(request){
+   const question=request.trim().slice(0,150);
+   if(!question)return;
+   let res;
+   try{res=answer(question)}catch{res=result('資料暫時無法讀取',p('請改查站內原始內容。')+link('archive','查看情報庫'),[],[overview,spec])}
+   previous=res;
+   const turn=document.createElement('article');
+   const refs=res.sources.length&&!res.memory.refs?'<details class="askSources"><summary>'+ico('source',16)+'資料來源（'+res.sources.length+'）</summary>'+refsHTML(res.sources)+'</details>':'';
+   const suggestions=res.next.filter(x=>norm(x)!==norm(question));
+   turn.innerHTML='<div class="askQ">'+esc(sensitive(norm(question))?'已略去敏感提問':question)+'</div><div class="askA"><div class="askLabel">'+ico('star',15)+esc(res.label)+'</div>'+res.html+refs+'</div>'+
+     (suggestions.length?'<div class="askNext">'+suggestions.map(s=>prompt(s)).join('')+'</div>':'');
+   if(log.lastElementChild)log.lastElementChild.querySelector('.askNext')?.remove();
+   log.querySelectorAll('[data-prompt="接著看"]').forEach(el=>el.remove());
+   while(log.children.length>=10)log.firstElementChild.remove();
+   start.hidden=true;log.append(turn);
+   field.value='';send.disabled=true;clear.disabled=false;
+   thread.scrollTop+=turn.getBoundingClientRect().top-thread.getBoundingClientRect().top-14;
+   if(document.activeElement!==field)thread.focus({preventScroll:true});
+ }
+ function jump(dest,group){
+   panel.close();
+   if(dest==='role'&&Object.hasOwn(roles,group)){
+     go('home');activateTab(group,true);
+     $('[data-role="'+group+'"]')?.scrollIntoView({block:'center'});return;
+   }
+   if(dest==='hvdc'){
+     if(page!=='home')go('home');
+     const report=$('#hvdc-report');
+     report.open=true;report.querySelector('summary').focus({preventScroll:true});
+     report.scrollIntoView({block:'start'});return;
+   }
+   if(['batch','day','archive'].includes(dest))go('archive',{day:dest==='batch'?'batch':dest==='day'?today:'all',cat:group});
+   if(['compare','company'].includes(dest))go(dest);
+   $('#report-layout').focus({preventScroll:true});
+ }
+ const port=window.visualViewport;
+ function fit(){
+   if(!panel.open||!port)return;
+   panel.style.setProperty('--ask-height',Math.round(port.height)+'px');
+   panel.style.setProperty('--ask-top',Math.round(port.offsetTop)+'px');
+ }
+ launch.addEventListener('click',()=>{
+   if(panel.open||modal.open)return;
+   clearPreview();stopScrollMotion();
+   if(!previous)welcome();
+   const pos=thread.scrollTop;
+   panel.showModal();fit();thread.scrollTop=pos;
+   const focus=matchMedia('(max-width:870px), (pointer:coarse)').matches?$('#askClose'):field;
+   focus.focus({preventScroll:true});
+   launch.setAttribute('aria-expanded','true');
+   port?.addEventListener('resize',fit);
+   port?.addEventListener('scroll',fit);
+ });
+ panel.addEventListener('close',()=>{
+   launch.setAttribute('aria-expanded','false');
+   port?.removeEventListener('resize',fit);
+   port?.removeEventListener('scroll',fit);
+ });
+ window.addEventListener('popstate',()=>{if(panel.open)panel.close()});
+ panel.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(b?.dataset.prompt)ask(b.dataset.prompt);
+   else if(b?.dataset.guide)jump(b.dataset.guide,b.dataset.group);
+   else if(e.target===panel){
+     const r=panel.getBoundingClientRect();
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+   }
+ });
+ $('#askClose').addEventListener('click',()=>panel.close());
+ clear.addEventListener('click',()=>{
+   previous=null;log.replaceChildren();welcome();field.value='';send.disabled=true;
+   thread.scrollTop=0;thread.focus({preventScroll:true});
+ });
+ field.addEventListener('input',()=>{send.disabled=!field.value.trim()});
+ let composing=false;
+ field.addEventListener('compositionstart',()=>{composing=true});
+ field.addEventListener('compositionend',()=>{composing=false});
+ $('#askForm').addEventListener('submit',e=>{e.preventDefault();if(!composing)ask(field.value)});
+ launch.hidden=false;
+}
 
 if ('scrollRestoration' in history)history.scrollRestoration='manual';
 const previousPage = {
@@ -1238,7 +1543,7 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0.11　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.12　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
@@ -1246,6 +1551,7 @@ if (Date.now()-t0>30*3600e3) {
 }
 render();
 mountScrollMotion();
+mountHelper();
 if(route==='distribution')requestAnimationFrame(()=>distribution?.seek(0,true));
 }
 
