@@ -1,4 +1,4 @@
-/* MGCooling V3.0.7. The public dashboard reads only the reviewed production feed. */
+/* MGCooling V3.0.10. The public dashboard reads only the reviewed production feed. */
 'use strict';
 async function readFeed(path) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -205,6 +205,7 @@ function activateTab(k,focus=true,offset=0){
  if(focus)btn.focus({preventScroll:true});
  clearPreview();
  if(k===role)return;
+ stopScrollMotion();
  const interrupted=slides.size>0;
  const dir=indexOfRole(k)>indexOfRole(role)?1:-1;
  finishSlides();
@@ -387,8 +388,10 @@ function briefTime(){
 const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let paused=!!reducedMotion?.matches;
 let wireSizer,wireVisibility;
+let stopScrollMotion=()=>{};
 function setMotion(hold){
  paused=hold;
+ if(hold)stopScrollMotion();
  if(hold){finishSlides();plateMove?.cancel();inkMove?.cancel()}
  if(hold) $('.board[data-spread]')?.removeAttribute('data-spread');
  document.documentElement.dataset.motion=hold?'paused':'running';
@@ -402,6 +405,130 @@ reducedMotion?.addEventListener?.('change',e=>{if(e.matches)setMotion(true)});
 document.addEventListener('visibilitychange',()=>{
  document.documentElement.toggleAttribute('data-background',document.hidden)
 });
+// Scrub the two edges of the reading area. No waiting/hidden state, scroll
+// interception or once-only entrance: reversing a gesture retraces the path.
+function mountScrollMotion(){
+ if(!window.matchMedia || !window.IntersectionObserver || !window.MutationObserver)return;
+ const phone=matchMedia('(max-width:870px)');
+ const main=$('#report-layout'), bar=$('#top'), dock=$('#nav');
+ const panels='.board > section, .latest, .mgp-card, .catBlock, .sourcePanel, #app > .ainote';
+ const lines='.insrow, .stepRow, .newsRow, .official, #hvdc-body > article, .hv-check';
+ const select=panels+', '+lines+', .trend .plot';
+ const near=new Set(), watched=new Map(), active=new Set();
+ const observer=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(e.isIntersecting&&watched.has(e.target))near.add(e.target);
+     else near.delete(e.target);
+   }
+ },{rootMargin:'240px 0px'});
+ function collect(){
+   for(const el of watched.keys())if(!main.contains(el)){
+     observer.unobserve(el);near.delete(el);watched.delete(el);clear(el);
+   }
+   if(!phone.matches)return;
+   for(const el of main.querySelectorAll(select)){
+     if(watched.has(el)||el.closest('[data-old-view]'))continue;
+     const kind=el.matches(panels)?'card':el.matches('.plot')?'plot':'line';
+     watched.set(el,{kind,side:el.matches(':nth-child(even)')?1:-1});
+     observer.observe(el);
+   }
+ }
+ function clear(el){
+   if(!active.delete(el))return;
+   el.removeAttribute('data-flow');
+   for(const key of ['pose','alpha','ray','edge','glow','draw'])el.style.removeProperty('--flow-'+key);
+ }
+ let frame=0, lastY=scrollY, lastMove=0, strength=0;
+ function reset(){
+   cancelAnimationFrame(frame);frame=0;strength=0;lastY=scrollY;
+   for(const el of active)clear(el);
+   bar.style.removeProperty('--flow-progress');
+   bar.style.removeProperty('--flow-intensity');
+ }
+ stopScrollMotion=reset;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const smooth=x=>x*x*(3-2*x);
+ // Offset geometry stays constant while a card and its children are moving.
+ function pageY(el){
+   let y=el.offsetTop;
+   while((el=el.offsetParent))y+=el.offsetTop+el.clientTop;
+   return y;
+ }
+ function paint(){
+   frame=0;
+   if(paused||reducedMotion?.matches||!phone.matches||modal.open||document.hidden||root.hasAttribute('data-crossing'))return reset();
+   const now=performance.now(), delta=Math.abs(scrollY-lastY);
+   const remaining=1-smooth(clamp((now-lastMove-105)/365));
+   lastY=scrollY;
+   if(delta){
+     strength=Math.min(1,strength*remaining+delta/76);
+     lastMove=now;
+   }
+   const weight=smooth(strength*(delta?1:remaining));
+   if(!weight)return reset();
+   const top=lastY+bar.getBoundingClientRect().bottom;
+   const bottom=lastY+Math.min(innerHeight,dock.getBoundingClientRect().top);
+   const span=bottom-top, range=document.documentElement.scrollHeight-innerHeight;
+   const poses=new Map(), focus=document.activeElement;
+   const keyFocus=focus?.matches(':focus-visible');
+   for(const el of near){
+     const h=el.offsetHeight;
+     if(!h||!el.isConnected||h>span*1.22||(keyFocus&&el.contains(focus)))continue;
+     const y=pageY(el), above=y+h-top, below=bottom-y;
+     const into=Math.min(above,below);
+     if(into<0)continue;
+     const {kind,side}=watched.get(el);
+     const edge=below<above?1:-1;
+     const band=Math.min(span*.36,kind==='card'?248:185);
+     const depth=clamp(1-into/band);
+     if(depth>0)poses.set(el,{kind,edge,side:side*edge,depth});
+   }
+   // Write only after the geometry pass. The middle and all idle content
+   // retain their native hit targets and the browser's original typography.
+   for(const el of active)if(!poses.has(el))clear(el);
+   for(const [el,{kind,edge,side,depth}] of poses){
+     const z=smooth(depth)*weight, s=el.style;
+     if(!active.has(el)){active.add(el);el.dataset.flow=kind}
+     if(kind==='plot'){
+       s.setProperty('--flow-draw',(edge>0?100-100*z:100*z)+'%');
+       s.setProperty('--flow-glow',Math.sin(depth*Math.PI)*weight);
+       continue;
+     }
+     const card=kind==='card';
+     const x=side*z*(card?30:45), y=edge*z*(card?20:10);
+     const tilt=card?'rotateX('+(-edge*z*10)+'deg) rotateY('+(-side*z*9)+'deg) ':'';
+     s.setProperty('--flow-pose','perspective(850px) translate3d('+x+'px,'+y+'px,0) '+tilt+
+       'rotateZ('+(side*z*(card?2.7:1.3))+'deg) scale('+(1-z*(card ? .085 : .04))+')');
+     s.setProperty('--flow-alpha',1-z*(card ? .78 : .82));
+     if(card){
+       s.setProperty('--flow-glow',Math.sin(Math.pow(depth,.7)*Math.PI)*weight);
+       s.setProperty('--flow-edge',edge>0?'0%':'100%');
+       s.setProperty('--flow-ray',(50+side*(depth-.5)*132)+'%');
+     }
+   }
+   bar.style.setProperty('--flow-progress',(100*clamp(lastY/Math.max(1,range))-100)+'%');
+   bar.style.setProperty('--flow-intensity',weight);
+   frame=requestAnimationFrame(paint);
+ }
+ const changes=new MutationObserver(records=>{
+   if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>
+     n.nodeType===1&&(n.matches(select)||n.querySelector(select)))))collect();
+ });
+ function configure(){
+   reset();changes.disconnect();observer.disconnect();watched.clear();near.clear();
+   if(!phone.matches)return;
+   collect();changes.observe(main,{childList:true,subtree:true});
+ }
+ addEventListener('scroll',()=>{
+   if(!frame&&phone.matches&&!paused&&!reducedMotion?.matches)frame=requestAnimationFrame(paint);
+ },{passive:true});
+ phone.addEventListener?.('change',configure);
+ addEventListener('pagehide',reset);
+ addEventListener('beforeprint',reset);
+ document.addEventListener('visibilitychange',reset);
+ main.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))reset()});
+ configure();
+}
 function wireBar(rows){
  if(!rows.length)return '';
  const lines=rows.map(x=>'<span class="wireItem" data-story="'+x.i+'"><b class="wireDept '+x.role+'">'+
@@ -788,6 +915,7 @@ function company(){
 }
 function updateResults(){if(page==='archive')archiveList();else if(page==='radar')radarList()}
 function render(){
+ stopScrollMotion();
  unmountHome();nav();
  document.documentElement.dataset.page=page;
  if(page==='compare'){
@@ -806,7 +934,7 @@ function go(dest,params={}){
  remember();
  if(modal.open)modal.close();page=dest;topic='all';cat='all';query=params.q||'';tag='all';period=params.day||'all';limit=12;expanded.clear();
  try{history.pushState(null,'','#'+dest)}catch{}
- render();window.scrollTo(0,0)
+ render();window.scrollTo(0,0);stopScrollMotion()
 }
 function searchView(){
  show('搜尋情報',searchField('搜尋全部 '+total(raw.length)+' 則報導','','globalQuery')+'<div id="quick"></div>');quick();$('#globalQuery').focus()
@@ -884,7 +1012,7 @@ window.addEventListener('popstate',e=>{
  const v=e.state;
  page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
  if(v&&v.page===page){({role,days,topic,query,period,cat,tag,limit,ordering}=v);expanded=new Set(v.expanded)}
- render();window.scrollTo(0,v?.pos||0)
+ render();window.scrollTo(0,v?.pos||0);stopScrollMotion()
 });
 
 if ('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -905,13 +1033,14 @@ else if (/^(cat|h|q|tag)=/.test(route)) {
   query=fields.get('q') || '';
 }
 document.title='MGCooling 液冷戰情室 ｜ '+today.replaceAll('-','.');
-document.getElementById('edition').textContent='V3.0.7　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
+document.getElementById('edition').textContent='V3.0.10　·　'+today.replaceAll('-','.')+' '+hm(t0)+' 更新（台北時間）';
 if (Date.now()-t0>30*3600e3) {
   const warning=document.getElementById('stale');
   warning.hidden=false;
   warning.textContent='資料已超過 30 小時未更新，最後收錄於 '+today+' '+hm(t0)+'（台北）。';
 }
 render();
+mountScrollMotion();
 }
 
 Promise.all([readFeed('data/news.json'), readFeed('config.json').catch(()=>null)])
